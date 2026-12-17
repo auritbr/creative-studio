@@ -2,17 +2,13 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { BarChart3, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getProjeto, type Projeto } from "@/content/projects";
-import { noticias } from "@/content/news";
-import { documentos } from "@/content/documents";
 import { vazio } from "@/content/site";
 import { seo } from "@/lib/seo";
-import { Eyebrow, OrchestraDots, Rings, SoundBars, StaffLines } from "@/components/music/Shapes";
-import { Container, EmptyState, Reveal, corFundo, glass, type Tom } from "@/components/site/ui";
+import { Eyebrow, Frequencies, OrchestraDots, Rings, SoundBars, StaffLines } from "@/components/music/Shapes";
+import { Container, Reveal, corFundo, glass, type Tom } from "@/components/site/ui";
 import { PageHero } from "@/components/site/PageHero";
 import { PhotoGrid } from "@/components/site/Gallery";
-import { DocumentList } from "@/components/site/Documents";
-import { NewsCard } from "@/components/site/NewsCard";
-import { Partners } from "@/components/site/Partners";
+import { Faq } from "@/components/site/Faq";
 import { CtaSection } from "@/components/site/CtaSection";
 
 export const Route = createFileRoute("/projetos/$slug")({
@@ -50,30 +46,12 @@ const temas: Record<Projeto["variante"], { acento: Tom; forte: Tom; ctaTom: Tom;
   3: { acento: "teal", forte: "teal", ctaTom: "offwhite", ctaAcento: "teal", ctaLayout: "regencia" },
 };
 
-function HeroDecor({ projeto }: { projeto: Projeto }) {
-  const t = temas[projeto.variante];
-  return (
-    <div className="pointer-events-none absolute right-[-18%] bottom-[2%] -z-10 aspect-square w-[70vw] max-w-[34rem] sm:right-[-4%] lg:right-[2%]">
-      {projeto.variante === 1 ? <div className={cn("absolute inset-[10%] rounded-full opacity-90", corFundo[t.acento])} /> : null}
-      {projeto.variante === 2 ? <div className={cn("absolute inset-x-[12%] top-[8%] bottom-0 rounded-t-full opacity-90", corFundo[t.acento])} /> : null}
-      {projeto.variante === 3 ? (
-        <>
-          <Rings className="text-paper/40 absolute inset-0 size-full" count={5} />
-          <div className={cn("absolute inset-[24%] rounded-full", corFundo[t.acento])} />
-        </>
-      ) : null}
-    </div>
-  );
-}
-
 function ProjetoPage() {
   const { slug } = Route.useParams();
   const projeto = getProjeto(slug);
   if (!projeto) return null;
   const t = temas[projeto.variante];
   const v = projeto.variante;
-  const relacionadas = noticias.filter((n) => n.projeto === projeto.slug).slice(0, 3);
-  const docs = documentos.filter((d) => d.projeto === projeto.slug && d.url !== "");
   const temIndicadores = projeto.indicadores.some((i) => i.valor);
 
   return (
@@ -83,7 +61,6 @@ function ProjetoPage() {
         title={projeto.nome}
         description={<p>{projeto.resumo}</p>}
         image={projeto.capa}
-        decor={<HeroDecor projeto={projeto} />}
       />
 
       {/* Sobre o projeto */}
@@ -245,50 +222,23 @@ function ProjetoPage() {
         </Container>
       </section>
 
-      {/* Documentos */}
-      <section className="bg-offwhite py-24 lg:py-28" aria-labelledby="docs-projeto">
+      {/* Perguntas frequentes */}
+      <section className="bg-offwhite relative isolate overflow-hidden py-20 lg:py-24" aria-labelledby="faq-projeto">
+        <StaffLines variant="arc" className="text-navy/10 absolute inset-x-0 top-0 -z-10 h-44 w-full" />
+        <Frequencies count={16} className="text-gold-deep/30 absolute bottom-12 -left-8 -z-10 hidden h-28 xl:block" />
+        <Frequencies count={16} className="text-navy/15 absolute top-24 -right-8 -z-10 hidden h-28 xl:block" />
         <Container>
-          <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <Eyebrow className="text-gold-deep mb-6">Documentos e transparência</Eyebrow>
-              <h2 id="docs-projeto" className="text-navy text-3xl font-extrabold sm:text-4xl">
-                Editais, planos de trabalho e relatórios
+          <div className="mx-auto w-full max-w-[53rem]">
+            <Reveal className="text-center">
+              <Eyebrow className="text-gold-deep mb-5 justify-center">Perguntas frequentes</Eyebrow>
+              <h2 id="faq-projeto" className="text-navy text-3xl font-extrabold sm:text-4xl">
+                Dúvidas sobre o projeto?
               </h2>
-            </div>
-            <Link to="/quem-somos/transparencia" className={glass("frost", "sm", "self-start sm:self-auto")}>
-              Ver toda a transparência
-            </Link>
-          </Reveal>
-          <div className="mt-10">
-            <DocumentList documentos={docs} emptyTitle="Documentos a publicar" emptyText="Editais, planos de trabalho, relatórios e prestações de contas deste projeto serão publicados aqui quando disponíveis." />
+            </Reveal>
+            <Faq itens={projeto.faq} className="mt-9" />
           </div>
         </Container>
       </section>
-
-      {/* Notícias relacionadas */}
-      <section className="bg-paper py-24 lg:py-28" aria-labelledby="noticias-projeto">
-        <Container>
-          <Reveal>
-            <Eyebrow className="text-gold-deep mb-6">Notícias relacionadas</Eyebrow>
-            <h2 id="noticias-projeto" className="text-navy text-3xl font-extrabold sm:text-4xl">
-              O projeto em notícia
-            </h2>
-          </Reveal>
-          <div className="mt-10">
-            {relacionadas.length > 0 ? (
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {relacionadas.map((n) => (
-                  <NewsCard key={n.slug} noticia={n} />
-                ))}
-              </div>
-            ) : (
-              <EmptyState title="Ainda não há notícias sobre este projeto" text="As notícias vinculadas a este projeto aparecerão aqui." />
-            )}
-          </div>
-        </Container>
-      </section>
-
-      <Partners projeto={projeto.slug} title="Parceiros e apoiadores do projeto" />
 
       <CtaSection
         title="Faça parte dessa trajetória musical e cultural."

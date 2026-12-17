@@ -1,13 +1,14 @@
 import { fotos, type Foto, type InstrumentoKey } from "./images";
 
+// "descricao" é opcional: uma frase curta exibida abaixo do nome da categoria.
 export const categoriasEquipe = [
-  { id: "direcao", titulo: "Direção institucional" },
-  { id: "regencia", titulo: "Regência" },
-  { id: "coordenacao", titulo: "Coordenação" },
-  { id: "professores", titulo: "Professores e educadores" },
-  { id: "administrativo", titulo: "Equipe administrativa" },
-  { id: "colaboradores", titulo: "Colaboradores" },
-] as const;
+  { id: "direcao", titulo: "Direção institucional", descricao: "" },
+  { id: "regencia", titulo: "Regência", descricao: "" },
+  { id: "coordenacao", titulo: "Coordenação", descricao: "" },
+  { id: "professores", titulo: "Professores e educadores", descricao: "" },
+  { id: "administrativo", titulo: "Equipe administrativa", descricao: "" },
+  { id: "colaboradores", titulo: "Colaboradores", descricao: "" },
+] as const satisfies readonly { id: string; titulo: string; descricao: string }[];
 export type CategoriaEquipe = (typeof categoriasEquipe)[number]["id"] | "musicos";
 
 // Naipes editáveis: cada um tem um instrumento em destaque e uma cor complementar.
@@ -26,8 +27,6 @@ export const naipes = [
 }[];
 export type NaipeId = (typeof naipes)[number]["id"];
 
-export type FormaCard = "violino" | "lira" | "campana" | "sax" | "tambor" | "clarinete" | "arco";
-
 export type Integrante = {
   nome: string;
   funcao: string;
@@ -37,21 +36,20 @@ export type Integrante = {
   bio?: string;
   foto?: Foto; // fotografia oficial do integrante
   ilustracao: Foto; // imagem ilustrativa usada enquanto não houver fotografia oficial
-  forma: FormaCard;
+  /** Enquadramento da fotografia no card (CSS object-position), ex.: "50% 20%" para subir o rosto. */
+  posicao?: string;
   exemplo?: boolean;
 };
 
 const vaga = (
   categoria: CategoriaEquipe,
   funcao: string,
-  forma: FormaCard,
   ilustracao: Foto,
   extra: Partial<Integrante> = {},
 ): Integrante => ({
   nome: "Nome do integrante",
   funcao,
   categoria,
-  forma,
   ilustracao,
   exemplo: true,
   ...extra,
@@ -59,23 +57,23 @@ const vaga = (
 
 // Nenhum nome real foi inventado: os cards abaixo são espaços reservados.
 export const equipe: Integrante[] = [
-  vaga("direcao", "Presidência", "lira", fotos.partitura),
-  vaga("direcao", "Vice-presidência", "arco", fotos.instrumentos),
-  vaga("regencia", "Regente", "violino", fotos.regencia),
-  vaga("coordenacao", "Coordenação", "campana", fotos.tuba),
-  vaga("professores", "Professor(a)", "clarinete", fotos.madeiras),
-  vaga("professores", "Educador(a) musical", "sax", fotos.saxofones),
-  vaga("administrativo", "Administração", "arco", fotos.acervo),
-  vaga("colaboradores", "Colaborador(a)", "tambor", fotos.percussao),
+  vaga("direcao", "Presidência", fotos.partitura),
+  vaga("direcao", "Vice-presidência", fotos.instrumentos),
+  vaga("regencia", "Regente", fotos.regencia),
+  vaga("coordenacao", "Coordenação", fotos.tuba),
+  vaga("professores", "Professor(a)", fotos.madeiras),
+  vaga("professores", "Educador(a) musical", fotos.saxofones),
+  vaga("administrativo", "Administração", fotos.acervo),
+  vaga("colaboradores", "Colaborador(a)", fotos.percussao),
 
-  vaga("musicos", "Músico(a)", "clarinete", fotos.madeiras, { naipe: "madeiras", instrumento: "Clarinete" }),
-  vaga("musicos", "Músico(a)", "sax", fotos.saxofones, { naipe: "madeiras", instrumento: "Saxofone" }),
-  vaga("musicos", "Músico(a)", "arco", fotos.partitura, { naipe: "madeiras", instrumento: "Flauta" }),
-  vaga("musicos", "Músico(a)", "campana", fotos.metais, { naipe: "metais", instrumento: "Trompete" }),
-  vaga("musicos", "Músico(a)", "arco", fotos.tuba, { naipe: "metais", instrumento: "Tuba" }),
-  vaga("musicos", "Músico(a)", "campana", fotos.instrumentos, { naipe: "metais", instrumento: "Trombone" }),
-  vaga("musicos", "Músico(a)", "tambor", fotos.percussao, { naipe: "percussao", instrumento: "Caixa" }),
-  vaga("musicos", "Músico(a)", "tambor", fotos.concerto, { naipe: "percussao", instrumento: "Bombo" }),
-  vaga("musicos", "Músico(a)", "violino", fotos.ensaio, { naipe: "cordas", instrumento: "Instrumento a informar" }),
-  vaga("musicos", "Músico(a)", "lira", fotos.partitura, { naipe: "demais", instrumento: "Instrumento a informar" }),
+  vaga("musicos", "Músico(a)", fotos.madeiras, { naipe: "madeiras", instrumento: "Clarinete" }),
+  vaga("musicos", "Músico(a)", fotos.saxofones, { naipe: "madeiras", instrumento: "Saxofone" }),
+  vaga("musicos", "Músico(a)", fotos.partitura, { naipe: "madeiras", instrumento: "Flauta" }),
+  vaga("musicos", "Músico(a)", fotos.metais, { naipe: "metais", instrumento: "Trompete" }),
+  vaga("musicos", "Músico(a)", fotos.tuba, { naipe: "metais", instrumento: "Tuba" }),
+  vaga("musicos", "Músico(a)", fotos.instrumentos, { naipe: "metais", instrumento: "Trombone" }),
+  vaga("musicos", "Músico(a)", fotos.percussao, { naipe: "percussao", instrumento: "Caixa" }),
+  vaga("musicos", "Músico(a)", fotos.concerto, { naipe: "percussao", instrumento: "Bombo" }),
+  vaga("musicos", "Músico(a)", fotos.ensaio, { naipe: "cordas", instrumento: "Instrumento a informar" }),
+  vaga("musicos", "Músico(a)", fotos.partitura, { naipe: "demais", instrumento: "Instrumento a informar" }),
 ];

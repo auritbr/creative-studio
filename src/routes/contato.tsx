@@ -218,10 +218,10 @@ function Contato() {
   const c = site.contato;
   const wa = linkWhatsapp();
   const fone = c.telefone || c.whatsapp;
-  // Somente canais configurados em src/content/site.ts aparecem (o e-mail entra quando for informado).
+  // Somente canais configurados em src/content/site.ts aparecem.
   const canais: Canal[] = [
-    ...(fone ? [{ Icon: Phone, rotulo: "Telefone / WhatsApp", linhas: [fone], href: wa, cor: "bg-teal text-paper", arte: "frequencias" as const }] : []),
     ...(c.email ? [{ Icon: Mail, rotulo: "E-mail", linhas: [c.email], href: `mailto:${c.email}`, cor: "bg-navy text-gold", arte: "cordas" as const }] : []),
+    ...(fone ? [{ Icon: Phone, rotulo: "Telefone / WhatsApp", linhas: [fone], href: wa, cor: "bg-teal text-paper", arte: "frequencias" as const }] : []),
     ...(c.endereco
       ? [{ Icon: MapPin, rotulo: "Endereço", linhas: [c.enderecoLinhas[0] ?? c.endereco, c.enderecoLinhas.slice(1).join(", ")].filter(Boolean), href: c.mapaUrl || null, cor: "bg-bordeaux text-paper", arte: "campana" as const }]
       : []),
@@ -241,7 +241,7 @@ function Contato() {
         <Container className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20">
           <Reveal>
             <Eyebrow className="text-gold-deep mb-5">Canais de contato</Eyebrow>
-            <h2 className="text-navy text-3xl font-extrabold sm:text-4xl lg:text-5xl">Estamos por aqui</h2>
+            <h2 className="text-navy text-2xl leading-[1.2] font-bold sm:text-[1.625rem] lg:text-[1.875rem]">Estamos por aqui</h2>
             <ul className="mt-8 space-y-3">
               {canais.map(({ Icon, rotulo, linhas, href, cor, arte }) => {
                 const conteudo = (
@@ -307,7 +307,7 @@ function Contato() {
         <Strings className="text-navy/10 absolute -top-6 -right-10 -z-10 hidden h-72 lg:block" />
         <BellFlare className="text-teal/20 absolute bottom-0 left-0 -z-10 hidden h-56 lg:block" />
         <Container>
-          <div className="mx-auto max-w-[66rem]">
+          <div className="mx-auto w-full max-w-[52rem]">
             <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <Eyebrow className="text-gold-deep mb-3">Onde estamos</Eyebrow>

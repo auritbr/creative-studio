@@ -1,141 +1,58 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-import type { FormaCard, Integrante } from "@/content/team";
-import { ExampleBadge, corFundo, type Tom } from "./ui";
+import type { Integrante } from "@/content/team";
+import { BellFlare, LyreOutline, StaffLines, Strings } from "@/components/music/Shapes";
+import { ExampleBadge } from "./ui";
 
-const cores: Tom[] = ["lavender", "gold", "teal", "steel", "bordeaux"];
+/** Grade dos cards de equipe: largura constante, alinhada à esquerda mesmo com poucos integrantes. */
+export const gradeEquipe =
+  "grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-[repeat(4,minmax(0,17.5rem))] lg:gap-6";
 
-const molduras: Record<FormaCard, { box: string; style?: CSSProperties }> = {
-  violino: { box: "inset-x-[14%] inset-y-0", style: { clipPath: "url(#clip-violino)" } },
-  lira: { box: "inset-x-[8%] inset-y-0", style: { clipPath: "url(#clip-lira)" } },
-  campana: { box: "inset-x-[6%] inset-y-0", style: { clipPath: "url(#clip-campana)" } },
-  sax: { box: "inset-x-[8%] inset-y-0", style: { clipPath: "url(#clip-sax)" } },
-  tambor: { box: "inset-x-[4%] top-[8%] aspect-square rounded-full" },
-  clarinete: { box: "inset-x-[24%] inset-y-0 rounded-full" },
-  arco: { box: "inset-x-[8%] top-[6%] bottom-0 rounded-t-full" },
-};
+// Tons institucionais alternados no gradiente inferior.
+const tons = ["var(--navy)", "var(--bordeaux)", "var(--teal)", "var(--gold-deep)", "var(--graphite)"];
 
-/** Traços finos que tornam o instrumento reconhecível sobre a fotografia. */
-function Tracos({ forma }: { forma: FormaCard }) {
-  const common = {
-    viewBox: "0 0 100 125",
-    preserveAspectRatio: "none" as const,
-    className: "text-paper/80 pointer-events-none absolute inset-0 size-full",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 0.8,
-    strokeLinecap: "round" as const,
-    "aria-hidden": true,
-  };
-  switch (forma) {
-    case "violino":
-      return (
-        <svg {...common}>
-          <path d="M37 50c-3 3 2 6-1 10s-4 5-2 8M63 50c3 3-2 6 1 10s4 5 2 8" />
-          <path d="M47 8v100M49 8v100M51 8v100M53 8v100" opacity="0.45" />
-          <path d="M42 84h16" strokeWidth="1.6" />
-        </svg>
-      );
-    case "lira":
-      return (
-        <svg {...common}>
-          <path d="M20 26h60" strokeWidth="1.4" />
-          <path d="M34 26v74M42 26v82M50 26v86M58 26v82M66 26v74" opacity="0.5" />
-        </svg>
-      );
-    case "campana":
-      return (
-        <svg {...common}>
-          <circle cx="42" cy="12" r="3" />
-          <circle cx="50" cy="12" r="3" />
-          <circle cx="58" cy="12" r="3" />
-          <path d="M10 106c14 8 66 8 80 0" strokeWidth="1.2" />
-          <path d="M18 100c12 6 52 6 64 0" opacity="0.5" />
-        </svg>
-      );
-    case "sax":
-      return (
-        <svg {...common}>
-          <circle cx="16" cy="36" r="2.4" />
-          <circle cx="16" cy="48" r="2.4" />
-          <circle cx="16" cy="60" r="2.4" />
-          <circle cx="16" cy="72" r="2.4" />
-          <path d="M78 66c10 2 14 12 10 24" strokeWidth="1.2" />
-        </svg>
-      );
-    case "tambor":
-      return (
-        <svg {...common} viewBox="0 0 100 125">
-          <circle cx="50" cy="56" r="42" strokeDasharray="1.5 9" strokeWidth="2.4" />
-          <circle cx="50" cy="56" r="37" opacity="0.6" />
-          <path d="M30 110l40-14M70 110L30 96" strokeWidth="1.4" className="text-gold" stroke="currentColor" />
-        </svg>
-      );
-    case "clarinete":
-      return (
-        <svg {...common}>
-          <path d="M26 24h48M26 60h48M26 98h48" opacity="0.7" />
-          <circle cx="82" cy="34" r="2" />
-          <circle cx="82" cy="44" r="2" />
-          <circle cx="82" cy="54" r="2" />
-          <circle cx="82" cy="70" r="2" />
-          <circle cx="82" cy="80" r="2" />
-          <circle cx="82" cy="90" r="2" />
-          <path d="M82 28v68" opacity="0.4" />
-        </svg>
-      );
-    case "arco":
-      return (
-        <svg {...common}>
-          <path d="M4 60C4 22 26 2 50 2s46 20 46 58" className="text-gold" stroke="currentColor" />
-          <path d="M16 62c0-30 16-46 34-46s34 16 34 46" opacity="0.5" />
-        </svg>
-      );
+function gradiente(tom: string): CSSProperties {
+  const mix = (p: number) => `color-mix(in oklab, ${tom} ${p}%, transparent)`;
+  return { background: `linear-gradient(to top, ${mix(96)} 0%, ${mix(84)} 15%, ${mix(38)} 29%, transparent 44%)` };
+}
+
+/** Detalhe musical discreto no canto superior do card, longe do rosto. */
+function Detalhe({ index }: { index: number }) {
+  const cor = "text-paper/55";
+  switch (index % 4) {
+    case 0:
+      return <BellFlare className={cn(cor, "absolute top-2 right-0 h-[24%] rotate-180")} />;
+    case 1:
+      return <Strings className={cn(cor, "absolute -top-3 right-3 h-[28%]")} />;
+    case 2:
+      return <LyreOutline className={cn(cor, "absolute top-3 right-3 h-[22%]")} />;
+    default:
+      return <StaffLines variant="arc" className={cn(cor, "absolute inset-x-0 -top-3 h-[24%] w-full")} />;
   }
 }
 
-/** Card de integrante com moldura inspirada em um instrumento musical. */
+/** Card fotográfico de integrante: a fotografia ocupa todo o card, com nome e função sobre o gradiente inferior. */
 export function TeamCard({ integrante, index = 0 }: { integrante: Integrante; index?: number }) {
-  const m = molduras[integrante.forma];
-  const cor = cores[index % cores.length] ?? "lavender";
   const foto = integrante.foto ?? integrante.ilustracao;
+  const tom = tons[index % tons.length] ?? "var(--navy)";
+  const funcao = [integrante.funcao, integrante.instrumento].filter(Boolean).join(" · ");
   return (
-    <article className="group flex h-full flex-col">
-      <div className="relative isolate aspect-[4/5]">
-        <div
-          className={cn(
-            "absolute -z-10 transition-transform duration-700 group-hover:scale-105",
-            corFundo[cor],
-            integrante.forma === "tambor"
-              ? "top-0 right-0 size-[46%] rounded-full"
-              : integrante.forma === "arco" || integrante.forma === "campana"
-                ? "inset-x-0 bottom-0 h-[46%] rounded-t-full"
-                : "right-0 bottom-[6%] size-[58%] rounded-full",
-          )}
-        />
-        <div
-          className={cn("bg-navy absolute overflow-hidden transition-transform duration-700 group-hover:-translate-y-1.5", m.box)}
-          style={m.style}
-        >
-          <img
-            src={foto.src}
-            alt={integrante.foto ? `Fotografia de ${integrante.nome}` : ""}
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="from-navy/70 absolute inset-0 bg-linear-to-t to-transparent" />
-          <Tracos forma={integrante.forma} />
-        </div>
-        {integrante.exemplo ? <ExampleBadge className="absolute top-2 left-0">Espaço reservado</ExampleBadge> : null}
-      </div>
-      <div className="border-gold mt-6 border-l-2 pl-4">
-        <h3 className="text-navy text-[1.0625rem] font-bold">{integrante.nome}</h3>
-        <p className="text-muted-foreground mt-1 text-sm">{integrante.funcao}</p>
-        {integrante.instrumento ? (
-          <p className="text-bordeaux mt-1 text-xs font-semibold tracking-[0.12em] uppercase">{integrante.instrumento}</p>
-        ) : null}
-        {integrante.bio ? <p className="text-muted-foreground mt-3 text-sm">{integrante.bio}</p> : null}
+    <article className="group bg-navy text-paper shadow-soft relative isolate aspect-[4/5] overflow-hidden rounded-[1.25rem]">
+      <img
+        src={foto.src}
+        alt={integrante.foto ? `Fotografia de ${integrante.nome}` : ""}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        style={{ objectPosition: integrante.posicao ?? "50% 25%" }}
+      />
+      <div className="pointer-events-none absolute inset-0" style={gradiente(tom)} aria-hidden="true" />
+      <Detalhe index={index} />
+      {integrante.exemplo ? <ExampleBadge className="absolute top-2.5 left-2.5 whitespace-nowrap max-sm:px-2 max-sm:py-0.5 max-sm:text-[0.56rem] max-sm:tracking-[0.08em] sm:top-3 sm:left-3">Espaço reservado</ExampleBadge> : null}
+      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+        <span className="bg-gold mb-2.5 block h-px w-8" aria-hidden="true" />
+        <h3 className="text-base leading-snug font-bold sm:text-[1.0625rem]">{integrante.nome}</h3>
+        <p className="text-paper/90 mt-1 text-[0.8125rem] leading-snug sm:text-sm">{funcao}</p>
       </div>
     </article>
   );

@@ -51,11 +51,6 @@ function QuemSomosLinks({ className, onNavigate }: { className: string; onNaviga
 function ProjetosLinks({ className, onNavigate }: { className: string; onNavigate?: () => void }) {
   return (
     <>
-      <li>
-        <Link to="/projetos" activeOptions={{ exact: true }} className={className} onClick={onNavigate}>
-          Todos os Projetos
-        </Link>
-      </li>
       {projetos.map((p) => (
         <li key={p.slug}>
           <Link to="/projetos/$slug" params={{ slug: p.slug }} className={className} onClick={onNavigate}>
@@ -100,7 +95,7 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const dropdown = (id: MenuId, label: string, active: boolean, links: React.ReactNode) => (
+  const dropdown = (id: MenuId, label: string, active: boolean, links: React.ReactNode, to?: "/projetos") => (
     <li
       className="relative"
       onMouseEnter={() => {
@@ -115,16 +110,35 @@ export function Header() {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen((o) => (o === id ? null : o));
       }}
     >
-      <button
-        type="button"
-        aria-expanded={open === id}
-        aria-controls={`menu-${id}`}
-        onClick={() => setOpen((o) => (o === id && !hover.current ? null : id))}
-        className={cn(itemClass, active && "text-gold")}
-      >
-        {label}
-        <ChevronDown className={cn("size-4 transition-transform duration-300", open === id && "rotate-180")} aria-hidden="true" />
-      </button>
+      {to ? (
+        // O texto leva à página principal; a seta abre o submenu (também aberto ao passar o mouse).
+        <span className="inline-flex items-center">
+          <Link to={to} className={cn(itemClass, "pr-0.5", active && "text-gold")}>
+            {label}
+          </Link>
+          <button
+            type="button"
+            aria-expanded={open === id}
+            aria-controls={`menu-${id}`}
+            aria-label={`Submenu de ${label}`}
+            onClick={() => setOpen((o) => (o === id && !hover.current ? null : id))}
+            className={cn(itemClass, "pr-3.5 pl-0.5", active && "text-gold")}
+          >
+            <ChevronDown className={cn("size-4 transition-transform duration-300", open === id && "rotate-180")} aria-hidden="true" />
+          </button>
+        </span>
+      ) : (
+        <button
+          type="button"
+          aria-expanded={open === id}
+          aria-controls={`menu-${id}`}
+          onClick={() => setOpen((o) => (o === id && !hover.current ? null : id))}
+          className={cn(itemClass, active && "text-gold")}
+        >
+          {label}
+          <ChevronDown className={cn("size-4 transition-transform duration-300", open === id && "rotate-180")} aria-hidden="true" />
+        </button>
+      )}
       <div
         id={`menu-${id}`}
         className={cn(
@@ -156,7 +170,7 @@ export function Header() {
                 </Link>
               </li>
               {dropdown("quem", "Quem Somos", pathname.startsWith("/quem-somos"), <QuemSomosLinks className={subClass} />)}
-              {dropdown("projetos", "Projetos", pathname.startsWith("/projetos"), <ProjetosLinks className={subClass} />)}
+              {dropdown("projetos", "Projetos", pathname.startsWith("/projetos"), <ProjetosLinks className={subClass} />, "/projetos")}
               <li>
                 <Link to="/noticias" className={itemClass}>
                   Notícias
@@ -164,7 +178,7 @@ export function Header() {
               </li>
               <li>
                 <Link to="/galeria" className={itemClass}>
-                  Galeria de Fotos
+                  Galeria
                 </Link>
               </li>
             </ul>
@@ -206,19 +220,40 @@ export function Header() {
                 ] as const
               ).map(([id, label]) => (
                 <li key={id}>
-                  <button
-                    type="button"
-                    aria-expanded={mobileSub === id}
-                    aria-controls={`mobile-${id}`}
-                    onClick={() => setMobileSub((s) => (s === id ? null : id))}
-                    className={cn(itemClass, "w-full justify-between px-2 text-base")}
-                  >
-                    {label}
-                    <ChevronDown
-                      className={cn("size-5 transition-transform duration-300", mobileSub === id && "rotate-180")}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  {id === "projetos" ? (
+                    <div className="flex items-center">
+                      <Link to="/projetos" onClick={() => setMobile(false)} className={cn(itemClass, "flex-1 px-2 text-base")}>
+                        {label}
+                      </Link>
+                      <button
+                        type="button"
+                        aria-expanded={mobileSub === id}
+                        aria-controls={`mobile-${id}`}
+                        aria-label={`Submenu de ${label}`}
+                        onClick={() => setMobileSub((s) => (s === id ? null : id))}
+                        className={cn(itemClass, "px-2")}
+                      >
+                        <ChevronDown
+                          className={cn("size-5 transition-transform duration-300", mobileSub === id && "rotate-180")}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-expanded={mobileSub === id}
+                      aria-controls={`mobile-${id}`}
+                      onClick={() => setMobileSub((s) => (s === id ? null : id))}
+                      className={cn(itemClass, "w-full justify-between px-2 text-base")}
+                    >
+                      {label}
+                      <ChevronDown
+                        className={cn("size-5 transition-transform duration-300", mobileSub === id && "rotate-180")}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  )}
                   {mobileSub === id ? (
                     <ul id={`mobile-${id}`} className="mb-2 ml-2 border-l border-gold/40 pl-3">
                       {id === "quem" ? <QuemSomosLinks className={subClass} /> : <ProjetosLinks className={subClass} />}
@@ -233,7 +268,7 @@ export function Header() {
               </li>
               <li>
                 <Link to="/galeria" className={cn(itemClass, "w-full px-2 text-base")}>
-                  Galeria de Fotos
+                  Galeria
                 </Link>
               </li>
             </ul>

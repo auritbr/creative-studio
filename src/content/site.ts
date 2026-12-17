@@ -16,7 +16,7 @@ export const site = {
   contato: {
     whatsapp: "5531990783089", // apenas números, com DDI e DDD
     telefone: "(31) 99078-3089",
-    email: "", // ainda não informado: o site oculta o e-mail enquanto estiver vazio
+    email: "lirasantaritavi@gmail.com",
     endereco: "Avenida Bernardes Filho, 42 - Lourdes, Viçosa - MG, CEP 36572-016",
     enderecoLinhas: ["Avenida Bernardes Filho, 42 - Lourdes", "Viçosa - MG", "CEP 36572-016"],
     horario: "",
@@ -84,6 +84,40 @@ export const linhaDoTempo: Marco[] = [
   { ano: "Ano", titulo: "Ponto de Cultura", texto: "Espaço reservado para o registro do reconhecimento como Ponto de Cultura." },
   { ano: "Hoje", titulo: "A música continua", texto: "Espaço reservado para a atuação recente da instituição." },
 ];
+
+// Seção "Nosso compromisso" da página Quem Somos. Textos editáveis, sujeitos à validação da instituição.
+export const compromisso = {
+  identificacao: "Nosso compromisso",
+  titulo: "Música, cultura e comunidade",
+  paragrafos: [
+    "A música é uma forma de expressão, aprendizado, convivência e valorização da cultura. Por meio de sua atuação, a Lira Santa Rita de Viçosa busca fortalecer os vínculos com a comunidade, ampliar o acesso às experiências musicais e contribuir para a continuidade da tradição cultural.",
+    "Mais do que a prática musical, o trabalho da instituição representa um espaço de encontro, troca de conhecimentos e participação coletiva, reconhecendo a cultura como parte fundamental da vida em comunidade.",
+  ],
+  destaques: [
+    {
+      id: "acesso",
+      titulo: "Acesso à cultura",
+      texto: "Valorização da música e ampliação das possibilidades de participação em experiências culturais.",
+    },
+    {
+      id: "convivencia",
+      titulo: "Convivência e participação",
+      texto: "Fortalecimento dos vínculos comunitários por meio da música, da colaboração e da troca de experiências.",
+    },
+    {
+      id: "tradicao",
+      titulo: "Preservação da tradição musical",
+      texto: "Valorização da memória, dos conhecimentos musicais e da continuidade das práticas culturais entre diferentes gerações.",
+    },
+  ],
+} as const;
+
+// Missão, visão e valores: preencha com os textos oficiais.
+export const missaoVisaoValores = {
+  missao: "Texto a ser fornecido pela instituição.",
+  visao: "Texto a ser fornecido pela instituição.",
+  valores: ["Valor a informar", "Valor a informar", "Valor a informar"],
+};
 
 // Reconhecimentos institucionais: adicione itens quando houver registros oficiais.
 export const reconhecimentos: { titulo: string; ano?: string; descricao?: string }[] = [];

@@ -6,7 +6,7 @@ import { seo } from "@/lib/seo";
 import { Eyebrow, Rings, StaffLines } from "@/components/music/Shapes";
 import { Container, Reveal, corFundo, comParametro, glass, texto } from "@/components/site/ui";
 import { PageHero } from "@/components/site/PageHero";
-import { TeamCard } from "@/components/site/TeamCard";
+import { TeamCard, gradeEquipe } from "@/components/site/TeamCard";
 import { CtaSection } from "@/components/site/CtaSection";
 
 const descricao =
@@ -34,23 +34,21 @@ function Equipe() {
 
       <section className="bg-paper py-20 lg:py-28">
         <Container>
-          <p className="border-gold bg-offwhite text-muted-foreground max-w-3xl rounded-r-2xl border-l-2 p-5 text-sm">
-            Os cards abaixo são espaços reservados com imagens ilustrativas. Os nomes, cargos e fotografias oficiais dos
-            integrantes serão publicados pela instituição.
-          </p>
           {categoriasEquipe.map((cat) => {
             const lista = equipe.filter((i) => i.categoria === cat.id);
             if (lista.length === 0) return null;
             return (
-              <div key={cat.id} className="mt-20 first:mt-0">
-                <Reveal className="flex items-end gap-6">
+              <div key={cat.id} className="mt-16 first:mt-0 lg:mt-20">
+                <Reveal>
+                  <Eyebrow className="text-gold-deep mb-3">Equipe</Eyebrow>
                   <h2 className="text-navy text-3xl font-extrabold sm:text-4xl">{cat.titulo}</h2>
-                  <span className="bg-gold mb-3 hidden h-px flex-1 sm:block" aria-hidden="true" />
+                  {cat.descricao ? <p className="text-muted-foreground mt-3 max-w-2xl text-base">{cat.descricao}</p> : null}
+                  <span className="bg-navy/15 mt-6 block h-px w-full" aria-hidden="true" />
                 </Reveal>
-                <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
+                <ul className={cn(gradeEquipe, "mt-8")}>
                   {lista.map((i, idx) => (
                     <li key={idx}>
-                      <Reveal delay={idx * 80} className="h-full">
+                      <Reveal delay={idx * 80}>
                         <TeamCard integrante={i} index={idx} />
                       </Reveal>
                     </li>
@@ -112,7 +110,7 @@ function Equipe() {
             </div>
           </div>
 
-          <ul key={`lista-${naipe.id}`} className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
+          <ul key={`lista-${naipe.id}`} className={cn(gradeEquipe, "mt-14")}>
             {musicos.map((i, idx) => (
               <li key={idx}>
                 <TeamCard integrante={i} index={idx + 1} />

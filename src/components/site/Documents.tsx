@@ -112,7 +112,7 @@ export function Acervo() {
     setAbertas((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]));
 
   return (
-    <ul className="mx-auto max-w-[73rem] space-y-3.5">
+    <ul className="mx-auto w-full max-w-[58rem] space-y-3.5">
       {categoriasAcervo.map((c) => {
         const docs = todosOsDocumentos.filter((d) => d.categoria === c.id);
         const aberta = abertas.includes(c.id);

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Projeto } from "@/content/projects";
-import { Rings, SoundBars, StaffLines } from "@/components/music/Shapes";
+import { SoundBars, StaffLines } from "@/components/music/Shapes";
 import { glass } from "./ui";
 
 /** Composição visual própria de cada projeto: violino, campânula ou lira. */
@@ -24,10 +24,27 @@ export function ProjectArt({ projeto, className }: { projeto: Projeto; className
       ) : null}
       {projeto.variante === 2 ? (
         <>
-          <div className="bg-gold absolute inset-x-[6%] top-[10%] bottom-0 -z-10 rounded-t-full" />
-          <Rings className="text-bordeaux/50 absolute -top-[4%] -left-[6%] -z-10 size-[46%]" count={4} />
-          <div className="absolute inset-x-[14%] top-[20%] bottom-0 overflow-hidden rounded-t-full">{foto}</div>
-          <div className="bg-bordeaux absolute right-0 bottom-[6%] size-[22%] rounded-full" />
+          {/* Campânula de um instrumento de sopro: disco dourado, aros da boca do instrumento e três pistos. */}
+          <div className="bg-gold absolute bottom-[3%] left-0 -z-10 size-[58%] rounded-full" />
+          <svg
+            viewBox="0 0 200 60"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+            className="text-bordeaux/45 pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[27%] w-full"
+          >
+            {[0, 1, 2].map((k) => (
+              <ellipse key={k} cx="100" cy="30" rx={99 - k * 7} ry={28 - k * 4.5} fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" opacity={1 - k * 0.25} />
+            ))}
+          </svg>
+          <div className="absolute top-[9%] right-[7%] -z-10 flex flex-col gap-[0.6rem]" aria-hidden="true">
+            {[0, 1, 2].map((k) => (
+              <span key={k} className="border-bordeaux/55 block size-6 rounded-full border sm:size-8" />
+            ))}
+          </div>
+          <div className="absolute top-0 bottom-[5%] left-[15%] w-[70%]" style={{ clipPath: "url(#clip-sopro)" }}>
+            {foto}
+          </div>
         </>
       ) : null}
       {projeto.variante === 3 ? (

@@ -14,6 +14,10 @@ export function ShapeDefs() {
         <clipPath id="clip-campana" clipPathUnits="objectBoundingBox">
           <path d="M0.3,0 L0.7,0 C0.7,0.42 0.78,0.7 1,0.85 C1,0.95 0.8,1 0.5,1 C0.2,1 0,0.95 0,0.85 C0.22,0.7 0.3,0.42 0.3,0 Z" />
         </clipPath>
+        {/* Abertura de um instrumento de sopro: tubo largo que se abre em campânula. */}
+        <clipPath id="clip-sopro" clipPathUnits="objectBoundingBox">
+          <path d="M0.24,0.07 C0.24,0.02 0.36,0 0.5,0 C0.64,0 0.76,0.02 0.76,0.07 C0.76,0.4 0.8,0.62 1,0.79 C1,0.92 0.8,1 0.5,1 C0.2,1 0,0.92 0,0.79 C0.2,0.62 0.24,0.4 0.24,0.07 Z" />
+        </clipPath>
         <clipPath id="clip-sax" clipPathUnits="objectBoundingBox">
           <path d="M0.36,0 C0.6,0 0.74,0.08 0.74,0.22 L0.74,0.5 C0.86,0.44 1,0.52 1,0.68 C1,0.88 0.8,1 0.5,1 C0.18,1 0,0.84 0,0.6 L0,0.25 C0,0.08 0.12,0 0.36,0 Z" />
         </clipPath>
