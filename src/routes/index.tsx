@@ -34,7 +34,7 @@ function Hero() {
             "linear-gradient(95deg, color-mix(in oklab, var(--navy-deep) 97%, transparent) 0%, color-mix(in oklab, var(--navy-deep) 84%, transparent) 45%, color-mix(in oklab, var(--navy-deep) 35%, transparent) 100%), linear-gradient(0deg, color-mix(in oklab, var(--navy-deep) 85%, transparent), transparent 50%)",
         }}
       />
-      <StaffLines flow className="text-gold/40 absolute inset-x-0 top-[38%] -z-10 h-72 w-full" />
+      <StaffLines flow className="text-gold/40 absolute inset-x-0 bottom-[4%] -z-10 h-72 w-full" />
 
       {/* composição: trompete ultrapassando um grande círculo dourado */}
       <div className="pointer-events-none absolute right-[-22%] bottom-[-6%] -z-10 aspect-square w-[78vw] max-w-[46rem] sm:right-[-8%] lg:top-1/2 lg:right-[-4%] lg:bottom-auto lg:w-[46vw] lg:-translate-y-[44%]">

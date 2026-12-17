@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -75,6 +75,7 @@ export function Header() {
   const [mobile, setMobile] = useState(false);
   const [mobileSub, setMobileSub] = useState<MenuId | null>(null);
   const { pathname } = useLocation();
+  const hover = useRef(false); // com o mouse sobre o item, o clique mantém o menu aberto
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -102,8 +103,14 @@ export function Header() {
   const dropdown = (id: MenuId, label: string, active: boolean, links: React.ReactNode) => (
     <li
       className="relative"
-      onMouseEnter={() => setOpen(id)}
-      onMouseLeave={() => setOpen((o) => (o === id ? null : o))}
+      onMouseEnter={() => {
+        hover.current = true;
+        setOpen(id);
+      }}
+      onMouseLeave={() => {
+        hover.current = false;
+        setOpen((o) => (o === id ? null : o));
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen((o) => (o === id ? null : o));
       }}
@@ -112,7 +119,7 @@ export function Header() {
         type="button"
         aria-expanded={open === id}
         aria-controls={`menu-${id}`}
-        onClick={() => setOpen((o) => (o === id ? null : id))}
+        onClick={() => setOpen((o) => (o === id && !hover.current ? null : id))}
         className={cn(itemClass, active && "text-gold")}
       >
         {label}

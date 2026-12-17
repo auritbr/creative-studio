@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Routing is TanStack Router file routes (the stack does not support React Router); every page in the brief has its own route file under `src/routes`.
+- All editable institutional content lives in `src/content/*.ts` (site info, projects, news, albums, team, documents, images); pages read from there and never hard-code it. Why: the institution will replace placeholders with official data.
+- Colors are tokens in `src/styles.css` (`--navy`, `--gold`, …); components use the token classes only. Why: an official brand palette must be swappable in one place.
+- Buttons, filters and nav controls use the `glass()` helper from `src/components/site/ui.tsx` (Liquid Glass variants), not shadcn `Button`.
+- Instrument-shaped masks are SVG clip paths defined once in `ShapeDefs` (`src/components/music/Shapes.tsx`) and referenced as `url(#clip-…)`.
+- The contact form saves to `contact_submissions` through `src/lib/contact.functions.ts` and notifies the project owner with `notifyOwner`; never simulate sending.
+- Cookie consent goes through `src/lib/consent.ts`; optional tags must check `canTrack` before loading.

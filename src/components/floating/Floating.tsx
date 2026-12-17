@@ -1,4 +1,4 @@
-import { memo, useEffect } from "react";
+import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { linkWhatsapp } from "@/content/site";
 import { glass } from "@/components/site/ui";
@@ -34,10 +34,13 @@ export function WhatsappButton() {
   );
 }
 
-type VLibrasWindow = Window & { VLibras?: { Widget: new (url: string) => unknown }; __vlibras?: boolean };
+type VLibrasWindow = Window & { __vlibras?: boolean };
 
-/** Integração oficial do VLibras (tradução para Libras), carregada do portal gov.br. */
-export const VLibras = memo(function VLibras() {
+/**
+ * Integração oficial do VLibras (tradução para Libras), carregada do portal gov.br.
+ * O próprio script oficial cria o botão de acesso na lateral direita, centralizado verticalmente.
+ */
+export function VLibras() {
   useEffect(() => {
     const w = window as VLibrasWindow;
     if (w.__vlibras) return;
@@ -45,24 +48,7 @@ export const VLibras = memo(function VLibras() {
     const script = document.createElement("script");
     script.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
     script.async = true;
-    script.onload = () => {
-      if (!w.VLibras) return;
-      new w.VLibras.Widget("https://vlibras.gov.br/app");
-      // O widget inicia no evento "load" da página, que já ocorreu quando o script é carregado depois.
-      if (document.readyState === "complete" && typeof window.onload === "function") {
-        window.onload(new Event("load"));
-      }
-    };
     document.body.appendChild(script);
   }, []);
-
-  return (
-    <div
-      suppressHydrationWarning
-      dangerouslySetInnerHTML={{
-        __html:
-          '<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>',
-      }}
-    />
-  );
-});
+  return null;
+}

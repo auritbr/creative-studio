@@ -148,6 +148,7 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     filter: var(--a11y-filter);
   }
 
@@ -300,7 +301,7 @@
 }
 
 @utility glass-panel-dark {
-  background: color-mix(in oklab, var(--navy-deep) 68%, transparent);
+  background: color-mix(in oklab, var(--navy-deep) 86%, transparent);
   backdrop-filter: blur(22px) saturate(170%);
   border: 1px solid color-mix(in oklab, var(--paper) 16%, transparent);
   box-shadow:
@@ -437,11 +438,6 @@ html.a11y-contrast {
   --muted-foreground: var(--graphite);
   --border: oklch(0.45 0.02 260);
   --gold-deep: oklch(0.38 0.08 72);
-}
-
-/* VLibras: mantém o widget oficial acima do conteúdo, sem cobrir os demais controles */
-[vw] {
-  z-index: 60 !important;
 }
 
 /* nota da linha do tempo: no desktop, pousa sobre a linha indicada do pentagrama */

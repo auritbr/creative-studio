@@ -21,7 +21,7 @@ export const enviarContato = createServerFn({ method: "POST" })
       return { ok: false as const };
     }
     if (data.site) return { ok: true as const }; // envio automático: guardado, sem aviso por e-mail
-    const result = await notifyOwner(
+    await notifyOwner(
       {
         subject: "Nova mensagem pelo formulário de contato do site",
         text: `Nome: ${data.nome}\nE-mail: ${data.email}\nTelefone: ${data.telefone || "não informado"}\nAssunto: ${data.assunto}\n\n${data.mensagem}`,
@@ -29,6 +29,5 @@ export const enviarContato = createServerFn({ method: "POST" })
       },
       { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `contact-${id}` },
     );
-    console.log("owner notification", JSON.stringify(result));
     return { ok: true as const };
   });

@@ -99,7 +99,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="border-paper/15 text-paper/60 mt-10 flex flex-col gap-3 border-t pt-8 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-paper/15 text-paper/60 mt-10 flex flex-col gap-3 border-t px-14 pt-8 pb-4 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.nomeCompleto}. Todos os direitos reservados.
           </p>
