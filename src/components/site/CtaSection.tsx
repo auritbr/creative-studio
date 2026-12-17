@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { Rings, StaffLines } from "@/components/music/Shapes";
-import { Container, Reveal, corFundo, type Tom } from "./ui";
+import { BatonSweep, BellFlare, Frequencies, HornCoil, LyreOutline, OrchestraDots, Strings, StaffLines } from "@/components/music/Shapes";
+import { Container, Reveal, type Tom } from "./ui";
 
-type Layout = "circulo" | "arco" | "aneis";
+type Layout = "lira" | "regencia" | "campana" | "orquestra" | "cordas";
 
 const corTexto: Record<Tom, string> = {
   navy: "text-steel",
@@ -16,12 +16,12 @@ const corTexto: Record<Tom, string> = {
   offwhite: "text-paper",
   paper: "text-paper",
 };
-const corForma: Record<Tom, string> = { ...corFundo, navy: "bg-steel", graphite: "bg-steel", offwhite: "bg-paper" };
+const pentagrama = { lira: "wave", regencia: "rise", campana: "arc", orquestra: "arc", cordas: "wave" } as const;
 
 /**
  * CTA final, compacto e contínuo com o rodapé (mesma cor de fundo).
- * Cada página mantém as suas cores (tom e acento) e a sua composição
- * (círculo, arco ou anéis) nas formas discretas das laterais.
+ * Cada página mantém as suas cores (tom e acento) e uma composição própria de
+ * desenhos de linha nas laterais: lira, regência, campânula, orquestra ou cordas.
  */
 export function CtaSection({
   title,
@@ -29,7 +29,7 @@ export function CtaSection({
   children,
   tom = "navy",
   acento = "gold",
-  layout = "circulo",
+  layout = "lira",
 }: {
   title: string;
   description: string;
@@ -38,32 +38,44 @@ export function CtaSection({
   acento?: Tom;
   layout?: Layout;
 }) {
+  const c1 = corTexto[acento];
+  const c2 = corTexto[tom];
   return (
     <section className="bg-navy-deep text-paper pt-10 sm:pt-12">
       <Container>
         <div className="border-paper/15 relative isolate overflow-hidden rounded-t-[2rem] border border-b-0 px-6 py-12 text-center sm:px-10 lg:py-14">
           <StaffLines
-            variant={layout === "aneis" ? "arc" : "wave"}
+            variant={pentagrama[layout]}
             className="text-paper/10 absolute inset-x-0 top-1/2 -z-10 h-44 w-full -translate-y-1/2"
           />
-          {layout === "circulo" ? (
+          {layout === "lira" ? (
             <>
-              <div className={cn("absolute -bottom-24 -left-16 -z-10 size-60 rounded-full opacity-25", corForma[acento])} />
-              <div className="border-paper/20 absolute bottom-8 left-32 -z-10 hidden size-16 rounded-full border sm:block" />
-              <div className={cn("absolute -top-20 -right-14 -z-10 size-52 rounded-full opacity-20", corForma[tom])} />
+              <LyreOutline className={cn("absolute -bottom-12 -left-10 -z-10 h-[125%] opacity-25 sm:left-6 sm:opacity-45", c1)} />
+              <Frequencies className={cn("absolute right-8 bottom-6 -z-10 hidden h-24 opacity-40 sm:block", c2)} />
             </>
           ) : null}
-          {layout === "arco" ? (
+          {layout === "regencia" ? (
             <>
-              <div className={cn("absolute bottom-0 -left-10 -z-10 h-52 w-44 rounded-t-full opacity-25", corForma[acento])} />
-              <div className={cn("absolute -right-8 bottom-0 -z-10 h-40 w-36 rounded-t-full opacity-25", corForma[tom])} />
-              <div className="border-paper/20 absolute top-8 right-28 -z-10 hidden size-14 rounded-full border sm:block" />
+              <BatonSweep className={cn("absolute top-1/2 -right-24 -z-10 h-[88%] -translate-y-1/2 opacity-25 sm:-right-10 sm:opacity-45", c1)} />
+              <Strings className={cn("absolute -top-8 -left-10 -z-10 hidden h-[125%] opacity-30 sm:block", c2)} />
             </>
           ) : null}
-          {layout === "aneis" ? (
+          {layout === "campana" ? (
             <>
-              <Rings className={cn("absolute -bottom-24 -left-20 -z-10 size-72 opacity-45", corTexto[acento])} count={5} />
-              <div className={cn("absolute -top-16 -right-12 -z-10 size-48 rounded-full opacity-20", corForma[tom])} />
+              <BellFlare className={cn("absolute inset-y-0 -left-24 -z-10 h-full opacity-25 sm:left-0 sm:opacity-45", c1)} />
+              <HornCoil className={cn("absolute -right-20 -bottom-24 -z-10 hidden size-80 opacity-35 sm:block", c2)} />
+            </>
+          ) : null}
+          {layout === "orquestra" ? (
+            <>
+              <OrchestraDots className={cn("absolute -bottom-3 -left-24 -z-10 w-80 opacity-20 sm:-left-12 sm:opacity-35", c1)} />
+              <BellFlare className={cn("absolute inset-y-0 right-0 -z-10 hidden h-full -scale-x-100 opacity-40 sm:block", c2)} />
+            </>
+          ) : null}
+          {layout === "cordas" ? (
+            <>
+              <Strings className={cn("absolute -top-8 -left-16 -z-10 h-[125%] opacity-25 sm:-left-4 sm:opacity-45", c1)} />
+              <BatonSweep className={cn("absolute -right-12 -bottom-6 -z-10 hidden h-[62%] opacity-35 sm:block", c2)} />
             </>
           ) : null}
 

@@ -4,7 +4,7 @@ import { paginas } from "@/lib/pagination";
 import { cn } from "@/lib/utils";
 
 export type GlassVariant = "light" | "frost" | "dark" | "gold";
-export type GlassSize = "sm" | "md" | "lg" | "icon" | "page";
+export type GlassSize = "xs" | "sm" | "md" | "lg" | "icon" | "page";
 
 const variants: Record<GlassVariant, string> = {
   light: "glass-light",
@@ -13,9 +13,10 @@ const variants: Record<GlassVariant, string> = {
   gold: "glass-gold",
 };
 const sizes: Record<GlassSize, string> = {
-  sm: "min-h-10 px-4 py-2 text-sm",
-  md: "min-h-11 px-6 py-2.5 text-[0.925rem]",
-  lg: "min-h-12 px-7 py-3 text-base",
+  xs: "min-h-[2.125rem] gap-1.5 px-3.5 py-1.5 text-[0.8125rem]",
+  sm: "min-h-[2.375rem] px-4 py-2 text-sm",
+  md: "min-h-[2.625rem] px-5 py-2 text-sm",
+  lg: "min-h-11 px-6 py-2.5 text-sm",
   icon: "size-11 shrink-0",
   page: "size-[2.625rem] shrink-0 text-sm",
 };
@@ -235,7 +236,7 @@ export function EmptyState({ title, text, icon }: { title: string; text: string;
   return (
     <div className="border-navy/20 bg-offwhite relative overflow-hidden rounded-[2rem] border border-dashed px-6 py-14 text-center">
       {icon ? <div className="text-gold-deep mx-auto mb-5 flex justify-center">{icon}</div> : null}
-      <h3 className="text-navy text-xl font-extrabold">{title}</h3>
+      <h3 className="text-navy text-lg font-bold">{title}</h3>
       <p className="text-muted-foreground mx-auto mt-3 max-w-xl text-sm">{text}</p>
     </div>
   );

@@ -1,8 +1,8 @@
 // ------------------------------------------------------------------
 // Informações institucionais centralizadas.
-// Campos vazios ("") aparecem como "A informar" na página de contato e ficam
-// ocultos no rodapé — preencha
-// com os dados oficiais da Lira Santa Rita de Viçosa.
+// Fonte única dos dados oficiais (razão social, CNPJ, endereço, telefone, redes e mapa):
+// rodapé, contato, botão do WhatsApp e dados estruturados leem daqui.
+// Campos vazios ("") ficam ocultos no site.
 // ------------------------------------------------------------------
 export const site = {
   nome: "Lira Santa Rita de Viçosa",
@@ -12,19 +12,26 @@ export const site = {
   descricao:
     "Ponto de Cultura dedicado à música, à formação musical, à valorização da cultura e ao compromisso com a comunidade.",
   // Identificação jurídica exibida no rodapé somente quando preenchida.
-  juridico: { razaoSocial: "", cnpj: "" },
+  juridico: { razaoSocial: "Associação Lira Santa Rita de Viçosa", cnpj: "20.321.683/0001-96" },
   contato: {
-    whatsapp: "", // apenas números, com DDI e DDD. Ex.: 5531999999999
-    telefone: "",
-    email: "",
-    endereco: "",
+    whatsapp: "5531990783089", // apenas números, com DDI e DDD
+    telefone: "(31) 99078-3089",
+    email: "", // ainda não informado: o site oculta o e-mail enquanto estiver vazio
+    endereco: "Avenida Bernardes Filho, 42 - Lourdes, Viçosa - MG, CEP 36572-016",
+    enderecoLinhas: ["Avenida Bernardes Filho, 42 - Lourdes", "Viçosa - MG", "CEP 36572-016"],
     horario: "",
-    mapaEmbedUrl: "", // URL de incorporação do mapa (iframe)
+    // Link oficial da localização (botões "Abrir no Google Maps" e card de endereço).
+    mapaUrl: "https://maps.app.goo.gl/L9BwGSQzbaJqFw9v5",
+    // Incorporação do mapa: pesquisa pelo local que o link oficial acima abre ("Lira Santa Rita").
+    mapaEmbedUrl:
+      "https://www.google.com/maps?q=" +
+      encodeURIComponent("Lira Santa Rita, Avenida Bernardes Filho, 42 - Lourdes, Viçosa - MG, 36572-016, Brasil") +
+      "&z=17&hl=pt-BR&output=embed",
   },
   mensagemWhatsapp: "Olá! Gostaria de saber mais sobre a Lira Santa Rita de Viçosa e suas atividades.",
   redes: [
-    { nome: "Instagram", url: "" },
-    { nome: "Facebook", url: "" },
+    { nome: "Instagram", url: "https://www.instagram.com/lira.santarita/" },
+    { nome: "Facebook", url: "https://www.facebook.com/lirasantarita.devicosa" },
     { nome: "YouTube", url: "" },
     { nome: "LinkedIn", url: "" },
   ],
@@ -32,10 +39,12 @@ export const site = {
 
 export const vazio = "A informar";
 
-export function linkWhatsapp(): string | null {
+/** Link do WhatsApp oficial; com `comMensagem`, a conversa abre com a mensagem inicial padrão. */
+export function linkWhatsapp(comMensagem = false): string | null {
   const n = site.contato.whatsapp.replace(/\D/g, "");
   if (!n) return null;
-  return `https://wa.me/${n}?text=${encodeURIComponent(site.mensagemWhatsapp)}`;
+  const base = `https://api.whatsapp.com/send/?phone=${n}`;
+  return comMensagem ? `${base}&text=${encodeURIComponent(site.mensagemWhatsapp)}` : base;
 }
 
 export const areasDeAtuacao = [

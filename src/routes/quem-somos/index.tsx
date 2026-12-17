@@ -33,7 +33,7 @@ function QuemSomos() {
             <h2 id="historia" className="text-navy text-4xl font-extrabold sm:text-5xl">
               Uma banda de música que pertence à sua comunidade
             </h2>
-            <div className="text-muted-foreground mt-7 space-y-5 text-base sm:text-lg">
+            <div className="text-muted-foreground mt-7 space-y-5 text-base">
               <p>
                 As liras e bandas de música fazem parte da vida cultural brasileira: acompanham festas, celebrações e
                 encontros, e formam músicos de geração em geração. A Lira Santa Rita de Viçosa integra essa tradição.
@@ -77,7 +77,7 @@ function QuemSomos() {
             <h2 id="identidade" className="text-4xl font-extrabold sm:text-5xl">
               A lira como símbolo
             </h2>
-            <p className="text-navy/85 mt-7 max-w-2xl text-base sm:text-lg">
+            <p className="text-navy/85 mt-7 max-w-2xl text-base">
               Instrumento associado à música desde a Antiguidade, a lira dá nome a muitas bandas brasileiras. Ela
               representa aquilo que orienta a instituição: a música como bem comum, cultivado em conjunto.
             </p>
@@ -138,7 +138,7 @@ function QuemSomos() {
                       aria-hidden="true"
                     />
                     <p className="text-gold font-display text-2xl font-extrabold">{m.ano}</p>
-                    <h3 className="mt-2 text-lg font-extrabold">{m.titulo}</h3>
+                    <h3 className="mt-2 text-[1.0625rem] font-bold">{m.titulo}</h3>
                     <p className="text-paper/75 mt-2 text-sm">{m.texto}</p>
                   </li>
                 );
@@ -203,7 +203,7 @@ function QuemSomos() {
             <h2 id="formacao" className="text-navy text-4xl font-extrabold sm:text-5xl">
               Aprender tocando, tocar convivendo
             </h2>
-            <p className="text-muted-foreground mt-7 text-base sm:text-lg">
+            <p className="text-muted-foreground mt-7 text-base">
               Na tradição das bandas de música, a formação acontece no convívio: a prática de conjunto ensina técnica,
               escuta e responsabilidade. As apresentações levam esse trabalho ao encontro do público.
             </p>
@@ -268,7 +268,7 @@ function QuemSomos() {
                 {reconhecimentos.map((r) => (
                   <li key={r.titulo} className="border-border rounded-3xl border p-7">
                     {r.ano ? <p className="text-gold-deep font-display text-sm font-bold">{r.ano}</p> : null}
-                    <h3 className="text-navy mt-1 text-lg font-extrabold">{r.titulo}</h3>
+                    <h3 className="text-navy mt-1 text-[1.0625rem] font-bold">{r.titulo}</h3>
                     {r.descricao ? <p className="text-muted-foreground mt-2 text-sm">{r.descricao}</p> : null}
                   </li>
                 ))}
@@ -283,7 +283,7 @@ function QuemSomos() {
         description="Conheça as pessoas, os projetos e as iniciativas que fazem parte da trajetória da Lira Santa Rita de Viçosa."
         tom="lavender"
         acento="navy"
-        layout="aneis"
+        layout="regencia"
       >
         <Link to="/quem-somos/equipe" className={glass("dark", "md")}>
           Conheça nossa equipe

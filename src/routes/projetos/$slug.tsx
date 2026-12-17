@@ -44,10 +44,10 @@ export const Route = createFileRoute("/projetos/$slug")({
 });
 
 // Cada projeto tem a sua paleta e a sua composição.
-const temas: Record<Projeto["variante"], { acento: Tom; forte: Tom; ctaTom: Tom; ctaAcento: Tom; ctaLayout: "circulo" | "arco" | "aneis" }> = {
-  1: { acento: "lavender", forte: "navy", ctaTom: "lavender", ctaAcento: "navy", ctaLayout: "circulo" },
-  2: { acento: "gold", forte: "bordeaux", ctaTom: "navy", ctaAcento: "gold", ctaLayout: "arco" },
-  3: { acento: "teal", forte: "teal", ctaTom: "offwhite", ctaAcento: "teal", ctaLayout: "aneis" },
+const temas: Record<Projeto["variante"], { acento: Tom; forte: Tom; ctaTom: Tom; ctaAcento: Tom; ctaLayout: "lira" | "campana" | "regencia" }> = {
+  1: { acento: "lavender", forte: "navy", ctaTom: "lavender", ctaAcento: "navy", ctaLayout: "lira" },
+  2: { acento: "gold", forte: "bordeaux", ctaTom: "navy", ctaAcento: "gold", ctaLayout: "campana" },
+  3: { acento: "teal", forte: "teal", ctaTom: "offwhite", ctaAcento: "teal", ctaLayout: "regencia" },
 };
 
 function HeroDecor({ projeto }: { projeto: Projeto }) {
@@ -110,7 +110,7 @@ function ProjetoPage() {
                     v === 3 && "rounded-[0.5rem_2rem_2rem_2rem]",
                   )}
                 >
-                  <h3 className="text-xl font-extrabold">{s.titulo}</h3>
+                  <h3 className="text-lg font-bold">{s.titulo}</h3>
                   <p className={cn("mt-3 text-sm", i === 0 ? "text-paper/85" : "text-muted-foreground")}>{s.texto}</p>
                 </article>
               </Reveal>
@@ -180,7 +180,7 @@ function ProjetoPage() {
                     </div>
                   </div>
                   <div className="border-gold mt-6 border-l-2 pl-4">
-                    <h3 className="text-navy text-xl font-extrabold">{a.titulo}</h3>
+                    <h3 className="text-navy text-lg font-bold">{a.titulo}</h3>
                     <p className="text-muted-foreground mt-2 text-sm">{a.texto}</p>
                   </div>
                 </article>

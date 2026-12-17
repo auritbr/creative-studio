@@ -24,7 +24,7 @@ export function NewsCard({ noticia }: { noticia: Noticia }) {
             {formatarData(noticia.data)}
           </time>
         </p>
-        <h3 className="text-navy mt-4 text-xl leading-snug font-extrabold">
+        <h3 className="text-navy mt-4 text-lg leading-snug font-bold">
           <Link
             to="/noticias/$slug"
             params={{ slug: noticia.slug }}

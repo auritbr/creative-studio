@@ -45,7 +45,7 @@ function Transparencia() {
             <h2 id="compromisso" className="text-navy text-3xl font-extrabold sm:text-4xl lg:text-5xl">
               Responsabilidade, organização e transparência
             </h2>
-            <div className="text-muted-foreground mt-8 space-y-6 text-base sm:text-lg">
+            <div className="text-muted-foreground mt-8 space-y-6 text-base">
               <p>
                 A Lira Santa Rita de Viçosa acredita que o trabalho desenvolvido junto à comunidade também se fortalece
                 por meio de uma gestão responsável, organizada e transparente.
@@ -75,7 +75,7 @@ function Transparencia() {
             <h2 id="acervo" className="text-navy text-3xl font-extrabold sm:text-4xl lg:text-5xl">
               Acervo institucional
             </h2>
-            <p className="text-muted-foreground mt-6 text-base sm:text-lg">
+            <p className="text-muted-foreground mt-6 text-base">
               Acesse documentos, certificados, reconhecimentos, portfólios e registros da Lira Santa Rita de Viçosa,
               organizados por categoria para facilitar a consulta pública.
             </p>
@@ -91,7 +91,7 @@ function Transparencia() {
         description="Acreditamos que o acesso à informação contribui para fortalecer a confiança, a participação e a relação da instituição com a comunidade."
         tom="teal"
         acento="lavender"
-        layout="arco"
+        layout="campana"
       >
         <Link to="/quem-somos" className={glass("light", "md")}>
           Conheça nossa história

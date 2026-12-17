@@ -168,3 +168,103 @@ export function Eyebrow({ children, className }: { children: React.ReactNode; cl
     </p>
   );
 }
+
+// ------------------------------------------------------------------
+// Desenhos de linha usados nos CTAs e na página de contato. Todos herdam
+// a cor do texto e são apenas decorativos.
+// ------------------------------------------------------------------
+type LineArtProps = { className?: string };
+const traco = { fill: "none", stroke: "currentColor", strokeWidth: 1, vectorEffect: "non-scaling-stroke" } as const;
+const lineArt = (className?: string) => ({
+  "aria-hidden": true,
+  focusable: false,
+  className: cn("pointer-events-none w-auto", className),
+} as const);
+
+/** Contorno de uma lira: dois braços curvos, travessa e cordas. */
+export function LyreOutline({ className }: LineArtProps) {
+  return (
+    <svg viewBox="0 0 200 240" {...lineArt(className)}>
+      <path {...traco} d="M62,18 C18,26 14,92 38,134 C54,164 72,190 100,200 C128,190 146,164 162,134 C186,92 182,26 138,18" />
+      <path {...traco} opacity="0.55" d="M72,36 C42,46 40,94 58,128 C70,152 84,170 100,178 C116,170 130,152 142,128 C160,94 158,46 128,36" />
+      <path {...traco} d="M38,62 H162" />
+      {[76, 88, 100, 112, 124].map((x) => (
+        <path key={x} {...traco} opacity="0.8" d={`M${x},62 V${176 - Math.abs(x - 100) * 0.8}`} />
+      ))}
+      <path {...traco} d="M100,200 V226 M74,226 H126" />
+    </svg>
+  );
+}
+
+/** Traçado da batuta de um maestro: curvas ascendentes em sequência. */
+export function BatonSweep({ className }: LineArtProps) {
+  const d = "M10,225 C70,150 110,40 165,62 C212,82 150,168 208,172 C268,176 248,56 318,42 C356,35 382,62 392,14";
+  return (
+    <svg viewBox="0 0 400 250" {...lineArt(className)}>
+      {[0, 1, 2].map((k) => (
+        <path key={k} {...traco} d={d} transform={`translate(0 ${k * 12})`} opacity={1 - k * 0.3} />
+      ))}
+      <path {...traco} d="M238,236 L384,160" />
+      <circle cx="234" cy="238" r="4" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Campânula de um instrumento de sopro vista de lado, abrindo para a esquerda. */
+export function BellFlare({ className }: LineArtProps) {
+  return (
+    <svg viewBox="0 0 240 240" {...lineArt(className)} style={{ maskImage: "linear-gradient(to left, transparent, black 45%)" }}>
+      {[0, 1, 2, 3].map((k) => {
+        const s = 8 + k * 13;
+        const e = 54 + k * 22;
+        return (
+          <g key={k} opacity={1 - k * 0.2}>
+            <path {...traco} d={`M240,${120 - s} C150,${120 - s} 70,${112 - s} 0,${120 - e}`} />
+            <path {...traco} d={`M240,${120 + s} C150,${120 + s} 70,${128 + s} 0,${120 + e}`} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+const espiral = (folga: number) =>
+  Array.from({ length: 121 }, (_, i) => {
+    const a = (i / 120) * 5 * Math.PI;
+    const r = 14 + folga + 4.6 * a;
+    return `${i ? "L" : "M"}${(100 + r * Math.cos(a)).toFixed(1)},${(100 + r * Math.sin(a)).toFixed(1)}`;
+  }).join(" ");
+
+/** Tubulação enrolada de uma trompa. */
+export function HornCoil({ className }: LineArtProps) {
+  return (
+    <svg viewBox="0 0 200 200" {...lineArt(className)}>
+      <path {...traco} d={espiral(0)} />
+      <path {...traco} opacity="0.55" d={espiral(7)} />
+    </svg>
+  );
+}
+
+/** Cordas tensionadas que convergem para o cavalete. */
+export function Strings({ className }: LineArtProps) {
+  return (
+    <svg viewBox="0 0 200 240" {...lineArt(className)}>
+      {Array.from({ length: 9 }, (_, i) => (
+        <path key={i} {...traco} d={`M${20 + i * 20},0 L${68 + i * 8},240`} opacity={0.5 + (i % 3) * 0.25} />
+      ))}
+      <path {...traco} d="M8,44 Q100,22 192,44" />
+    </svg>
+  );
+}
+
+/** Linhas verticais de alturas diferentes: frequências de um som. */
+export function Frequencies({ className, count = 26 }: LineArtProps & { count?: number }) {
+  return (
+    <svg viewBox={`0 0 ${count * 10} 100`} {...lineArt(className)}>
+      {Array.from({ length: count }, (_, i) => {
+        const h = 14 + Math.abs(Math.sin(i * 0.72) * 58) + (i % 4) * 5;
+        return <path key={i} {...traco} strokeLinecap="round" d={`M${5 + i * 10},${(50 - h / 2).toFixed(1)} V${(50 + h / 2).toFixed(1)}`} />;
+      })}
+    </svg>
+  );
+}

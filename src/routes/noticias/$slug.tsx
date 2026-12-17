@@ -62,7 +62,7 @@ function WhatsappGlyph() {
   );
 }
 
-const pill = glass("frost", "sm");
+const pill = glass("frost", "xs");
 
 function Compartilhar({ titulo }: { titulo: string }) {
   const [url, setUrl] = useState("");
@@ -99,8 +99,8 @@ function Compartilhar({ titulo }: { titulo: string }) {
   };
 
   return (
-    <div className="border-border bg-offwhite/70 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-3xl border p-6">
-      <p className="text-navy font-display font-bold">Compartilhe:</p>
+    <div className="border-border bg-offwhite/70 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[1.125rem] border px-5 py-4">
+      <p className="text-navy font-display text-[0.9375rem] font-semibold">Compartilhe:</p>
       <div className="flex flex-wrap gap-2">
         <a href={`https://wa.me/?text=${t}%20${u}`} target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no WhatsApp" className={pill}>
           <WhatsappGlyph />
@@ -169,9 +169,9 @@ function NoticiaPage() {
 
       <article className="bg-paper py-16 lg:py-20">
         <Container className="max-w-[58rem]">
-          <div className="text-foreground/90 space-y-6 text-lg leading-[1.85]">
+          <div className="text-foreground/90 space-y-5 text-base leading-[1.8]">
             {n.conteudo.map((p, i) => (
-              <p key={i} className={i === 0 ? "text-navy font-display text-xl font-semibold" : undefined}>
+              <p key={i} className={i === 0 ? "text-navy font-display text-lg font-semibold" : undefined}>
                 {p}
               </p>
             ))}

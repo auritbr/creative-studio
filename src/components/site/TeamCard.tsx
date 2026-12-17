@@ -130,7 +130,7 @@ export function TeamCard({ integrante, index = 0 }: { integrante: Integrante; in
         {integrante.exemplo ? <ExampleBadge className="absolute top-2 left-0">Espaço reservado</ExampleBadge> : null}
       </div>
       <div className="border-gold mt-6 border-l-2 pl-4">
-        <h3 className="text-navy text-lg font-extrabold">{integrante.nome}</h3>
+        <h3 className="text-navy text-[1.0625rem] font-bold">{integrante.nome}</h3>
         <p className="text-muted-foreground mt-1 text-sm">{integrante.funcao}</p>
         {integrante.instrumento ? (
           <p className="text-bordeaux mt-1 text-xs font-semibold tracking-[0.12em] uppercase">{integrante.instrumento}</p>

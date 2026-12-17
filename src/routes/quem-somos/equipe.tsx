@@ -104,7 +104,7 @@ function Equipe() {
             </div>
             <div>
               <h3 className="text-navy text-3xl font-extrabold sm:text-4xl">{naipe.titulo}</h3>
-              <p className="text-muted-foreground mt-4 max-w-lg text-base sm:text-lg">{naipe.texto}</p>
+              <p className="text-muted-foreground mt-4 max-w-lg text-base">{naipe.texto}</p>
               <StaffLines className="text-navy/25 mt-6 h-20 w-full max-w-lg" />
               <p className="text-navy font-display mt-2 text-sm font-bold">
                 {musicos.length} {musicos.length === 1 ? "espaço reservado" : "espaços reservados"} neste naipe
@@ -127,7 +127,7 @@ function Equipe() {
         description="Conheça a trajetória da Lira Santa Rita de Viçosa e os projetos que essas pessoas ajudam a realizar."
         tom="graphite"
         acento="steel"
-        layout="circulo"
+        layout="orquestra"
       >
         <Link to="/quem-somos" className={glass("gold", "md")}>
           Conheça nossa história

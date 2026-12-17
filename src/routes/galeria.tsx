@@ -29,10 +29,9 @@ function Galeria() {
     void navigate({ to: ".", search: (prev) => comParametro(prev, "ano", valor), replace: true, resetScroll: false });
 
   const anos = Array.from(new Set(albuns.map((a) => a.ano))).sort((a, b) => b - a);
-  const ano = anos.find((a) => String(a) === search.ano);
-  const lista = albuns
-    .filter((a) => ano === undefined || a.ano === ano)
-    .sort((a, b) => b.ano - a.ano);
+  // Sem ano na URL (ou com um ano sem álbuns), vale o mais recente que tem fotografias.
+  const ano = anos.find((a) => String(a) === search.ano) ?? anos[0];
+  const lista = albuns.filter((a) => a.ano === ano);
 
   return (
     <>
@@ -44,7 +43,7 @@ function Galeria() {
             label="Filtrar álbuns por ano"
             value={ano === undefined ? "" : String(ano)}
             onChange={setAno}
-            options={[{ value: "", label: "Todos os anos" }, ...anos.map((a) => ({ value: String(a), label: String(a) }))]}
+            options={anos.map((a) => ({ value: String(a), label: String(a) }))}
           />
 
           {lista.length === 0 ? (

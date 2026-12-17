@@ -98,7 +98,7 @@ function Apresentacao() {
           <h2 id="apresentacao-titulo" className="text-navy text-4xl font-extrabold sm:text-5xl">
             Tradição musical, cultura e compromisso com a comunidade
           </h2>
-          <div className="text-muted-foreground mt-7 space-y-5 text-base sm:text-lg">
+          <div className="text-muted-foreground mt-7 space-y-5 text-base">
             <p>
               A Lira Santa Rita de Viçosa é um Ponto de Cultura que reúne pessoas em torno da música: quem ensina, quem
               aprende, quem toca e quem escuta.
@@ -239,7 +239,7 @@ function Equipe() {
           <h2 id="equipe-titulo" className="text-4xl font-extrabold sm:text-5xl">
             Quem faz a música acontecer
           </h2>
-          <p className="text-paper/80 mt-7 max-w-lg text-base sm:text-lg">
+          <p className="text-paper/80 mt-7 max-w-lg text-base">
             Regência, professores, músicos e equipe institucional: cada pessoa ocupa um lugar no conjunto, como cada
             instrumento ocupa o seu na partitura.
           </p>
@@ -360,7 +360,7 @@ function Transparencia() {
           <h2 id="transparencia-titulo" className="text-4xl font-extrabold sm:text-5xl">
             Responsabilidade que também se compartilha
           </h2>
-          <p className="text-paper/85 mt-7 max-w-xl text-base sm:text-lg">
+          <p className="text-paper/85 mt-7 max-w-xl text-base">
             Como organização cultural sem fins lucrativos, a Lira mantém o compromisso de tornar acessíveis documentos e
             registros de sua atuação.
           </p>
@@ -412,7 +412,7 @@ function Index() {
         description="Conheça a Lira Santa Rita de Viçosa, acompanhe nossas atividades e descubra como fazer parte dessa trajetória."
         tom="navy"
         acento="gold"
-        layout="circulo"
+        layout="lira"
       >
         <Link to="/contato" className={glass("gold", "md")}>
           Fale conosco

@@ -21,7 +21,7 @@ const whatsappStyle = {
 
 /** Botão do WhatsApp: abre a conversa com o número oficial quando configurado em src/content/site.ts. */
 export function WhatsappButton() {
-  const href = linkWhatsapp();
+  const href = linkWhatsapp(true);
   if (href) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp" title="Conversar pelo WhatsApp" className={whatsappClass} style={whatsappStyle}>

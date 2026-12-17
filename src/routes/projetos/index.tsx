@@ -39,7 +39,7 @@ function Projetos() {
               <h2 id={`projeto-${p.slug}`} className="text-navy -mt-8 text-4xl font-extrabold sm:-mt-12 sm:text-5xl">
                 {p.nome}
               </h2>
-              <p className="text-muted-foreground mt-6 max-w-xl text-base sm:text-lg">{p.resumo}</p>
+              <p className="text-muted-foreground mt-6 max-w-xl text-base">{p.resumo}</p>
               <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
                 {p.informacoes.map((info) => (
                   <div key={info.rotulo} className="border-gold border-l-2 pl-4">
@@ -63,7 +63,7 @@ function Projetos() {
         description="Conheça nossas iniciativas, acompanhe as atividades desenvolvidas e descubra formas de participar e colaborar com a Lira Santa Rita de Viçosa."
         tom="bordeaux"
         acento="gold"
-        layout="aneis"
+        layout="cordas"
       >
         <Link to="/contato" className={glass("gold", "md")}>
           Fale conosco
