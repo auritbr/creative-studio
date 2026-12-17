@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, FileCheck2, FileText, ShieldCheck } from "lucide-react";
+import { ArrowRight, FileCheck2, FileText, Music, Newspaper, ShieldCheck, type LucideIcon } from "lucide-react";
 import { site } from "@/content/site";
-import { secaoTransparencia } from "@/content/home";
+import { secaoNoticias, secaoProjetos, secaoTransparencia } from "@/content/home";
 import { fotos } from "@/content/images";
 import { projetos } from "@/content/projects";
 import { noticias } from "@/content/news";
@@ -19,27 +19,27 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+/** Cabeçalho centralizado das seções da página inicial (mesmo padrão de Parceiros). */
+function Cabecalho({ id, icon: Icon, selo, titulo, descricao }: { id: string; icon: LucideIcon; selo: string; titulo: string; descricao: string }) {
+  return (
+    <Reveal className="mx-auto max-w-[50rem] text-center">
+      <p className="text-gold-deep font-display flex items-center justify-center gap-2 text-xs font-bold tracking-[0.22em] uppercase">
+        <Icon className="size-4" aria-hidden="true" />
+        {selo}
+      </p>
+      <h2 id={id} className="text-navy mt-5 text-4xl font-extrabold sm:text-5xl">
+        {titulo}
+      </h2>
+      <p className="text-muted-foreground mt-5 text-base">{descricao}</p>
+    </Reveal>
+  );
+}
+
 function Apresentacao() {
   return (
-    <section className="bg-paper relative overflow-hidden py-24 lg:py-32" aria-labelledby="apresentacao-titulo">
-      <Container className="grid items-center gap-16 lg:grid-cols-2">
-        <Reveal className="relative mx-auto aspect-[5/6] w-full max-w-lg">
-          <div className="bg-lavender absolute top-[8%] right-0 size-[62%] rounded-full" />
-          <StaffLines className="text-navy/25 absolute inset-x-[-10%] top-[34%] h-[36%] w-[120%]" />
-          <div className="absolute inset-y-0 left-0 w-[66%]" style={{ clipPath: "url(#clip-violino)" }}>
-            <img src={fotos.ensaio.src} alt={fotos.ensaio.alt} loading="lazy" decoding="async" className="size-full object-cover" />
-          </div>
-          <img
-            src={fotos.madeiras.src}
-            alt={fotos.madeiras.alt}
-            loading="lazy"
-            decoding="async"
-            className="border-paper absolute right-[2%] bottom-[4%] size-[40%] rounded-full border-[6px] object-cover"
-          />
-          <div className="bg-gold absolute top-[2%] right-[14%] size-[12%] rounded-full" />
-          <div className="border-bordeaux absolute bottom-0 left-[52%] size-[18%] rounded-full border" />
-        </Reveal>
-        <Reveal delay={120}>
+    <section className="bg-paper relative overflow-hidden py-20 lg:py-24" aria-labelledby="apresentacao-titulo">
+      <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
+        <Reveal>
           <Eyebrow className="text-gold-deep mb-6">Sobre nós</Eyebrow>
           <h2 id="apresentacao-titulo" className="text-navy text-4xl font-extrabold sm:text-5xl">
             Tradição musical, cultura e compromisso com a comunidade
@@ -59,6 +59,35 @@ function Apresentacao() {
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </Reveal>
+        <Reveal delay={120} className="relative isolate mx-auto w-full max-w-[36rem] py-6 lg:max-w-none">
+          {/* Pentagrama atrás da fotografia, ultrapassando suas laterais */}
+          <StaffLines className="text-navy/20 absolute inset-x-[-5%] bottom-[-1rem] -z-10 h-44 w-[110%] lg:inset-x-[-9%] lg:w-[118%]" />
+          {/* Arco aberto no canto superior direito */}
+          <svg
+            viewBox="0 0 100 100"
+            aria-hidden="true"
+            focusable="false"
+            className="text-gold-deep/70 absolute top-[-0.5rem] right-[-1rem] -z-10 size-28 lg:top-[-1.75rem] lg:right-[-3rem] lg:size-36"
+          >
+            <path d="M30,8 A62,62 0 0 1 92,70" fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            <path d="M30,20 A50,50 0 0 1 80,70" fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <img
+            src={fotos.desfile.src}
+            alt={fotos.desfile.alt}
+            width={1472}
+            height={1104}
+            loading="lazy"
+            decoding="async"
+            className="shadow-card aspect-[4/3] w-full rounded-[1.5rem] object-cover"
+          />
+          {/* Detalhe colorido no canto inferior esquerdo */}
+          <span className="absolute bottom-3 left-6 flex h-1 w-24 overflow-hidden rounded-full" aria-hidden="true">
+            <span className="bg-navy flex-[2]" />
+            <span className="bg-gold flex-1" />
+            <span className="bg-bordeaux flex-1" />
+          </span>
+        </Reveal>
       </Container>
     </section>
   );
@@ -66,28 +95,23 @@ function Apresentacao() {
 
 function ProjetosSecao() {
   return (
-    <section className="bg-paper relative overflow-hidden py-24 lg:py-32" aria-labelledby="projetos-titulo">
+    <section className="bg-paper relative overflow-hidden py-20 lg:py-24" aria-labelledby="projetos-titulo">
       <StaffLines variant="arc" className="text-navy/10 absolute inset-x-0 top-10 h-64 w-full" />
       <Container className="relative">
-        <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <Eyebrow className="text-gold-deep mb-6">Nossos projetos</Eyebrow>
-            <h2 id="projetos-titulo" className="text-navy text-4xl font-extrabold sm:text-5xl">
-              Iniciativas que levam a música mais longe
-            </h2>
-          </div>
-          <Link to="/projetos" className={glass("dark", "md", "self-start sm:self-auto")}>
-            Ver todos os projetos
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </Reveal>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <Cabecalho id="projetos-titulo" icon={Music} {...secaoProjetos} />
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projetos.map((p, i) => (
             <Reveal key={p.slug} delay={i * 100} className={i === 1 ? "lg:mt-10" : ""}>
               <ProjectCard projeto={p} />
             </Reveal>
           ))}
         </div>
+        <Reveal className="mt-12 flex justify-center">
+          <Link to="/projetos" className={glass("dark", "md")}>
+            Ver todos os projetos
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </Reveal>
       </Container>
     </section>
   );
@@ -95,27 +119,22 @@ function ProjetosSecao() {
 
 function Noticias() {
   return (
-    <section className="bg-offwhite relative py-24 lg:py-32" aria-labelledby="noticias-titulo">
+    <section className="bg-offwhite relative py-20 lg:py-24" aria-labelledby="noticias-titulo">
       <Container>
-        <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <Eyebrow className="text-gold-deep mb-6">Últimas notícias</Eyebrow>
-            <h2 id="noticias-titulo" className="text-navy text-4xl font-extrabold sm:text-5xl">
-              Acompanhe a Lira
-            </h2>
-          </div>
-          <Link to="/noticias" className={glass("dark", "md", "self-start sm:self-auto")}>
-            Ver todas as notícias
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </Reveal>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <Cabecalho id="noticias-titulo" icon={Newspaper} {...secaoNoticias} />
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {noticias.slice(0, 3).map((n, i) => (
             <Reveal key={n.slug} delay={i * 100}>
               <NewsCard noticia={n} />
             </Reveal>
           ))}
         </div>
+        <Reveal className="mt-12 flex justify-center">
+          <Link to="/noticias" className={glass("dark", "md")}>
+            Ver todas as notícias
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </Reveal>
       </Container>
     </section>
   );

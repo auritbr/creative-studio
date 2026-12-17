@@ -68,6 +68,20 @@ export const slidesIniciais: SlideInicial[] = [
   },
 ];
 
+export const secaoProjetos = {
+  selo: "Projetos",
+  titulo: "Nossos projetos",
+  descricao:
+    "Conheça as iniciativas da Lira Santa Rita de Viçosa que unem música, cultura, educação, formação musical e fortalecimento comunitário.",
+};
+
+export const secaoNoticias = {
+  selo: "Notícias",
+  titulo: "Últimas notícias",
+  descricao:
+    "Acompanhe novidades, ações, projetos, apresentações e acontecimentos recentes da Lira Santa Rita de Viçosa.",
+};
+
 export const secaoParceiros = {
   selo: "Parceiros",
   titulo: "Apoio e realização",

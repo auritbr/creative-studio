@@ -101,7 +101,7 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
     <section
       aria-roledescription="carrossel"
       aria-label="Destaques da Lira Santa Rita de Viçosa"
-      className="bg-navy-deep text-paper relative isolate h-[82svh] max-h-[50rem] min-h-[43rem] overflow-hidden lg:max-h-[46.25rem] lg:min-h-[35rem]"
+      className="bg-navy-deep text-paper relative isolate overflow-hidden"
       onKeyDown={onKeyDown}
       onFocus={onFocus}
       onBlur={onBlur}
@@ -110,7 +110,8 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <div aria-live={playing ? "off" : "polite"}>
+      {/* Todos os slides ocupam a mesma célula: a altura é a do slide mais alto e não muda na troca. */}
+      <div aria-live={playing ? "off" : "polite"} className="grid min-h-[clamp(34rem,82svh,46.25rem)]">
         {slides.map((s, i) => {
           const ativo = i === index;
           const Titulo = i === 0 ? "h1" : "h2";
@@ -123,7 +124,7 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
               aria-hidden={!ativo}
               inert={!ativo}
               data-ativo={ativo}
-              className={cn("absolute inset-0 transition-opacity duration-1000 ease-out", ativo ? "z-[1] opacity-100" : "opacity-0")}
+              className={cn("relative col-start-1 row-start-1 flex transition-opacity duration-1000 ease-out", ativo ? "z-[1] opacity-100" : "opacity-0")}
             >
               <img
                 src={s.foto.src}
@@ -140,25 +141,26 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
                 <Arte arte={s.arte} />
               </div>
 
-              <Container className="relative flex h-full items-center pt-28 pb-36 sm:pb-40 lg:pt-32 lg:pb-40">
+              {/* Topo reservado ao cabeçalho; base reservada aos indicadores e à onda. */}
+              <Container className="relative flex items-center pt-28 pb-[8.5rem] sm:pb-[9.5rem] lg:pt-32 lg:pb-[10.5rem]">
                 <div
                   className={cn(
-                    "max-w-[44rem] transition-[opacity,transform] duration-700 ease-out lg:pl-12 2xl:pl-0",
+                    "max-w-[45rem] transition-[opacity,transform] duration-700 ease-out lg:pl-12 2xl:pl-0",
                     ativo ? "translate-y-0 opacity-100 delay-200" : "translate-y-3 opacity-0",
                   )}
                 >
-                  <p className="border-paper/25 bg-paper/10 font-display inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold tracking-[0.16em] uppercase backdrop-blur-md">
+                  <p className="border-paper/25 bg-paper/10 font-display inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-bold tracking-[0.16em] uppercase backdrop-blur-md">
                     <span className="bg-gold size-1.5 rounded-full" aria-hidden="true" />
                     {s.selo}
                   </p>
-                  <Titulo className="mt-6 text-[clamp(2.1rem,4.9vw,4.1rem)] leading-[1.06] font-extrabold text-balance">{s.titulo}</Titulo>
-                  <span className="mt-6 flex items-center gap-1.5" aria-hidden="true">
+                  <Titulo className="mt-3.5 text-[length:clamp(1.875rem,min(4.6vw,6.4svh),3.5rem)] leading-[1.12] font-extrabold text-balance">{s.titulo}</Titulo>
+                  <span className="mt-4 flex items-center gap-1.5" aria-hidden="true">
                     <span className="bg-gold h-[3px] w-14 rounded-full" />
                     <span className="bg-gold/70 h-[3px] w-4 rounded-full" />
                     <span className="bg-gold/45 size-[3px] rounded-full" />
                   </span>
-                  <p className="text-paper/90 mt-6 max-w-[36rem] text-base leading-relaxed sm:text-lg">{s.descricao}</p>
-                  <div className="mt-8 flex flex-wrap gap-3">
+                  <p className="text-paper/90 mt-4 max-w-[37.5rem] text-base leading-[1.6] sm:text-lg [@media(max-height:760px)]:text-base">{s.descricao}</p>
+                  <div className="mt-6 flex flex-wrap gap-3">
                     <Link to={s.botoes[0].to} className={glass("gold", "lg")}>
                       {s.botoes[0].rotulo}
                       <ArrowRight className="size-4" aria-hidden="true" />
@@ -183,7 +185,7 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
       </button>
 
       {/* Indicadores e controle de reprodução */}
-      <div className="absolute bottom-[4.15rem] left-1/2 z-20 flex -translate-x-1/2 items-center justify-center gap-1 sm:bottom-[5.15rem] lg:bottom-[6.25rem]">
+      <div className="absolute bottom-[4rem] left-1/2 z-20 flex -translate-x-1/2 items-center justify-center gap-1 sm:bottom-[5rem] lg:bottom-[6rem]">
         <button type="button" onClick={() => ir(-1)} aria-label="Slide anterior" className={cn(setaMovel, "mr-2")}>
           <ChevronLeft className="size-4" aria-hidden="true" />
         </button>

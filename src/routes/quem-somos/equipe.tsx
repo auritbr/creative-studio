@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { fotos } from "@/content/images";
 import { apresentacaoEquipe, categoriasEquipe, equipe } from "@/content/team";
 import { seo } from "@/lib/seo";
-import { BatonSweep, BellFlare, Eyebrow, Frequencies, HornCoil, LyreOutline, StaffLines, Strings } from "@/components/music/Shapes";
+import { BatonSweep, Eyebrow, LyreOutline, StaffLines } from "@/components/music/Shapes";
 import { Container, Reveal, glass } from "@/components/site/ui";
 import { PageHero } from "@/components/site/PageHero";
 import { TeamCard, gradeEquipe } from "@/components/site/TeamCard";
@@ -16,9 +16,6 @@ export const Route = createFileRoute("/quem-somos/equipe")({
   head: () => ({ meta: seo("Nossa Equipe", descricao) }),
   component: Equipe,
 });
-
-// Pequeno desenho de linha no lado direito do cabeçalho de cada categoria.
-const marcas = [LyreOutline, BatonSweep, Strings, HornCoil, Frequencies, BellFlare];
 
 function Equipe() {
   return (
@@ -47,20 +44,16 @@ function Equipe() {
 
       <section className="bg-paper py-20 lg:py-24">
         <Container>
-          {categoriasEquipe.map((cat, n) => {
+          {categoriasEquipe.map((cat) => {
             const lista = equipe.filter((i) => i.categoria === cat.id);
             if (lista.length === 0) return null;
-            const Marca = marcas[n % marcas.length] ?? LyreOutline;
             return (
               <div key={cat.id} className="mt-16 first:mt-0 lg:mt-20">
                 <Reveal>
-                  <div className="flex items-end justify-between gap-8">
-                    <div className="max-w-3xl">
-                      <Eyebrow className="text-gold-deep mb-3">{cat.rotulo}</Eyebrow>
-                      <h2 className="text-navy text-3xl font-extrabold sm:text-4xl">{cat.titulo}</h2>
-                      <p className="text-muted-foreground mt-3 text-[0.9375rem] leading-relaxed">{cat.descricao}</p>
-                    </div>
-                    <Marca className="text-navy/25 hidden h-16 shrink-0 md:block" />
+                  <div className="mx-auto max-w-[53rem] text-center">
+                    <Eyebrow className="text-gold-deep mb-3 justify-center">{cat.rotulo}</Eyebrow>
+                    <h2 className="text-navy text-3xl font-extrabold text-balance sm:text-4xl">{cat.titulo}</h2>
+                    <p className="text-muted-foreground mt-3 text-[0.9375rem] leading-relaxed">{cat.descricao}</p>
                   </div>
                   <span className="bg-navy/15 mt-6 block h-px w-full" aria-hidden="true" />
                 </Reveal>

@@ -7,7 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { glass } from "@/components/site/ui";
 
 const EVENTO = "abrir-cookies";
-const ROTAS_DE_POLITICA = ["/politica-de-cookies", "/politica-de-privacidade", "/termos-de-uso"];
+const ROTAS_DE_POLITICA = ["/politica-de-privacidade", "/termos-de-uso"];
 
 export function abrirPreferenciasDeCookies() {
   window.dispatchEvent(new Event(EVENTO));
@@ -136,10 +136,6 @@ export function CookieConsent() {
               site. Saiba mais na{" "}
               <Link to="/politica-de-privacidade" className="font-semibold underline underline-offset-4">
                 Política de Privacidade
-              </Link>{" "}
-              e na{" "}
-              <Link to="/politica-de-cookies" className="font-semibold underline underline-offset-4">
-                Política de Cookies
               </Link>
               .
             </p>
@@ -202,8 +198,8 @@ export function CookieConsent() {
                   Política de Privacidade
                 </Link>
                 {" · "}
-                <Link to="/politica-de-cookies" className="font-semibold underline underline-offset-4">
-                  Política de Cookies
+                <Link to="/politica-de-privacidade" hash="secao-15" className="font-semibold underline underline-offset-4">
+                  Cookies e tecnologias semelhantes
                 </Link>
               </p>
               <button type="button" onClick={() => escolher(!gpc && analytics ? "granted" : "denied")} className={glass("dark", "md")}>
