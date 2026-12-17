@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { glass } from "@/components/site/ui";
-import { Dica, EVENTO_COOKIES, botaoFlutuante, interruptor } from "./shared";
+import { Dica, EVENTO_COOKIES, botaoFlutuante, interruptor, iconesSobreDourado } from "./shared";
 
 type Config = {
   escala: number;
@@ -133,7 +133,8 @@ export function AccessibilityPanel() {
         aria-expanded={aberto}
         aria-controls="painel-acessibilidade"
         aria-label="Opções de acessibilidade"
-        className={botaoFlutuante("bottom-5", "bordeaux")}
+        className={botaoFlutuante("bottom-5", "gold")}
+        style={iconesSobreDourado}
       >
         <Accessibility className="size-5" aria-hidden="true" />
         {!aberto ? <Dica>Acessibilidade</Dica> : null}

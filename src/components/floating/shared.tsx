@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { glass, type GlassVariant } from "@/components/site/ui";
 
 /** Evento que abre o modal de preferências de cookies (e fecha o painel de acessibilidade). */
@@ -8,6 +8,9 @@ export const EVENTO_COOKIES = "abrir-cookies";
 export function botaoFlutuante(posicao: string, variante: GlassVariant = "dark") {
   return glass(variante, "icon", `group fixed left-5 z-[55] size-12 ${posicao}`);
 }
+
+/** Sobre o vidro dourado, o ícone passa a ser o azul-marinho institucional. */
+export const iconesSobreDourado = { "--g-fg": "var(--navy)" } as CSSProperties;
 
 /** Interruptor em cápsula usado nos painéis de acessibilidade e de cookies. */
 export const interruptor =
