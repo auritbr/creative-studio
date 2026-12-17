@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -11,27 +12,64 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import consentDefaults from "../lib/consent-defaults.txt?raw";
+import { site } from "@/content/site";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { ShapeDefs } from "@/components/music/Shapes";
+import { CookieConsent } from "@/components/floating/CookieConsent";
+import { AccessibilityPanel } from "@/components/floating/AccessibilityPanel";
+import { VLibras, WhatsappButton } from "@/components/floating/Floating";
+import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
+function Shell({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  return (
+    <>
+      <div id="site-shell">
+        <a
+          href="#conteudo"
+          className="bg-gold text-graphite sr-only z-[100] rounded-full px-5 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Ir para o conteúdo
+        </a>
+        <ShapeDefs />
+        <Header />
+        <main id="conteudo" key={pathname} className="animate-page-in">
+          {children}
+        </main>
+        <Footer />
+        <AccessibilityPanel />
+        <WhatsappButton />
+        <VLibras />
+        <Toaster position="top-center" richColors />
+      </div>
+      <CookieConsent />
+    </>
+  );
+}
+
+function Aviso({ codigo, titulo, texto, children }: { codigo?: string; titulo: string; texto: string; children: ReactNode }) {
+  return (
+    <section className="bg-navy-deep text-paper flex min-h-[80vh] items-center px-5 pt-32 pb-24">
+      <div className="mx-auto max-w-xl text-center">
+        {codigo ? <p className="text-gold font-display text-8xl font-extrabold">{codigo}</p> : null}
+        <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">{titulo}</h1>
+        <p className="text-paper/80 mt-4">{texto}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">{children}</div>
+      </div>
+    </section>
+  );
+}
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
+    <Aviso codigo="404" titulo="Página não encontrada" texto="O endereço acessado não existe ou foi movido.">
+      <Link to="/" className="glass-btn glass-gold min-h-12 px-6">
+        Voltar para a página inicial
+      </Link>
+    </Aviso>
   );
 }
 
@@ -43,59 +81,64 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
-      </div>
-    </div>
+    <Aviso titulo="Esta página não carregou" texto="Algo deu errado. Tente novamente ou volte para a página inicial.">
+      <button
+        type="button"
+        onClick={() => {
+          router.invalidate();
+          reset();
+        }}
+        className="glass-btn glass-gold min-h-12 px-6"
+      >
+        Tentar novamente
+      </button>
+      <a href="/" className="glass-btn glass-light min-h-12 px-6">
+        Página inicial
+      </a>
+    </Aviso>
   );
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: `${site.nome} — ${site.selo}` },
+      { name: "description", content: site.descricao },
+      { name: "author", content: site.nomeCompleto },
+      { name: "theme-color", content: "#14243D" },
+      { property: "og:title", content: `${site.nome} — ${site.selo}` },
+      { property: "og:description", content: site.descricao },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    scripts: [
+      { children: consentDefaults },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": ["NGO", "MusicGroup"],
+          name: site.nomeCompleto,
+          alternateName: site.nome,
+          description: site.descricao,
+          ...(site.contato.email ? { email: site.contato.email } : {}),
+          ...(site.contato.telefone ? { telephone: site.contato.telefone } : {}),
+          ...(site.contato.endereco ? { address: site.contato.endereco } : {}),
+          sameAs: site.redes.map((r) => r.url).filter(Boolean),
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -106,7 +149,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
@@ -124,7 +167,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <Shell>
+        <Outlet />
+      </Shell>
     </QueryClientProvider>
   );
 }

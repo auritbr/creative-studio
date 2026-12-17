@@ -1,0 +1,195 @@
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { Search } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export type GlassVariant = "light" | "frost" | "dark" | "gold";
+export type GlassSize = "sm" | "md" | "lg" | "icon";
+
+const variants: Record<GlassVariant, string> = {
+  light: "glass-light",
+  frost: "glass-frost",
+  dark: "glass-dark",
+  gold: "glass-gold",
+};
+const sizes: Record<GlassSize, string> = {
+  sm: "min-h-10 px-4 py-2 text-sm",
+  md: "min-h-12 px-6 py-3 text-[0.95rem]",
+  lg: "min-h-14 px-7 py-4 text-base",
+  icon: "size-12 shrink-0",
+};
+
+/** Classes do botão Liquid Glass. Use em <Link>, <a> ou <button>. */
+export function glass(variant: GlassVariant = "frost", size: GlassSize = "md", extra?: string) {
+  return cn("glass-btn", variants[variant], sizes[size], extra);
+}
+
+export const tons = {
+  navy: "bg-navy text-paper",
+  graphite: "bg-graphite text-paper",
+  bordeaux: "bg-bordeaux text-paper",
+  teal: "bg-teal text-paper",
+  lavender: "bg-lavender text-navy",
+  steel: "bg-steel text-navy",
+  gold: "bg-gold text-graphite",
+  offwhite: "bg-offwhite text-navy",
+  paper: "bg-paper text-navy",
+} as const;
+export type Tom = keyof typeof tons;
+
+export const corFundo = {
+  navy: "bg-navy",
+  graphite: "bg-graphite",
+  bordeaux: "bg-bordeaux",
+  teal: "bg-teal",
+  lavender: "bg-lavender",
+  steel: "bg-steel",
+  gold: "bg-gold",
+  offwhite: "bg-offwhite",
+  paper: "bg-paper",
+} as const satisfies Record<Tom, string>;
+
+export function tomEscuro(tom: Tom) {
+  return tom === "navy" || tom === "graphite" || tom === "bordeaux" || tom === "teal";
+}
+
+/** Entrada gradual dos elementos ao rolar a página. */
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("is-in");
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} data-reveal="" className={className} style={{ "--d": `${delay}ms` } as CSSProperties}>
+      {children}
+    </div>
+  );
+}
+
+export function Container({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10", className)}>{children}</div>;
+}
+
+export function ExampleBadge({ className, children = "Exemplo" }: { className?: string; children?: ReactNode }) {
+  return (
+    <span
+      className={cn(
+        "glass-panel-dark text-paper inline-flex items-center rounded-full px-3 py-1 text-[0.68rem] font-semibold tracking-[0.14em] uppercase",
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+export type Opcao = { value: string; label: string };
+
+/** Filtros em cápsulas Liquid Glass. */
+export function FilterPills({
+  options,
+  value,
+  onChange,
+  label,
+  className,
+}: {
+  options: Opcao[];
+  value: string;
+  onChange: (value: string) => void;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <div role="group" aria-label={label} className={cn("flex flex-wrap gap-2", className)}>
+      {options.map((o) => {
+        const active = o.value === value;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(o.value)}
+            className={glass(active ? "dark" : "frost", "sm")}
+          >
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function SearchField({
+  value,
+  onChange,
+  label,
+  placeholder,
+  className,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  label: string;
+  placeholder: string;
+  className?: string;
+}) {
+  return (
+    <label className={cn("glass-panel-light relative flex min-h-12 items-center gap-3 rounded-full px-5", className)}>
+      <Search className="text-navy/60 size-4 shrink-0" aria-hidden="true" />
+      <span className="sr-only">{label}</span>
+      <input
+        type="search"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="text-navy placeholder:text-navy/50 w-full min-w-0 bg-transparent py-2 text-sm outline-hidden"
+      />
+    </label>
+  );
+}
+
+export function EmptyState({ title, text, icon }: { title: string; text: string; icon?: ReactNode }) {
+  return (
+    <div className="border-navy/20 bg-offwhite relative overflow-hidden rounded-[2rem] border border-dashed px-6 py-14 text-center">
+      {icon ? <div className="text-gold-deep mx-auto mb-5 flex justify-center">{icon}</div> : null}
+      <h3 className="text-navy text-xl font-extrabold">{title}</h3>
+      <p className="text-muted-foreground mx-auto mt-3 max-w-xl text-sm">{text}</p>
+    </div>
+  );
+}
+
+/** Atualiza um parâmetro de busca da URL, removendo-o quando vazio. */
+export function comParametro<T extends Record<string, unknown>>(prev: T, chave: keyof T, valor: string): T {
+  const next = { ...prev };
+  if (valor) (next as Record<string, unknown>)[chave as string] = valor;
+  else delete next[chave];
+  return next;
+}
+
+export function texto(v: unknown): string | undefined {
+  return typeof v === "string" && v.trim() ? v.slice(0, 120) : undefined;
+}
