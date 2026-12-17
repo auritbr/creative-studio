@@ -7,7 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { glass } from "@/components/site/ui";
 
 const EVENTO = "abrir-cookies";
-const ROTAS_DE_POLITICA = ["/politica-de-cookies", "/politica-de-privacidade"];
+const ROTAS_DE_POLITICA = ["/politica-de-cookies", "/politica-de-privacidade", "/termos-de-uso"];
 
 export function abrirPreferenciasDeCookies() {
   window.dispatchEvent(new Event(EVENTO));

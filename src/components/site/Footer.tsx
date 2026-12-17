@@ -119,6 +119,7 @@ export function Footer() {
             <h2 className={tituloGrupo}>Legal</h2>
             <ul className="mt-3 space-y-1.5 text-sm leading-normal">
               <li><Link to="/politica-de-privacidade" className={link}>Política de Privacidade</Link></li>
+              <li><Link to="/termos-de-uso" className={link}>Termos de Uso</Link></li>
               <li><Link to="/politica-de-cookies" className={link}>Política de Cookies</Link></li>
               <li><Link to="/acessibilidade" className={link}>Declaração de Acessibilidade</Link></li>
             </ul>

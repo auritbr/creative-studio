@@ -422,3 +422,56 @@ html.lightbox-open #vlibras-access-wrapper {
     top: var(--y) !important;
   }
 }
+
+/* Folha dos documentos legais (Política de Privacidade e Termos de Uso) */
+@utility doc-sheet {
+  box-shadow:
+    0 1px 2px color-mix(in oklab, var(--navy) 5%, transparent),
+    0 12px 32px -24px color-mix(in oklab, var(--navy) 28%, transparent);
+}
+
+/* Impressão dos documentos legais: só a folha, sem navegação nem botões flutuantes. */
+@media print {
+  html:has(.doc-sheet) #site-shell > :not(main),
+  html:has(.doc-sheet) body > :not(#site-shell) {
+    display: none !important;
+  }
+  html:has(.doc-sheet),
+  html:has(.doc-sheet) body {
+    background: #fff !important;
+  }
+  html:has(.doc-sheet) main {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .doc-area {
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  .doc-sheet {
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #000;
+  }
+  .doc-sheet h2,
+  .doc-sheet h3,
+  .doc-sheet h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .doc-sheet h3 + div {
+    break-after: avoid;
+  }
+  .doc-sheet li,
+  .doc-sheet dl > * {
+    break-inside: avoid;
+  }
+  .doc-sheet p {
+    orphans: 3;
+    widows: 3;
+  }
+}

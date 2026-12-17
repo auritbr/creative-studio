@@ -37,4 +37,5 @@ use the editor.
 - Buttons, filters and nav controls use the `glass()` helper from `src/components/site/ui.tsx` (Liquid Glass variants), not shadcn `Button`.
 - Instrument-shaped masks are SVG clip paths defined once in `ShapeDefs` (`src/components/music/Shapes.tsx`) and referenced as `url(#clip-…)`.
 - The contact form saves to `contact_submissions` through `src/lib/contact.functions.ts` and notifies the project owner with `notifyOwner`; never simulate sending.
+- Legal documents (privacy policy, terms of use) are structured data in `src/content/legal/*.ts` rendered by `LegalDocument` (`src/components/site/LegalDocument.tsx`); the index is derived from the sections. Why: the official text must stay verbatim and both pages must share one layout.
 - Cookie consent goes through `src/lib/consent.ts`; optional tags must check `canTrack` before loading.

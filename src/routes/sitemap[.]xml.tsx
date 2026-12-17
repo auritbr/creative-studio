@@ -19,6 +19,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...noticias.filter((n) => !n.exemplo).map((n) => `/noticias/${n.slug}`),
           "/contato",
           "/politica-de-privacidade",
+          "/termos-de-uso",
           "/politica-de-cookies",
           "/acessibilidade",
         ];
