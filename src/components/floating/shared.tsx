@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import { glass } from "@/components/site/ui";
+import { glass, type GlassVariant } from "@/components/site/ui";
 
 /** Evento que abre o modal de preferências de cookies (e fecha o painel de acessibilidade). */
 export const EVENTO_COOKIES = "abrir-cookies";
 
 /** Botão flutuante circular (48px) do canto inferior esquerdo. */
-export function botaoFlutuante(posicao: string) {
-  return glass("dark", "icon", `group fixed left-5 z-[55] size-12 ${posicao}`);
+export function botaoFlutuante(posicao: string, variante: GlassVariant = "dark") {
+  return glass(variante, "icon", `group fixed left-5 z-[55] size-12 ${posicao}`);
 }
 
 /** Interruptor em cápsula usado nos painéis de acessibilidade e de cookies. */

@@ -133,7 +133,7 @@ export function AccessibilityPanel() {
         aria-expanded={aberto}
         aria-controls="painel-acessibilidade"
         aria-label="Opções de acessibilidade"
-        className={botaoFlutuante("bottom-5")}
+        className={botaoFlutuante("bottom-5", "bordeaux")}
       >
         <Accessibility className="size-5" aria-hidden="true" />
         {!aberto ? <Dica>Acessibilidade</Dica> : null}

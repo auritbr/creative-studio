@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { paginas } from "@/lib/pagination";
 import { cn } from "@/lib/utils";
 
-export type GlassVariant = "light" | "frost" | "dark" | "gold";
+export type GlassVariant = "light" | "frost" | "dark" | "gold" | "bordeaux";
 export type GlassSize = "xs" | "sm" | "md" | "lg" | "icon" | "page";
 
 const variants: Record<GlassVariant, string> = {
@@ -11,6 +11,7 @@ const variants: Record<GlassVariant, string> = {
   frost: "glass-frost",
   dark: "glass-dark",
   gold: "glass-gold",
+  bordeaux: "glass-bordeaux",
 };
 const sizes: Record<GlassSize, string> = {
   xs: "min-h-[2.125rem] gap-1.5 px-3.5 py-1.5 text-[0.8125rem]",

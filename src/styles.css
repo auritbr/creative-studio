@@ -271,6 +271,16 @@
   --g-shadow: color-mix(in oklab, var(--gold-deep) 32%, transparent);
 }
 
+/* botões flutuantes de acessibilidade: bordô institucional */
+@utility glass-bordeaux {
+  --g-fg: var(--paper);
+  --g-bg: color-mix(in oklab, var(--bordeaux) 94%, transparent);
+  --g-bg-hover: var(--bordeaux);
+  --g-border: color-mix(in oklab, var(--paper) 14%, var(--bordeaux));
+  --g-hi: color-mix(in oklab, var(--paper) 12%, transparent);
+  --g-shadow: color-mix(in oklab, var(--bordeaux) 32%, transparent);
+}
+
 @utility glass-panel-dark {
   background: color-mix(in oklab, var(--navy-deep) 86%, transparent);
   backdrop-filter: blur(22px) saturate(170%);
