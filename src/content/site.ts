@@ -1,6 +1,7 @@
 // ------------------------------------------------------------------
 // Informações institucionais centralizadas.
-// Campos vazios ("") aparecem no site como "A informar" — preencha
+// Campos vazios ("") aparecem como "A informar" na página de contato e ficam
+// ocultos no rodapé — preencha
 // com os dados oficiais da Lira Santa Rita de Viçosa.
 // ------------------------------------------------------------------
 export const site = {
@@ -10,8 +11,8 @@ export const site = {
   slogan: "Música, cultura e formação que conectam gerações.",
   descricao:
     "Ponto de Cultura dedicado à música, à formação musical, à valorização da cultura e ao compromisso com a comunidade.",
-  apresentacao:
-    "Organização cultural sem fins lucrativos e Ponto de Cultura, a Lira Santa Rita de Viçosa atua na promoção da música, da cultura e da formação musical junto à comunidade.",
+  // Identificação jurídica exibida no rodapé somente quando preenchida.
+  juridico: { razaoSocial: "", cnpj: "" },
   contato: {
     whatsapp: "", // apenas números, com DDI e DDD. Ex.: 5531999999999
     telefone: "",
@@ -25,6 +26,7 @@ export const site = {
     { nome: "Instagram", url: "" },
     { nome: "Facebook", url: "" },
     { nome: "YouTube", url: "" },
+    { nome: "LinkedIn", url: "" },
   ],
 };
 

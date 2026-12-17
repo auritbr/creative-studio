@@ -14,7 +14,9 @@ function WhatsappIcon() {
 const whatsappClass = glass("light", "icon", "fixed right-4 bottom-4 z-[55] size-14");
 const whatsappStyle = {
   "--g-bg": "color-mix(in oklab, #25D366 88%, transparent)",
-  "--g-shadow": "color-mix(in oklab, #128C7E 70%, transparent)",
+  "--g-bg-hover": "#25D366",
+  "--g-border": "color-mix(in oklab, white 35%, transparent)",
+  "--g-shadow": "color-mix(in oklab, #128C7E 40%, transparent)",
 } as React.CSSProperties;
 
 /** Botão do WhatsApp: abre a conversa com o número oficial quando configurado em src/content/site.ts. */

@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Newspaper } from "lucide-react";
 import { fotos } from "@/content/images";
 import { categoriasNoticia, noticias } from "@/content/news";
 import { seo } from "@/lib/seo";
-import { Container, EmptyState, FilterPills, Reveal, SearchField, comParametro, glass, texto } from "@/components/site/ui";
+import { totalDePaginas } from "@/lib/pagination";
+import { Container, EmptyState, FilterPills, Pagination, Reveal, SearchField, texto } from "@/components/site/ui";
 import { PageHero } from "@/components/site/PageHero";
 import { NewsCard } from "@/components/site/NewsCard";
 
@@ -12,8 +13,10 @@ const descricao =
   "Notícias, registros e informações sobre projetos, oficinas, apresentações, eventos, ações comunitárias e outros acontecimentos que fazem parte da atuação da Lira Santa Rita de Viçosa.";
 
 export const Route = createFileRoute("/noticias/")({
-  validateSearch: (s: Record<string, unknown>): { categoria?: string; q?: string } => {
-    const out: { categoria?: string; q?: string } = {};
+  validateSearch: (s: Record<string, unknown>): { categoria?: string; q?: string; pagina?: number } => {
+    const out: { categoria?: string; q?: string; pagina?: number } = {};
+    const pagina = Math.floor(Number(s["pagina"]));
+    if (Number.isFinite(pagina) && pagina > 1) out.pagina = pagina;
     const categoria = texto(s["categoria"]);
     const q = texto(s["q"]);
     if (categoria) out.categoria = categoria;
@@ -29,10 +32,36 @@ const POR_PAGINA = 6;
 function Noticias() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const [visiveis, setVisiveis] = useState(POR_PAGINA);
-  const set = (chave: "categoria" | "q", valor: string) => {
-    setVisiveis(POR_PAGINA);
-    void navigate({ to: ".", search: (prev) => comParametro(prev, chave, valor), replace: true, resetScroll: false });
+  const listaRef = useRef<HTMLDivElement>(null);
+  // filtros e pesquisa voltam para a primeira página
+  const set = (chave: "categoria" | "q", valor: string) =>
+    void navigate({
+      to: ".",
+      search: (prev) => {
+        const next = { ...prev };
+        delete next.pagina;
+        if (valor) next[chave] = valor;
+        else delete next[chave];
+        return next;
+      },
+      replace: true,
+      resetScroll: false,
+    });
+  const irParaPagina = (p: number) => {
+    void navigate({
+      to: ".",
+      search: (prev) => {
+        const next = { ...prev };
+        if (p > 1) next.pagina = p;
+        else delete next.pagina;
+        return next;
+      },
+      resetScroll: false,
+    });
+    const semMovimento =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.classList.contains("a11y-motion");
+    listaRef.current?.scrollIntoView({ behavior: semMovimento ? "auto" : "smooth", block: "start" });
   };
 
   const categoria = categoriasNoticia.find((c) => c === search.categoria) ?? "";
@@ -40,7 +69,9 @@ function Noticias() {
   const lista = noticias
     .filter((n) => !categoria || n.categoria === categoria)
     .filter((n) => !q || `${n.titulo} ${n.resumo}`.toLowerCase().includes(q));
-  const temExemplos = noticias.some((n) => n.exemplo);
+  const total = totalDePaginas(lista.length, POR_PAGINA);
+  const pagina = Math.min(search.pagina ?? 1, total);
+  const visiveis = lista.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
 
   return (
     <>
@@ -48,7 +79,7 @@ function Noticias() {
 
       <section className="bg-offwhite py-20 lg:py-28">
         <Container>
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div ref={listaRef} className="flex scroll-mt-28 flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <FilterPills
               className="lg:max-w-3xl"
               label="Filtrar notícias por categoria"
@@ -65,13 +96,6 @@ function Noticias() {
             />
           </div>
 
-          {temExemplos ? (
-            <p className="border-gold bg-paper text-muted-foreground mt-8 max-w-3xl rounded-r-2xl border-l-2 p-5 text-sm">
-              As notícias abaixo são exemplos de estrutura, com imagens ilustrativas. As notícias oficiais serão
-              publicadas pela instituição.
-            </p>
-          ) : null}
-
           {lista.length === 0 ? (
             <div className="mt-12">
               <EmptyState
@@ -83,7 +107,7 @@ function Noticias() {
           ) : (
             <>
               <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {lista.slice(0, visiveis).map((n, i) => (
+                {visiveis.map((n, i) => (
                   <li key={n.slug}>
                     <Reveal delay={(i % 3) * 80} className="h-full">
                       <NewsCard noticia={n} />
@@ -91,13 +115,7 @@ function Noticias() {
                   </li>
                 ))}
               </ul>
-              {lista.length > visiveis ? (
-                <div className="mt-12 text-center">
-                  <button type="button" onClick={() => setVisiveis((v) => v + POR_PAGINA)} className={glass("dark", "lg")}>
-                    Carregar mais notícias
-                  </button>
-                </div>
-              ) : null}
+              <Pagination className="mt-12" label="Paginação das notícias" page={pagina} total={total} onChange={irParaPagina} />
             </>
           )}
         </Container>

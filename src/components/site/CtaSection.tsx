@@ -1,14 +1,27 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { instrumentos, type Foto, type InstrumentoKey } from "@/content/images";
-import { Rings, SoundBars, StaffLines } from "@/components/music/Shapes";
-import { Container, Reveal, corFundo, tomEscuro, tons, type Tom } from "./ui";
+import { Rings, StaffLines } from "@/components/music/Shapes";
+import { Container, Reveal, corFundo, type Tom } from "./ui";
 
 type Layout = "circulo" | "arco" | "aneis";
 
+const corTexto: Record<Tom, string> = {
+  navy: "text-steel",
+  graphite: "text-steel",
+  bordeaux: "text-bordeaux",
+  teal: "text-teal",
+  lavender: "text-lavender",
+  steel: "text-steel",
+  gold: "text-gold",
+  offwhite: "text-paper",
+  paper: "text-paper",
+};
+const corForma: Record<Tom, string> = { ...corFundo, navy: "bg-steel", graphite: "bg-steel", offwhite: "bg-paper" };
+
 /**
- * CTA final. Cada página combina um tom, um instrumento e uma composição
- * (círculo, arco ou anéis) para ter uma identidade própria.
+ * CTA final, compacto e contínuo com o rodapé (mesma cor de fundo).
+ * Cada página mantém as suas cores (tom e acento) e a sua composição
+ * (círculo, arco ou anéis) nas formas discretas das laterais.
  */
 export function CtaSection({
   title,
@@ -16,98 +29,48 @@ export function CtaSection({
   children,
   tom = "navy",
   acento = "gold",
-  instrumento = "lira",
   layout = "circulo",
-  foto,
 }: {
   title: string;
   description: string;
   children: ReactNode;
   tom?: Tom;
   acento?: Tom;
-  instrumento?: InstrumentoKey;
   layout?: Layout;
-  foto?: Foto;
 }) {
-  const escuro = tomEscuro(tom);
-  const img = instrumentos[instrumento];
-  const invert = layout === "arco";
-
   return (
-    <section className={cn("relative isolate overflow-hidden", tons[tom])}>
-      <StaffLines
-        flow
-        variant={layout === "aneis" ? "arc" : "wave"}
-        className={cn("absolute inset-x-0 top-1/2 -z-10 h-72 w-full -translate-y-1/2", escuro ? "text-paper/15" : "text-navy/15")}
-      />
-      <Container className="py-20 lg:py-28">
-        <div className={cn("grid items-center gap-14 lg:grid-cols-2", invert && "lg:[&>*:first-child]:order-2")}>
-          <Reveal>
-            <SoundBars className={cn("mb-8 h-10", escuro ? "text-gold" : "text-bordeaux")} count={22} />
-            <h2 className="text-4xl font-extrabold sm:text-5xl lg:text-6xl">{title}</h2>
-            <p className={cn("mt-6 max-w-xl text-base sm:text-lg", escuro ? "text-paper/80" : "text-navy/80")}>
-              {description}
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">{children}</div>
-          </Reveal>
+    <section className="bg-navy-deep text-paper pt-10 sm:pt-12">
+      <Container>
+        <div className="border-paper/15 relative isolate overflow-hidden rounded-t-[2rem] border border-b-0 px-6 py-12 text-center sm:px-10 lg:py-14">
+          <StaffLines
+            variant={layout === "aneis" ? "arc" : "wave"}
+            className="text-paper/10 absolute inset-x-0 top-1/2 -z-10 h-44 w-full -translate-y-1/2"
+          />
+          {layout === "circulo" ? (
+            <>
+              <div className={cn("absolute -bottom-24 -left-16 -z-10 size-60 rounded-full opacity-25", corForma[acento])} />
+              <div className="border-paper/20 absolute bottom-8 left-32 -z-10 hidden size-16 rounded-full border sm:block" />
+              <div className={cn("absolute -top-20 -right-14 -z-10 size-52 rounded-full opacity-20", corForma[tom])} />
+            </>
+          ) : null}
+          {layout === "arco" ? (
+            <>
+              <div className={cn("absolute bottom-0 -left-10 -z-10 h-52 w-44 rounded-t-full opacity-25", corForma[acento])} />
+              <div className={cn("absolute -right-8 bottom-0 -z-10 h-40 w-36 rounded-t-full opacity-25", corForma[tom])} />
+              <div className="border-paper/20 absolute top-8 right-28 -z-10 hidden size-14 rounded-full border sm:block" />
+            </>
+          ) : null}
+          {layout === "aneis" ? (
+            <>
+              <Rings className={cn("absolute -bottom-24 -left-20 -z-10 size-72 opacity-45", corTexto[acento])} count={5} />
+              <div className={cn("absolute -top-16 -right-12 -z-10 size-48 rounded-full opacity-20", corForma[tom])} />
+            </>
+          ) : null}
 
-          <Reveal delay={120} className="relative mx-auto aspect-square w-full max-w-md lg:max-w-lg">
-            {layout === "circulo" ? (
-              <>
-                <div className={cn("absolute inset-[6%] rounded-full", corFundo[acento])} />
-                {foto ? (
-                  <img
-                    src={foto.src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute top-[4%] right-[2%] size-[38%] rounded-full object-cover ring-4 ring-current/20"
-                  />
-                ) : null}
-                <div className={cn("absolute -bottom-2 -left-2 size-[26%] rounded-full border", escuro ? "border-paper/40" : "border-navy/30")} />
-              </>
-            ) : null}
-            {layout === "arco" ? (
-              <>
-                <div className={cn("absolute inset-x-[8%] top-[6%] bottom-0 rounded-t-full", corFundo[acento])} />
-                {foto ? (
-                  <img
-                    src={foto.src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-x-[16%] top-[14%] bottom-0 h-[86%] w-[68%] rounded-t-full object-cover opacity-90"
-                  />
-                ) : null}
-                <div className={cn("absolute -right-3 bottom-[8%] size-[30%] rounded-full", escuro ? "bg-paper/10" : "bg-navy/10")} />
-              </>
-            ) : null}
-            {layout === "aneis" ? (
-              <>
-                <Rings className={cn("absolute inset-0 size-full", escuro ? "text-paper/40" : "text-navy/35")} count={5} />
-                <div className={cn("absolute inset-[22%] rounded-full", corFundo[acento])} />
-                {foto ? (
-                  <img
-                    src={foto.src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute bottom-[2%] left-0 size-[34%] object-cover"
-                    style={{ clipPath: "url(#clip-lira)" }}
-                  />
-                ) : null}
-              </>
-            ) : null}
-            <img
-              src={img.src}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className={cn(
-                "animate-drift absolute object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.35)]",
-                layout === "arco" ? "top-[-4%] right-[-8%] h-[70%] w-[70%]" : "inset-[4%] size-[92%]",
-              )}
-            />
+          <Reveal className="mx-auto max-w-3xl">
+            <h2 className="text-2xl leading-tight font-extrabold sm:text-3xl lg:text-4xl">{title}</h2>
+            <p className="text-paper/75 mx-auto mt-4 max-w-2xl text-base sm:text-lg">{description}</p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">{children}</div>
           </Reveal>
         </div>
       </Container>

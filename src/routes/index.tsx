@@ -412,14 +412,12 @@ function Index() {
         description="Conheça a Lira Santa Rita de Viçosa, acompanhe nossas atividades e descubra como fazer parte dessa trajetória."
         tom="navy"
         acento="gold"
-        instrumento="lira"
         layout="circulo"
-        foto={fotos.regencia}
       >
-        <Link to="/contato" className={glass("gold", "lg")}>
+        <Link to="/contato" className={glass("gold", "md")}>
           Fale conosco
         </Link>
-        <Link to="/projetos" className={glass("light", "lg")}>
+        <Link to="/projetos" className={glass("light", "md")}>
           Conheça nossos projetos
         </Link>
       </CtaSection>

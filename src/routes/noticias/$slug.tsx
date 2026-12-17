@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Check, Facebook, Link2, Mail } from "lucide-react";
+import { ArrowLeft, CalendarDays, Check, Facebook, Instagram, Link2, Linkedin, Tag } from "lucide-react";
 import { toast } from "sonner";
 import { formatarData, getNoticia, noticias } from "@/content/news";
 import { seo } from "@/lib/seo";
 import { SoundBars, StaffLines } from "@/components/music/Shapes";
-import { Container, ExampleBadge, glass } from "@/components/site/ui";
+import { Container, glass } from "@/components/site/ui";
 import { PhotoGrid } from "@/components/site/Gallery";
 import { NewsCard } from "@/components/site/NewsCard";
 
@@ -57,10 +57,12 @@ export const Route = createFileRoute("/noticias/$slug")({
 function WhatsappGlyph() {
   return (
     <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
-      <path d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413A11.815 11.815 0 0012.05 0zm0 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884z" />
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
     </svg>
   );
 }
+
+const pill = glass("frost", "sm");
 
 function Compartilhar({ titulo }: { titulo: string }) {
   const [url, setUrl] = useState("");
@@ -68,31 +70,59 @@ function Compartilhar({ titulo }: { titulo: string }) {
   useEffect(() => setUrl(window.location.href), []);
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(titulo);
-  const copiar = async () => {
+
+  const copiar = async (): Promise<boolean> => {
     try {
-      await navigator.clipboard.writeText(url);
-      setCopiado(true);
-      toast.success("Link copiado.");
-      setTimeout(() => setCopiado(false), 2500);
+      await navigator.clipboard.writeText(url || window.location.href);
+      return true;
     } catch {
       toast.error("Não foi possível copiar o link.");
+      return false;
     }
   };
+  const copiarLink = async () => {
+    if (!(await copiar())) return;
+    setCopiado(true);
+    setTimeout(() => setCopiado(false), 2500);
+  };
+  // O Instagram não tem endereço de compartilhamento na web: usa o compartilhamento do aparelho ou copia o link.
+  const instagram = async () => {
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: titulo, url: url || window.location.href });
+        return;
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") return;
+      }
+    }
+    if (await copiar()) toast("Link copiado. Cole no Instagram para compartilhar.");
+  };
+
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <p className="text-navy font-display mr-2 text-sm font-bold">Compartilhar</p>
-      <a href={`https://wa.me/?text=${t}%20${u}`} target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no WhatsApp" className={glass("frost", "sm", "size-11 px-0")}>
-        <WhatsappGlyph />
-      </a>
-      <a href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no Facebook" className={glass("frost", "sm", "size-11 px-0")}>
-        <Facebook className="size-4" aria-hidden="true" />
-      </a>
-      <a href={`mailto:?subject=${t}&body=${u}`} aria-label="Compartilhar por e-mail" className={glass("frost", "sm", "size-11 px-0")}>
-        <Mail className="size-4" aria-hidden="true" />
-      </a>
-      <button type="button" onClick={copiar} aria-label="Copiar link da notícia" className={glass("frost", "sm", "size-11 px-0")}>
-        {copiado ? <Check className="size-4" aria-hidden="true" /> : <Link2 className="size-4" aria-hidden="true" />}
-      </button>
+    <div className="border-border bg-offwhite/70 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-3xl border p-6">
+      <p className="text-navy font-display font-bold">Compartilhe:</p>
+      <div className="flex flex-wrap gap-2">
+        <a href={`https://wa.me/?text=${t}%20${u}`} target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no WhatsApp" className={pill}>
+          <WhatsappGlyph />
+          WhatsApp
+        </a>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no Facebook" className={pill}>
+          <Facebook className="size-4" aria-hidden="true" />
+          Facebook
+        </a>
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no LinkedIn" className={pill}>
+          <Linkedin className="size-4" aria-hidden="true" />
+          LinkedIn
+        </a>
+        <button type="button" onClick={instagram} aria-label="Compartilhar no Instagram" className={pill}>
+          <Instagram className="size-4" aria-hidden="true" />
+          Instagram
+        </button>
+        <button type="button" onClick={copiarLink} className={pill}>
+          {copiado ? <Check className="size-4" aria-hidden="true" /> : <Link2 className="size-4" aria-hidden="true" />}
+          <span aria-live="polite">{copiado ? "Link copiado!" : "Copiar link"}</span>
+        </button>
+      </div>
     </div>
   );
 }
@@ -108,38 +138,38 @@ function NoticiaPage() {
 
   return (
     <>
-      <section className="bg-navy-deep text-paper relative isolate overflow-hidden pt-36 pb-40 lg:pt-44">
-        <StaffLines flow className="text-gold/30 absolute inset-x-0 bottom-10 -z-10 h-56 w-full" />
-        <Container className="max-w-4xl">
-          <Link to="/noticias" className={glass("light", "sm")}>
+      <section className="bg-navy-deep text-paper relative isolate flex min-h-[27.5rem] items-end overflow-hidden">
+        <img src={n.capa.src} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 size-full object-cover" />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(90deg, color-mix(in oklab, var(--navy-deep) 94%, transparent) 0%, color-mix(in oklab, var(--navy-deep) 78%, transparent) 48%, color-mix(in oklab, var(--navy-deep) 38%, transparent) 100%), linear-gradient(0deg, color-mix(in oklab, var(--navy-deep) 60%, transparent), transparent 60%)",
+          }}
+        />
+        <StaffLines flow className="text-gold/30 absolute inset-x-0 -bottom-6 -z-10 h-40 w-full" />
+        <Container className="pt-32 pb-12 lg:pt-36 lg:pb-14">
+          <Link to="/noticias" className="text-paper/85 hover:text-gold font-display inline-flex min-h-11 items-center gap-2 text-sm font-semibold transition-colors">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Voltar para notícias
+            Voltar para Notícias
           </Link>
-          <p className="mt-10 flex flex-wrap items-center gap-3 text-sm font-semibold">
-            <span className="text-gold tracking-[0.16em] uppercase">{n.categoria}</span>
-            <span className="bg-paper/50 size-1 rounded-full" aria-hidden="true" />
-            <time dateTime={n.data ?? undefined} className="text-paper/80">
-              {formatarData(n.data)}
-            </time>
-            {n.exemplo ? <ExampleBadge>Conteúdo de exemplo</ExampleBadge> : null}
-          </p>
-          <h1 className="mt-5 text-4xl font-extrabold sm:text-5xl lg:text-6xl">{n.titulo}</h1>
-          <p className="text-paper/85 mt-6 max-w-2xl text-lg">{n.resumo}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+            <span className="bg-gold text-graphite inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5">
+              <Tag className="size-3.5" aria-hidden="true" />
+              {n.categoria}
+            </span>
+            <span className="border-paper/25 bg-paper/10 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 backdrop-blur-md">
+              <CalendarDays className="size-3.5" aria-hidden="true" />
+              <time dateTime={n.data ?? undefined}>{formatarData(n.data)}</time>
+            </span>
+          </div>
+          <h1 className="mt-5 max-w-4xl text-3xl leading-[1.18] font-extrabold sm:text-4xl lg:text-5xl">{n.titulo}</h1>
         </Container>
       </section>
 
-      <article className="bg-paper pb-24">
-        <Container className="max-w-5xl">
-          <img
-            src={n.capa.src}
-            alt={n.capa.alt}
-            fetchPriority="high"
-            decoding="async"
-            className="shadow-lift relative -mt-24 aspect-[16/9] w-full rounded-[2.5rem_2.5rem_2.5rem_0.75rem] object-cover"
-          />
-        </Container>
-        <Container className="max-w-3xl">
-          <div className="text-foreground/90 mt-14 space-y-6 text-lg leading-[1.85]">
+      <article className="bg-paper py-16 lg:py-20">
+        <Container className="max-w-[58rem]">
+          <div className="text-foreground/90 space-y-6 text-lg leading-[1.85]">
             {n.conteudo.map((p, i) => (
               <p key={i} className={i === 0 ? "text-navy font-display text-xl font-semibold" : undefined}>
                 {p}
@@ -148,16 +178,12 @@ function NoticiaPage() {
           </div>
           {n.fotos && n.fotos.length > 0 ? (
             <div className="mt-14">
-              <h2 className="text-navy text-2xl font-extrabold">Fotografias relacionadas</h2>
-              <PhotoGrid fotos={n.fotos} className="mt-6 md:grid-cols-2 lg:grid-cols-2" />
+              <h2 className="text-navy text-3xl font-extrabold sm:text-4xl">Galeria da notícia</h2>
+              <PhotoGrid fotos={n.fotos} className="mt-8 grid-cols-2 md:grid-cols-2 lg:grid-cols-3" />
             </div>
           ) : null}
-          <div className="border-border mt-14 flex flex-col gap-6 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-12">
             <Compartilhar titulo={n.titulo} />
-            <Link to="/noticias" className={glass("dark", "sm", "self-start")}>
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              Voltar para notícias
-            </Link>
           </div>
         </Container>
       </article>

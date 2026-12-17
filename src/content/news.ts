@@ -28,7 +28,7 @@ export type Noticia = {
 const corpo = [
   "Este é um conteúdo de exemplo, criado apenas para demonstrar a estrutura da página de notícia. Ele não descreve um acontecimento real da Lira Santa Rita de Viçosa.",
   "Ao publicar uma notícia real, substitua o título, o resumo, a data, a fotografia de capa e estes parágrafos pelo texto oficial. O layout foi pensado para leituras longas, com largura confortável e boa hierarquia entre títulos, parágrafos e imagens.",
-  "Também é possível incluir fotografias relacionadas, vincular a notícia a um projeto e definir a categoria para que ela apareça nos filtros da página de notícias.",
+  "Também é possível incluir uma galeria de fotografias, vincular a notícia a um projeto e definir a categoria para que ela apareça nos filtros da página de notícias.",
 ];
 
 const modelos: { categoria: CategoriaNoticia; capa: Foto; projeto?: string }[] = [
@@ -52,7 +52,7 @@ export const noticias: Noticia[] = modelos.map((m, i) => ({
   data: null,
   capa: m.capa,
   conteudo: corpo,
-  fotos: [fotos.partitura, fotos.metais],
+  fotos: [fotos.partitura, fotos.metais, fotos.saxofones, fotos.regencia, fotos.plateia, fotos.tuba],
   exemplo: true,
   ...(m.projeto ? { projeto: m.projeto } : {}),
 }));

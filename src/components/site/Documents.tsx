@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Download, Eye, FileText, X } from "lucide-react";
-import type { Documento } from "@/content/documents";
+import { Award, BarChart3, BookOpen, ChevronDown, ClipboardList, Download, Eye, FileText, Landmark, X, type LucideIcon } from "lucide-react";
+import { categoriasAcervo, documentos as todosOsDocumentos, nomeDaCategoria, type CategoriaAcervo, type Documento } from "@/content/documents";
+import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { EmptyState, glass } from "./ui";
 
@@ -14,7 +15,7 @@ export function DocumentViewer({ doc, onClose }: { doc: Documento | null; onClos
               <div className="min-w-0">
                 <DialogTitle className="text-navy truncate text-lg font-extrabold">{doc.nome}</DialogTitle>
                 <DialogDescription className="text-sm">
-                  {doc.categoria} · {doc.formato}
+                  {nomeDaCategoria(doc.categoria)} · {doc.formato}
                 </DialogDescription>
               </div>
               <div className="flex shrink-0 gap-2">
@@ -72,7 +73,7 @@ export function DocumentList({
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-bordeaux text-xs font-semibold tracking-[0.12em] uppercase">
-                {d.categoria}
+                {nomeDaCategoria(d.categoria)}
                 {d.data || d.ano ? <span className="text-muted-foreground"> · {d.data ?? d.ano}</span> : null}
               </p>
               <h3 className="text-navy mt-1 text-lg font-extrabold">{d.nome}</h3>
@@ -93,5 +94,100 @@ export function DocumentList({
       </ul>
       <DocumentViewer doc={aberto} onClose={() => setAberto(null)} />
     </>
+  );
+}
+
+const iconesDeCategoria: Record<CategoriaAcervo, LucideIcon> = {
+  institucionais: Landmark,
+  certificados: Award,
+  portfolios: BookOpen,
+  projetos: ClipboardList,
+  relatorios: BarChart3,
+};
+
+/** Acervo da página Transparência: uma categoria por card expansível, com os arquivos em linhas. */
+export function Acervo() {
+  const [abertas, setAbertas] = useState<CategoriaAcervo[]>(() => (categoriasAcervo[0] ? [categoriasAcervo[0].id] : []));
+  const alternar = (id: CategoriaAcervo) =>
+    setAbertas((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]));
+
+  return (
+    <ul className="mx-auto max-w-[75rem] space-y-4">
+      {categoriasAcervo.map((c) => {
+        const docs = todosOsDocumentos.filter((d) => d.categoria === c.id);
+        const aberta = abertas.includes(c.id);
+        const Icone = iconesDeCategoria[c.id];
+        return (
+          <li key={c.id} className="border-border bg-card overflow-hidden rounded-3xl border shadow-[0_1px_2px_color-mix(in_oklab,var(--navy)_6%,transparent)]">
+            <h3>
+              <button
+                type="button"
+                aria-expanded={aberta}
+                aria-controls={`acervo-${c.id}`}
+                onClick={() => alternar(c.id)}
+                className="hover:bg-offwhite/70 flex w-full cursor-pointer items-center gap-4 p-5 text-left transition-colors sm:px-7 sm:py-6"
+              >
+                <span className="bg-navy text-gold flex size-12 shrink-0 items-center justify-center rounded-2xl">
+                  <Icone className="size-5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="text-navy font-display block text-lg leading-snug font-extrabold">{c.nome}</span>
+                  <span className="text-muted-foreground mt-0.5 block text-sm font-normal">
+                    {docs.length === 1 ? "1 documento" : `${docs.length} documentos`}
+                  </span>
+                </span>
+                <ChevronDown
+                  className={cn("text-navy/60 size-5 shrink-0 transition-transform duration-300", aberta && "rotate-180")}
+                  aria-hidden="true"
+                />
+              </button>
+            </h3>
+            {aberta ? (
+              <div id={`acervo-${c.id}`} className="border-border border-t px-5 sm:px-7">
+                {docs.length === 0 ? (
+                  <p className="text-muted-foreground py-6 text-sm">Nenhum documento publicado nesta categoria.</p>
+                ) : (
+                  <ul className="divide-border divide-y">
+                    {docs.map((d) => (
+                      <li key={d.id} className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:gap-6">
+                        <div className="flex min-w-0 flex-1 items-center gap-4">
+                          <span className="bg-offwhite text-navy flex size-11 shrink-0 items-center justify-center rounded-xl">
+                            <FileText className="size-5" aria-hidden="true" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-navy font-semibold">{d.nome}</p>
+                            <p className="text-muted-foreground text-sm">
+                              {d.formato}
+                              {d.tamanho ? ` · ${d.tamanho}` : ""}
+                              {d.exemplo ? " · Exemplo" : ""}
+                            </p>
+                          </div>
+                        </div>
+                        {d.url ? (
+                          <a href={d.url} download className={glass("frost", "sm", "w-full sm:w-auto")}>
+                            <Download className="size-4" aria-hidden="true" />
+                            Baixar Documento<span className="sr-only">: {d.nome}</span>
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            title="Registro de exemplo: o arquivo ainda não está disponível"
+                            className={glass("frost", "sm", "w-full sm:w-auto")}
+                          >
+                            <Download className="size-4" aria-hidden="true" />
+                            Baixar Documento<span className="sr-only">: {d.nome} (arquivo ainda não disponível)</span>
+                          </button>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ) : null}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

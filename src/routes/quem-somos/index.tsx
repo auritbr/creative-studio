@@ -283,14 +283,12 @@ function QuemSomos() {
         description="Conheça as pessoas, os projetos e as iniciativas que fazem parte da trajetória da Lira Santa Rita de Viçosa."
         tom="lavender"
         acento="navy"
-        instrumento="lira"
         layout="aneis"
-        foto={fotos.partitura}
       >
-        <Link to="/quem-somos/equipe" className={glass("dark", "lg")}>
+        <Link to="/quem-somos/equipe" className={glass("dark", "md")}>
           Conheça nossa equipe
         </Link>
-        <Link to="/projetos" className={glass("frost", "lg")}>
+        <Link to="/projetos" className={glass("frost", "md")}>
           Conheça nossos projetos
         </Link>
       </CtaSection>

@@ -1,7 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { BarChart3, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { instrumentos } from "@/content/images";
 import { getProjeto, type Projeto } from "@/content/projects";
 import { noticias } from "@/content/news";
 import { documentos } from "@/content/documents";
@@ -52,7 +51,6 @@ const temas: Record<Projeto["variante"], { acento: Tom; forte: Tom; ctaTom: Tom;
 };
 
 function HeroDecor({ projeto }: { projeto: Projeto }) {
-  const inst = instrumentos[projeto.instrumento];
   const t = temas[projeto.variante];
   return (
     <div className="pointer-events-none absolute right-[-18%] bottom-[2%] -z-10 aspect-square w-[70vw] max-w-[34rem] sm:right-[-4%] lg:right-[2%]">
@@ -64,7 +62,6 @@ function HeroDecor({ projeto }: { projeto: Projeto }) {
           <div className={cn("absolute inset-[24%] rounded-full", corFundo[t.acento])} />
         </>
       ) : null}
-      <img src={inst.src} alt="" decoding="async" className="animate-drift absolute inset-[2%] size-[96%] object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.45)]" />
     </div>
   );
 }
@@ -76,7 +73,7 @@ function ProjetoPage() {
   const t = temas[projeto.variante];
   const v = projeto.variante;
   const relacionadas = noticias.filter((n) => n.projeto === projeto.slug).slice(0, 3);
-  const docs = documentos.filter((d) => d.projeto === projeto.slug);
+  const docs = documentos.filter((d) => d.projeto === projeto.slug && d.url !== "");
   const temIndicadores = projeto.indicadores.some((i) => i.valor);
 
   return (
@@ -298,14 +295,12 @@ function ProjetoPage() {
         description="Acompanhe as atividades deste projeto e conheça outras iniciativas desenvolvidas pela Lira Santa Rita de Viçosa."
         tom={t.ctaTom}
         acento={t.ctaAcento}
-        instrumento={projeto.instrumento}
         layout={t.ctaLayout}
-        foto={projeto.galeria[1] ?? projeto.capa}
       >
-        <Link to="/contato" className={glass(v === 2 ? "gold" : "dark", "lg")}>
+        <Link to="/contato" className={glass("gold", "md")}>
           Fale conosco
         </Link>
-        <Link to="/projetos" className={glass(v === 2 ? "light" : "frost", "lg")}>
+        <Link to="/projetos" className={glass("light", "md")}>
           Conheça outros projetos
         </Link>
       </CtaSection>

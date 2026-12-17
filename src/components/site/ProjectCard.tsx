@@ -1,14 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { instrumentos } from "@/content/images";
 import type { Projeto } from "@/content/projects";
 import { Rings, SoundBars, StaffLines } from "@/components/music/Shapes";
 import { glass } from "./ui";
 
 /** Composição visual própria de cada projeto: violino, campânula ou lira. */
 export function ProjectArt({ projeto, className }: { projeto: Projeto; className?: string }) {
-  const inst = instrumentos[projeto.instrumento];
   const foto = (
     <img src={projeto.capa.src} alt={projeto.capa.alt} loading="lazy" decoding="async" className="size-full object-cover" />
   );
@@ -19,16 +17,9 @@ export function ProjectArt({ projeto, className }: { projeto: Projeto; className
           <div className="bg-lavender absolute top-[4%] right-0 -z-10 size-[62%] rounded-full" />
           <div className="border-navy/25 absolute bottom-[6%] left-0 -z-10 size-[34%] rounded-full border" />
           <StaffLines className="text-navy/25 absolute inset-x-[-8%] top-[30%] -z-10 h-[40%] w-[116%]" />
-          <div className="absolute inset-y-0 left-[12%] w-[62%]" style={{ clipPath: "url(#clip-violino)" }}>
+          <div className="absolute inset-y-0 left-[19%] w-[62%]" style={{ clipPath: "url(#clip-violino)" }}>
             {foto}
           </div>
-          <img
-            src={inst.src}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="animate-drift absolute -right-[4%] bottom-0 h-[62%] w-auto object-contain drop-shadow-2xl"
-          />
         </>
       ) : null}
       {projeto.variante === 2 ? (
@@ -37,29 +28,15 @@ export function ProjectArt({ projeto, className }: { projeto: Projeto; className
           <Rings className="text-bordeaux/50 absolute -top-[4%] -left-[6%] -z-10 size-[46%]" count={4} />
           <div className="absolute inset-x-[14%] top-[20%] bottom-0 overflow-hidden rounded-t-full">{foto}</div>
           <div className="bg-bordeaux absolute right-0 bottom-[6%] size-[22%] rounded-full" />
-          <img
-            src={inst.src}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="animate-drift absolute -top-[2%] -right-[6%] h-[58%] w-auto object-contain drop-shadow-2xl"
-          />
         </>
       ) : null}
       {projeto.variante === 3 ? (
         <>
           <div className="bg-teal absolute top-0 left-0 -z-10 size-[58%] rounded-[45%_55%_60%_40%/50%_45%_55%_50%]" />
           <SoundBars className="text-teal/50 absolute right-0 bottom-[4%] -z-10 h-[22%]" count={18} />
-          <div className="absolute inset-y-[2%] right-[6%] w-[70%]" style={{ clipPath: "url(#clip-lira)" }}>
+          <div className="absolute inset-y-[2%] right-[13%] w-[70%]" style={{ clipPath: "url(#clip-lira)" }}>
             {foto}
           </div>
-          <img
-            src={inst.src}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="animate-drift absolute bottom-0 left-[2%] h-[56%] w-auto object-contain drop-shadow-2xl"
-          />
         </>
       ) : null}
     </div>

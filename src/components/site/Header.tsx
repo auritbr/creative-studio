@@ -158,13 +158,13 @@ export function Header() {
               {dropdown("quem", "Quem Somos", pathname.startsWith("/quem-somos"), <QuemSomosLinks className={subClass} />)}
               {dropdown("projetos", "Projetos", pathname.startsWith("/projetos"), <ProjetosLinks className={subClass} />)}
               <li>
-                <Link to="/galeria" className={itemClass}>
-                  Galeria de Fotos
+                <Link to="/noticias" className={itemClass}>
+                  Notícias
                 </Link>
               </li>
               <li>
-                <Link to="/noticias" className={itemClass}>
-                  Notícias
+                <Link to="/galeria" className={itemClass}>
+                  Galeria de Fotos
                 </Link>
               </li>
             </ul>
@@ -227,13 +227,13 @@ export function Header() {
                 </li>
               ))}
               <li>
-                <Link to="/galeria" className={cn(itemClass, "w-full px-2 text-base")}>
-                  Galeria de Fotos
+                <Link to="/noticias" className={cn(itemClass, "w-full px-2 text-base")}>
+                  Notícias
                 </Link>
               </li>
               <li>
-                <Link to="/noticias" className={cn(itemClass, "w-full px-2 text-base")}>
-                  Notícias
+                <Link to="/galeria" className={cn(itemClass, "w-full px-2 text-base")}>
+                  Galeria de Fotos
                 </Link>
               </li>
             </ul>

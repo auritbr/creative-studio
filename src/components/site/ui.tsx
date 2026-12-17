@@ -1,9 +1,10 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { paginas } from "@/lib/pagination";
 import { cn } from "@/lib/utils";
 
 export type GlassVariant = "light" | "frost" | "dark" | "gold";
-export type GlassSize = "sm" | "md" | "lg" | "icon";
+export type GlassSize = "sm" | "md" | "lg" | "icon" | "page";
 
 const variants: Record<GlassVariant, string> = {
   light: "glass-light",
@@ -13,9 +14,10 @@ const variants: Record<GlassVariant, string> = {
 };
 const sizes: Record<GlassSize, string> = {
   sm: "min-h-10 px-4 py-2 text-sm",
-  md: "min-h-12 px-6 py-3 text-[0.95rem]",
-  lg: "min-h-14 px-7 py-4 text-base",
-  icon: "size-12 shrink-0",
+  md: "min-h-11 px-6 py-2.5 text-[0.925rem]",
+  lg: "min-h-12 px-7 py-3 text-base",
+  icon: "size-11 shrink-0",
+  page: "size-[2.625rem] shrink-0 text-sm",
 };
 
 /** Classes do botão Liquid Glass. Use em <Link>, <a> ou <button>. */
@@ -141,6 +143,63 @@ export function FilterPills({
         );
       })}
     </div>
+  );
+}
+
+/** Paginação numérica em círculos de vidro: ‹ 1 2 … 10 › */
+export function Pagination({
+  page,
+  total,
+  onChange,
+  label,
+  className,
+}: {
+  page: number;
+  total: number;
+  onChange: (page: number) => void;
+  label: string;
+  className?: string;
+}) {
+  if (total <= 1) return null;
+  return (
+    <nav aria-label={label} className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
+      <button
+        type="button"
+        aria-label="Página anterior"
+        disabled={page <= 1}
+        onClick={() => onChange(page - 1)}
+        className={glass("frost", "page")}
+      >
+        <ChevronLeft className="size-4" aria-hidden="true" />
+      </button>
+      {paginas(page, total).map((p, i) =>
+        p === "…" ? (
+          <span key={`r${i}`} className="text-navy/60 flex size-[2.625rem] items-center justify-center text-sm" aria-hidden="true">
+            …
+          </span>
+        ) : (
+          <button
+            key={p}
+            type="button"
+            aria-label={`Página ${p}`}
+            aria-current={p === page ? "page" : undefined}
+            onClick={() => onChange(p)}
+            className={glass(p === page ? "dark" : "frost", "page")}
+          >
+            {p}
+          </button>
+        ),
+      )}
+      <button
+        type="button"
+        aria-label="Próxima página"
+        disabled={page >= total}
+        onClick={() => onChange(page + 1)}
+        className={glass("frost", "page")}
+      >
+        <ChevronRight className="size-4" aria-hidden="true" />
+      </button>
+    </nav>
   );
 }
 

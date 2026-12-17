@@ -63,14 +63,12 @@ function Projetos() {
         description="Conheça nossas iniciativas, acompanhe as atividades desenvolvidas e descubra formas de participar e colaborar com a Lira Santa Rita de Viçosa."
         tom="bordeaux"
         acento="gold"
-        instrumento="trombone"
         layout="aneis"
-        foto={fotos.desfile}
       >
-        <Link to="/contato" className={glass("gold", "lg")}>
+        <Link to="/contato" className={glass("gold", "md")}>
           Fale conosco
         </Link>
-        <Link to="/noticias" className={glass("light", "lg")}>
+        <Link to="/noticias" className={glass("light", "md")}>
           Acompanhe nossas notícias
         </Link>
       </CtaSection>

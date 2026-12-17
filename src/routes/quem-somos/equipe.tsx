@@ -127,14 +127,12 @@ function Equipe() {
         description="Conheça a trajetória da Lira Santa Rita de Viçosa e os projetos que essas pessoas ajudam a realizar."
         tom="graphite"
         acento="steel"
-        instrumento="saxofone"
         layout="circulo"
-        foto={fotos.metais}
       >
-        <Link to="/quem-somos" className={glass("gold", "lg")}>
+        <Link to="/quem-somos" className={glass("gold", "md")}>
           Conheça nossa história
         </Link>
-        <Link to="/projetos" className={glass("light", "lg")}>
+        <Link to="/projetos" className={glass("light", "md")}>
           Conheça nossos projetos
         </Link>
       </CtaSection>
