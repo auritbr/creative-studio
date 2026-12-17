@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Compass, DoorOpen, Handshake, Music, Telescope, Users, type LucideIcon } from "lucide-react";
+import { DoorOpen, Music, Users, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { compromisso, linhaDoTempo, missaoVisaoValores } from "@/content/site";
 import { fotos } from "@/content/images";
@@ -20,9 +20,37 @@ export const Route = createFileRoute("/quem-somos/")({
 // posição de cada marco nas cinco linhas do pentagrama (0 = linha superior)
 const linhas = [3, 1, 4, 0, 2];
 
-const cardBase = "relative isolate flex h-full min-h-60 flex-col overflow-hidden rounded-[1.375rem] border p-6 sm:p-7";
-const cardTitulo = "text-navy mt-5 text-[1.375rem] font-bold";
-const cardTexto = "text-navy/80 mt-3 text-[0.9375rem]";
+// Cards de missão, visão e valores: mesma estrutura, cada um com fundo e desenho de linha próprios.
+const cardBase = "relative isolate flex h-full flex-col overflow-hidden rounded-[1.375rem] p-6 pt-24 sm:p-7 sm:pt-28";
+const cardTitulo = "mt-4 text-2xl font-bold";
+const cardTexto = "mt-3 text-[0.9375rem] leading-[1.65]";
+
+/** Pequena marca de linha no topo de cada card (24px): cordas, ondas que se abrem e vozes em paralelo. */
+function Marca({ tipo, className }: { tipo: "missao" | "visao" | "valores"; className?: string }) {
+  const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" } as const;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={cn("size-6", className)}>
+      {tipo === "missao" ? (
+        <>
+          <path {...p} d="M5,3 C2,9 5,17 12,21 C19,17 22,9 19,3" />
+          <path {...p} d="M9,6 V16 M12,6 V18 M15,6 V16" />
+        </>
+      ) : tipo === "visao" ? (
+        <>
+          <path {...p} d="M4,16 A4,4 0 0 1 8,20" />
+          <path {...p} d="M4,10 A10,10 0 0 1 14,20" />
+          <path {...p} d="M4,4 A16,16 0 0 1 20,20" />
+        </>
+      ) : (
+        <>
+          <path {...p} d="M2,7 C7,3 11,11 16,7 S21,5 22,6" />
+          <path {...p} d="M2,12 C7,8 11,16 16,12 S21,10 22,11" />
+          <path {...p} d="M2,17 C7,13 11,21 16,17 S21,15 22,16" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 // Pontos de destaque de "Música, cultura e comunidade": ícone, cor e altura sobre o pentagrama.
 const destaqueVisual: Record<(typeof compromisso.destaques)[number]["id"], { Icon: LucideIcon; cor: string; topo: string }> = {
@@ -60,8 +88,7 @@ function QuemSomos() {
             <h2 id="historia" className="text-navy text-4xl font-extrabold sm:text-5xl">
               Uma banda de música que pertence à sua comunidade
             </h2>
-            <Strings className="text-gold-deep/60 mx-auto mt-8 h-14 rotate-180" />
-            <div className="text-muted-foreground mt-8 space-y-5 text-base leading-[1.8]">
+            <div className="text-muted-foreground mt-7 space-y-5 text-base leading-[1.8]">
               <p>
                 As liras e bandas de música fazem parte da vida cultural brasileira: acompanham festas, celebrações e
                 encontros, e formam músicos de geração em geração. A Lira Santa Rita de Viçosa integra essa tradição.
@@ -137,46 +164,30 @@ function QuemSomos() {
           </Reveal>
           <div className="mt-12 grid gap-5 lg:grid-cols-3 lg:gap-6">
             <Reveal className="h-full">
-              <article className={cn(cardBase, "bg-lavender/45 border-navy/10")}>
-                <span className="bg-navy absolute inset-x-7 top-0 h-1 rounded-b-full" aria-hidden="true" />
-                <LyreOutline className="text-navy/25 absolute -right-9 -bottom-12 -z-10 h-52" />
-                <StaffLines variant="rise" className="text-navy/15 absolute inset-x-0 bottom-0 -z-10 h-28 w-full" />
-                <span className="bg-navy text-gold flex size-11 items-center justify-center rounded-xl">
-                  <Compass className="size-5" aria-hidden="true" />
-                </span>
+              <article className={cn(cardBase, "bg-navy text-paper")}>
+                <LyreOutline className="text-gold/45 absolute -top-28 -right-20 -z-10 h-80" />
+                <Strings className="text-paper/15 absolute -top-8 right-28 -z-10 h-36" />
+                <Marca tipo="missao" className="text-gold" />
                 <h3 className={cardTitulo}>Missão</h3>
-                <p className={cardTexto}>{missao}</p>
+                <p className={cn(cardTexto, "text-paper/85")}>{missao}</p>
               </article>
             </Reveal>
             <Reveal delay={100} className="h-full">
-              <article className={cn(cardBase, "bg-gold/20 border-gold-deep/20")}>
-                <span className="bg-gold-deep absolute inset-x-7 top-0 h-1 rounded-b-full" aria-hidden="true" />
-                <Rings count={4} className="text-gold-deep/40 absolute -top-20 -right-20 -z-10 size-60" />
-                <BatonSweep className="text-gold-deep/40 absolute -right-6 -bottom-5 -z-10 h-32" />
-                <span className="bg-gold text-graphite flex size-11 items-center justify-center rounded-xl">
-                  <Telescope className="size-5" aria-hidden="true" />
-                </span>
+              <article className={cn(cardBase, "bg-lavender text-navy")}>
+                <Rings count={5} className="text-navy/25 absolute -top-28 -right-28 -z-10 size-72" />
+                <BatonSweep className="text-bordeaux/45 absolute top-3 right-5 -z-10 h-24" />
+                <Marca tipo="visao" className="text-bordeaux" />
                 <h3 className={cardTitulo}>Visão</h3>
-                <p className={cardTexto}>{visao}</p>
+                <p className={cn(cardTexto, "text-navy/85")}>{visao}</p>
               </article>
             </Reveal>
             <Reveal delay={200} className="h-full">
-              <article className={cn(cardBase, "bg-teal/10 border-teal/20")}>
-                <span className="bg-teal absolute inset-x-7 top-0 h-1 rounded-b-full" aria-hidden="true" />
-                <Strings className="text-teal/30 absolute inset-y-0 -right-6 -z-10 h-full" />
-                <ArosEntrelacados className="text-teal/45 absolute -right-5 -bottom-6 -z-10 h-28" />
-                <span className="bg-teal text-paper flex size-11 items-center justify-center rounded-xl">
-                  <Handshake className="size-5" aria-hidden="true" />
-                </span>
+              <article className={cn(cardBase, "bg-teal text-paper")}>
+                <StaffLines className="text-paper/30 absolute inset-x-0 -top-4 -z-10 h-32 w-full" />
+                <ArosEntrelacados className="text-gold/55 absolute top-4 -right-6 -z-10 h-24" />
+                <Marca tipo="valores" className="text-gold" />
                 <h3 className={cardTitulo}>Valores</h3>
-                <ul className={cn(cardTexto, "space-y-1.5")}>
-                  {valores.map((v, i) => (
-                    <li key={i} className="flex items-center gap-2.5">
-                      <span className="bg-teal size-1.5 shrink-0 rounded-full" aria-hidden="true" />
-                      {v}
-                    </li>
-                  ))}
-                </ul>
+                <p className={cn(cardTexto, "text-paper/90")}>{valores}</p>
               </article>
             </Reveal>
           </div>
@@ -206,7 +217,7 @@ function QuemSomos() {
             <div className="shadow-soft aspect-[4/3] overflow-hidden rounded-[2rem_2rem_2rem_0.5rem]">
               <img src={fotos.aula.src} alt={fotos.aula.alt} loading="lazy" decoding="async" className="size-full object-cover" />
             </div>
-            <div className="border-offwhite shadow-soft absolute bottom-0 left-0 aspect-[4/3] w-[44%] overflow-hidden rounded-[1.25rem] border-4">
+            <div className="shadow-soft absolute bottom-0 left-0 aspect-[4/3] w-[44%] overflow-hidden rounded-[1.25rem]">
               <img src={fotos.ensaio.src} alt={fotos.ensaio.alt} loading="lazy" decoding="async" className="size-full object-cover" />
             </div>
           </Reveal>
@@ -252,31 +263,6 @@ function QuemSomos() {
                 );
               })}
             </ol>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* Ponto de Cultura */}
-      <section className="bg-offwhite py-20 lg:py-24">
-        <Container>
-          <Reveal>
-            <article
-              className="bg-paper text-navy shadow-soft relative isolate grid gap-6 overflow-hidden rounded-[2.5rem_2.5rem_2.5rem_0.75rem] p-8 sm:p-12 lg:grid-cols-[1fr_1.25fr] lg:items-center lg:gap-14"
-              aria-labelledby="ponto"
-            >
-              <Rings className="text-gold absolute -top-16 -right-16 -z-10 size-64" count={4} />
-              <div>
-                <Eyebrow className="text-gold-deep mb-5">Ponto de Cultura</Eyebrow>
-                <h2 id="ponto" className="text-3xl font-extrabold sm:text-4xl">
-                  Parte de uma rede cultural
-                </h2>
-              </div>
-              <p className="text-navy/80 text-base">
-                Pontos de Cultura são grupos e entidades culturais reconhecidos pela Política Nacional de Cultura Viva
-                por desenvolverem ações culturais continuadas em suas comunidades. A Lira Santa Rita de Viçosa atua como
-                Ponto de Cultura.
-              </p>
-            </article>
           </Reveal>
         </Container>
       </section>

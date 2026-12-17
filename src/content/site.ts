@@ -112,11 +112,14 @@ export const compromisso = {
   ],
 } as const;
 
-// Missão, visão e valores: preencha com os textos oficiais.
+// Missão, visão e valores: textos demonstrativos, a validar pela instituição antes da publicação.
 export const missaoVisaoValores = {
-  missao: "Texto a ser fornecido pela instituição.",
-  visao: "Texto a ser fornecido pela instituição.",
-  valores: ["Valor a informar", "Valor a informar", "Valor a informar"],
+  missao:
+    "Promover o acesso à música e à cultura por meio da formação musical, de apresentações artísticas e de ações culturais, contribuindo para o desenvolvimento humano, a convivência comunitária e a valorização das tradições musicais.",
+  visao:
+    "Ser reconhecida como referência na formação musical, na preservação da tradição e na promoção da cultura, fortalecendo continuamente sua atuação artística, educativa e comunitária.",
+  valores:
+    "Compromisso com a cultura, respeito à diversidade, ética, responsabilidade, dedicação à formação musical, valorização da tradição, trabalho coletivo e compromisso com a comunidade.",
 };
 
 // Reconhecimentos institucionais: adicione itens quando houver registros oficiais.

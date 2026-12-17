@@ -16,6 +16,14 @@ import desfile from "@/assets/desfile.webp";
 import jovens from "@/assets/jovens.webp";
 import tuba from "@/assets/tuba.webp";
 import acervo from "@/assets/acervo.webp";
+import retrato1 from "@/assets/retrato-1.webp";
+import retrato2 from "@/assets/retrato-2.webp";
+import retrato3 from "@/assets/retrato-3.webp";
+import retrato4 from "@/assets/retrato-4.webp";
+import retrato5 from "@/assets/retrato-5.webp";
+import retrato6 from "@/assets/retrato-6.webp";
+import retrato7 from "@/assets/retrato-7.webp";
+import retrato8 from "@/assets/retrato-8.webp";
 import trompete from "@/assets/i-trompete.webp";
 import violino from "@/assets/i-violino.webp";
 import saxofone from "@/assets/i-saxofone.webp";
@@ -44,6 +52,13 @@ export const fotos = {
   tuba: { src: tuba, alt: "Campânula dourada de uma tuba em detalhe" },
   acervo: { src: acervo, alt: "Pastas, relatórios e uma partitura antiga sobre uma mesa" },
 } satisfies Record<string, Foto>;
+
+// Retratos fictícios (gerados por IA), apenas para demonstrar os cards da equipe.
+// Devem ser substituídos pelas fotografias oficiais dos integrantes antes da publicação.
+export const retratos: Foto[] = [retrato1, retrato2, retrato3, retrato4, retrato5, retrato6, retrato7, retrato8].map((src) => ({
+  src,
+  alt: "Retrato demonstrativo",
+}));
 
 export const instrumentos = {
   trompete: { src: trompete, alt: "Trompete dourado" },

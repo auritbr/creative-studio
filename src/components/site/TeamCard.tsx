@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import type { Integrante } from "@/content/team";
 import { BellFlare, LyreOutline, StaffLines, Strings } from "@/components/music/Shapes";
-import { ExampleBadge } from "./ui";
 
 /** Grade dos cards de equipe: largura constante, alinhada à esquerda mesmo com poucos integrantes. */
 export const gradeEquipe =
@@ -18,7 +17,7 @@ function gradiente(tom: string): CSSProperties {
 
 /** Detalhe musical discreto no canto superior do card, longe do rosto. */
 function Detalhe({ index }: { index: number }) {
-  const cor = "text-paper/55";
+  const cor = "text-paper/45";
   switch (index % 4) {
     case 0:
       return <BellFlare className={cn(cor, "absolute top-2 right-0 h-[24%] rotate-180")} />;
@@ -44,11 +43,10 @@ export function TeamCard({ integrante, index = 0 }: { integrante: Integrante; in
         loading="lazy"
         decoding="async"
         className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-        style={{ objectPosition: integrante.posicao ?? "50% 25%" }}
+        style={{ objectPosition: integrante.posicao ?? "50% 20%" }}
       />
       <div className="pointer-events-none absolute inset-0" style={gradiente(tom)} aria-hidden="true" />
       <Detalhe index={index} />
-      {integrante.exemplo ? <ExampleBadge className="absolute top-2.5 left-2.5 whitespace-nowrap max-sm:px-2 max-sm:py-0.5 max-sm:text-[0.56rem] max-sm:tracking-[0.08em] sm:top-3 sm:left-3">Espaço reservado</ExampleBadge> : null}
       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
         <span className="bg-gold mb-2.5 block h-px w-8" aria-hidden="true" />
         <h3 className="text-base leading-snug font-bold sm:text-[1.0625rem]">{integrante.nome}</h3>
