@@ -125,6 +125,15 @@ export const missaoVisaoValores = {
 // Reconhecimentos institucionais: adicione itens quando houver registros oficiais.
 export const reconhecimentos: { titulo: string; ano?: string; descricao?: string }[] = [];
 
-// Parceiros e apoiadores: adicione { nome, logo, url } com os logotipos oficiais.
-export type Parceiro = { nome: string; logo: string; url?: string; projetos?: string[] };
-export const parceiros: Parceiro[] = [];
+// Parceiros e realizadores: adicione { nome, logo, url } com os logotipos oficiais em cada grupo.
+// Nenhuma parceria foi presumida: os grupos começam vazios.
+export type Parceiro = { nome: string; logo: string; url?: string };
+export const parceiros: { id: string; titulo: string; itens: Parceiro[] }[] = [
+  { id: "parcerias", titulo: "Parcerias", itens: [] },
+  { id: "realizacao", titulo: "Realização", itens: [] },
+];
+/**
+ * Enquanto "true", os grupos sem logotipos mostram espaços demonstrativos neutros (apenas para desenvolvimento).
+ * Defina "false" antes da publicação: os grupos vazios — e a seção, se nenhum tiver logotipos — deixam de aparecer.
+ */
+export const parceirosDemonstrativos = true;

@@ -16,6 +16,11 @@ import desfile from "@/assets/desfile.webp";
 import jovens from "@/assets/jovens.webp";
 import tuba from "@/assets/tuba.webp";
 import acervo from "@/assets/acervo.webp";
+import atvOficina from "@/assets/atv-oficina.webp";
+import atvClarinetes from "@/assets/atv-clarinetes.webp";
+import atvCoreto from "@/assets/atv-coreto.webp";
+import atvPercussao from "@/assets/atv-percussao-grupo.webp";
+import atvMaestro from "@/assets/atv-maestro.webp";
 import retrato1 from "@/assets/retrato-1.webp";
 import retrato2 from "@/assets/retrato-2.webp";
 import retrato3 from "@/assets/retrato-3.webp";
@@ -50,6 +55,11 @@ export const fotos = {
   desfile: { src: desfile, alt: "Banda de música desfilando por uma rua de pedra" },
   jovens: { src: jovens, alt: "Crianças e jovens em uma oficina de música" },
   tuba: { src: tuba, alt: "Campânula dourada de uma tuba em detalhe" },
+  oficina: { src: atvOficina, alt: "Professor e jovens lendo partituras em roda durante uma oficina de música" },
+  clarinetes: { src: atvClarinetes, alt: "Jovens tocando clarinete e flauta lado a lado em um ensaio" },
+  coreto: { src: atvCoreto, alt: "Banda de música se apresentando em uma praça, diante do público" },
+  percussaoGrupo: { src: atvPercussao, alt: "Jovens percussionistas tocando caixa, bumbo e pratos em um ensaio" },
+  regenciaEnsaio: { src: atvMaestro, alt: "Regente conduzindo o ensaio de uma banda jovem" },
   acervo: { src: acervo, alt: "Pastas, relatórios e uma partitura antiga sobre uma mesa" },
 } satisfies Record<string, Foto>;
 

@@ -143,22 +143,21 @@ function ProjetoPage() {
               O projeto na prática
             </h2>
           </Reveal>
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {projeto.atividades.map((a, i) => (
-              <Reveal key={i} delay={i * 100}>
-                <article className="group h-full">
-                  <div className="relative isolate aspect-[4/5]">
-                    <div className={cn("absolute -z-10 size-[60%] rounded-full", corFundo[t.acento], i % 2 === 0 ? "top-0 right-0" : "bottom-0 left-0")} />
-                    <div
-                      className={cn("absolute inset-[6%] overflow-hidden", v === 2 && "rounded-t-full", v === 3 && "rounded-[45%_55%_50%_50%/40%_45%_55%_60%]")}
-                      style={v === 1 ? { clipPath: i === 1 ? "url(#clip-lira)" : "url(#clip-violino)" } : undefined}
-                    >
-                      <img src={a.foto.src} alt={a.foto.alt} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    </div>
+              <Reveal key={i} delay={i * 100} className="h-full">
+                <article className="group border-border bg-paper shadow-card relative isolate flex h-full flex-col overflow-hidden rounded-[1.125rem] border">
+                  <div className="aspect-[3/2] overflow-hidden">
+                    <img src={a.foto.src} alt={a.foto.alt} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   </div>
-                  <div className="border-gold mt-6 border-l-2 pl-4">
-                    <h3 className="text-navy text-lg font-bold">{a.titulo}</h3>
-                    <p className="text-muted-foreground mt-2 text-sm">{a.texto}</p>
+                  {/* transição entre a fotografia e o texto: traço na cor do projeto sobre uma linha fina */}
+                  <span className="bg-navy/10 block h-px w-full" aria-hidden="true">
+                    <span className={cn("ml-5 block h-[3px] w-12 rounded-b-full", corFundo[t.acento])} />
+                  </span>
+                  <Rings className="text-navy/12 absolute -right-12 -bottom-12 -z-10 size-32" count={3} />
+                  <div className="flex-1 p-5 pt-[1.375rem]">
+                    <h3 className="text-navy text-lg leading-snug font-bold">{a.titulo}</h3>
+                    <p className="text-muted-foreground mt-2 text-[0.9375rem] leading-relaxed">{a.texto}</p>
                   </div>
                 </article>
               </Reveal>

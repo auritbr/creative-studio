@@ -62,6 +62,40 @@ export function ProjectArt({ projeto, className }: { projeto: Projeto; className
 
 const fundos = { 1: "bg-paper", 2: "bg-offwhite", 3: "bg-paper" } as const;
 
+// Área de imagem do card da página inicial: fotografia retangular com um único canto curvo,
+// um arco fino atrás desse canto e um pequeno detalhe colorido na transição para o texto.
+const fotoCanto = { 1: "rounded-br-[4.5rem]", 2: "rounded-tl-[4.5rem]", 3: "rounded-tr-[4.5rem]" } as const;
+const fotoArco = {
+  1: "border-navy/30 -right-3 -bottom-3",
+  2: "border-bordeaux/40 -top-3 -left-3",
+  3: "border-teal/50 -top-3 -right-3",
+} as const;
+const fotoBarra = { 1: "bg-lavender", 2: "bg-gold", 3: "bg-teal" } as const;
+
+function ProjectPhoto({ projeto }: { projeto: Projeto }) {
+  const v = projeto.variante;
+  return (
+    <>
+      <div className="relative isolate">
+        <span className={cn("absolute -z-10 size-24 rounded-full border", fotoArco[v])} aria-hidden="true" />
+        <div className={cn("aspect-[4/3] overflow-hidden rounded-[1.5rem]", fotoCanto[v])}>
+          <img
+            src={projeto.capa.src}
+            alt={projeto.capa.alt}
+            loading="lazy"
+            decoding="async"
+            className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          />
+        </div>
+      </div>
+      <span className="mt-6 flex items-center gap-3" aria-hidden="true">
+        <span className={cn("h-1 w-12 rounded-full", fotoBarra[v])} />
+        <span className="bg-navy/10 h-px flex-1" />
+      </span>
+    </>
+  );
+}
+
 /** Card compacto, usado na página inicial. */
 export function ProjectCard({ projeto }: { projeto: Projeto }) {
   return (
@@ -70,12 +104,12 @@ export function ProjectCard({ projeto }: { projeto: Projeto }) {
         "group border-border shadow-soft hover:shadow-lift relative flex h-full flex-col overflow-hidden border p-7 transition-all duration-500 hover:-translate-y-1.5",
         fundos[projeto.variante],
         projeto.variante === 1 && "rounded-[2.5rem_2.5rem_2.5rem_0.75rem]",
-        projeto.variante === 2 && "rounded-[10rem_10rem_2rem_2rem] pt-10",
+        projeto.variante === 2 && "rounded-[2.5rem]",
         projeto.variante === 3 && "rounded-[0.75rem_2.5rem_2.5rem_2.5rem]",
       )}
     >
-      <ProjectArt projeto={projeto} className="aspect-square w-full" />
-      <p className="text-gold-deep font-display mt-8 text-xs font-bold tracking-[0.2em] uppercase">
+      <ProjectPhoto projeto={projeto} />
+      <p className="text-gold-deep font-display mt-5 text-xs font-bold tracking-[0.2em] uppercase">
         Projeto {String(projeto.variante).padStart(2, "0")}
       </p>
       <h3 className="text-navy mt-2 text-2xl font-extrabold">{projeto.nome}</h3>

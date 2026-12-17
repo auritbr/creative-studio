@@ -95,8 +95,8 @@ export const projetos: Projeto[] = [
     faq: faqInicial("Projeto 1"),
     atividades: [
       { titulo: "Atividade a definir", texto: reservado, foto: fotos.jovens },
-      { titulo: "Atividade a definir", texto: reservado, foto: fotos.partitura },
-      { titulo: "Atividade a definir", texto: reservado, foto: fotos.madeiras },
+      { titulo: "Atividade a definir", texto: reservado, foto: fotos.oficina },
+      { titulo: "Atividade a definir", texto: reservado, foto: fotos.clarinetes },
     ],
     galeria: [fotos.aula, fotos.jovens, fotos.partitura, fotos.madeiras, fotos.ensaio, fotos.instrumentos],
   },
@@ -112,7 +112,7 @@ export const projetos: Projeto[] = [
     atividades: [
       { titulo: "Atividade a definir", texto: reservado, foto: fotos.metais },
       { titulo: "Atividade a definir", texto: reservado, foto: fotos.desfile },
-      { titulo: "Atividade a definir", texto: reservado, foto: fotos.tuba },
+      { titulo: "Atividade a definir", texto: reservado, foto: fotos.coreto },
     ],
     galeria: [fotos.praca, fotos.metais, fotos.desfile, fotos.tuba, fotos.plateia, fotos.concerto],
   },
@@ -127,8 +127,8 @@ export const projetos: Projeto[] = [
     faq: faqInicial("Projeto 3"),
     atividades: [
       { titulo: "Atividade a definir", texto: reservado, foto: fotos.saxofones },
-      { titulo: "Atividade a definir", texto: reservado, foto: fotos.percussao },
-      { titulo: "Atividade a definir", texto: reservado, foto: fotos.regencia },
+      { titulo: "Atividade a definir", texto: reservado, foto: fotos.percussaoGrupo },
+      { titulo: "Atividade a definir", texto: reservado, foto: fotos.regenciaEnsaio },
     ],
     galeria: [fotos.ensaio, fotos.saxofones, fotos.percussao, fotos.regencia, fotos.concerto, fotos.plateia],
   },

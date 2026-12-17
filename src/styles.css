@@ -297,6 +297,12 @@
   box-shadow: var(--shadow-soft);
 }
 
+@utility shadow-card {
+  box-shadow:
+    0 1px 2px color-mix(in oklab, var(--navy) 7%, transparent),
+    0 10px 26px -20px color-mix(in oklab, var(--navy) 40%, transparent);
+}
+
 @utility shadow-lift {
   box-shadow: var(--shadow-lift);
 }

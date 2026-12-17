@@ -1,14 +1,75 @@
 import { retratos, type Foto } from "./images";
 
-// "descricao" é opcional: uma frase curta exibida abaixo do nome da categoria.
+// Categorias da equipe. Só aparecem na página as categorias que possuem integrantes cadastrados:
+// "conselho" e "musicos" ficam prontas para uso, mas não criam grupos enquanto estiverem vazias.
 export const categoriasEquipe = [
-  { id: "direcao", titulo: "Direção institucional", descricao: "" },
-  { id: "regencia", titulo: "Regência", descricao: "" },
-  { id: "coordenacao", titulo: "Coordenação", descricao: "" },
-  { id: "professores", titulo: "Professores e educadores", descricao: "" },
-  { id: "administrativo", titulo: "Equipe administrativa", descricao: "" },
-  { id: "colaboradores", titulo: "Colaboradores", descricao: "" },
-] as const satisfies readonly { id: string; titulo: string; descricao: string }[];
+  {
+    id: "direcao",
+    rotulo: "Diretoria",
+    titulo: "Diretoria institucional",
+    descricao:
+      "Responsáveis pela condução institucional, pelo planejamento estratégico e pelo acompanhamento das ações desenvolvidas pela Lira Santa Rita de Viçosa.",
+  },
+  {
+    id: "conselho",
+    rotulo: "Conselho Fiscal",
+    titulo: "Conselho Fiscal",
+    descricao:
+      "Responsáveis pela fiscalização e pelo acompanhamento da gestão administrativa, financeira e patrimonial da instituição.",
+  },
+  {
+    id: "regencia",
+    rotulo: "Regência",
+    titulo: "Regência e direção musical",
+    descricao:
+      "Profissionais responsáveis pela orientação artística, pela condução dos ensaios e apresentações e pelo desenvolvimento musical dos integrantes da Lira Santa Rita de Viçosa.",
+  },
+  {
+    id: "coordenacao",
+    rotulo: "Coordenação",
+    titulo: "Coordenação e gestão",
+    descricao:
+      "Pessoas responsáveis pela direção institucional, administração, planejamento, produção, organização e desenvolvimento das ações da Lira Santa Rita de Viçosa.",
+  },
+  {
+    id: "professores",
+    rotulo: "Formação musical",
+    titulo: "Professores e educadores",
+    descricao:
+      "Profissionais que contribuem para o desenvolvimento de conhecimentos, habilidades e experiências musicais por meio de atividades de ensino, orientação e formação.",
+  },
+  {
+    id: "musicos",
+    rotulo: "Música",
+    titulo: "Nossos músicos",
+    descricao:
+      "Integrantes que dão vida à identidade musical da Lira Santa Rita de Viçosa por meio dos ensaios, apresentações, experiências coletivas e práticas musicais.",
+  },
+  {
+    id: "administrativo",
+    rotulo: "Administração",
+    titulo: "Equipe administrativa",
+    descricao:
+      "Pessoas que contribuem para a organização dos processos institucionais, o acompanhamento das atividades e o suporte às demandas administrativas da instituição.",
+  },
+  {
+    id: "colaboradores",
+    rotulo: "Colaboração",
+    titulo: "Colaboradores",
+    descricao:
+      "Pessoas que contribuem com diferentes conhecimentos, experiências e atividades para o desenvolvimento das ações culturais, musicais e institucionais.",
+  },
+] as const satisfies readonly { id: string; rotulo: string; titulo: string; descricao: string }[];
+
+// Apresentação exibida logo após o hero da página Equipe.
+export const apresentacaoEquipe = {
+  selo: "Equipe",
+  titulo: "Quem faz a Lira Santa Rita acontecer",
+  paragrafos: [
+    "Por trás de cada projeto, oficina, apresentação musical e ação comunitária existe uma equipe que reúne diferentes saberes e atua de forma colaborativa na construção das atividades da Lira Santa Rita de Viçosa.",
+    "Gestão cultural, educação musical, regência, produção artística, música, comunicação e organização institucional se encontram em um trabalho coletivo voltado à formação, à valorização da cultura e à comunidade.",
+  ],
+};
 export type CategoriaEquipe = (typeof categoriasEquipe)[number]["id"];
 
 export type Integrante = {

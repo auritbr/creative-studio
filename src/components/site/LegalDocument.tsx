@@ -28,13 +28,13 @@ function comLinks(texto: string): ReactNode[] {
   return partes;
 }
 
-const corrido = "text-foreground/85 text-[0.9375rem] leading-[1.7] md:text-justify md:hyphens-auto";
+const corrido = "text-foreground/85 text-sm leading-[1.7] md:text-justify md:hyphens-auto";
 
 function Bloco({ bloco }: { bloco: BlocoLegal }) {
   switch (bloco.tipo) {
     case "sub":
       return (
-        <h4 id={bloco.id} tabIndex={-1} className="text-navy font-display mt-5 mb-2 scroll-mt-28 text-base leading-snug font-semibold outline-hidden">
+        <h4 id={bloco.id} tabIndex={-1} className="text-navy font-display mt-5 mb-2 scroll-mt-28 text-[0.9375rem] leading-snug font-semibold outline-hidden">
           {bloco.numero ? `${bloco.numero}. ` : ""}
           {bloco.titulo}
         </h4>
@@ -51,7 +51,7 @@ function Bloco({ bloco }: { bloco: BlocoLegal }) {
       );
     case "dados":
       return (
-        <dl className="text-foreground/85 mt-3 grid gap-x-6 gap-y-1.5 text-[0.9375rem] leading-[1.7] sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
+        <dl className="text-foreground/85 mt-3 grid gap-x-6 gap-y-1.5 text-sm leading-[1.7] sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
           {bloco.itens.map((item) => (
             <Fragment key={item.rotulo}>
               <dt className="text-navy font-semibold">{item.rotulo}:</dt>
@@ -62,7 +62,7 @@ function Bloco({ bloco }: { bloco: BlocoLegal }) {
       );
     case "p": {
       const { texto, destaque, forte } = bloco;
-      if (forte) return <p className="text-navy mt-3 text-[0.9375rem] leading-[1.7] font-semibold">{texto}</p>;
+      if (forte) return <p className="text-navy mt-3 text-sm leading-[1.7] font-semibold">{texto}</p>;
       return (
         <p className={cn(corrido, "mt-3")}>
           {destaque && texto.startsWith(destaque) ? (
@@ -115,7 +115,7 @@ function Indice({ documento }: { documento: DocumentoLegal }) {
         hidden={!aberto}
         className="animate-page-in border-border bg-offwhite mt-4 rounded-xl border px-4 py-4 text-left sm:px-6 sm:py-5"
       >
-        <ol className="gap-x-10 text-sm leading-snug sm:columns-2">
+        <ol className="gap-x-10 text-[0.8125rem] leading-snug sm:columns-2">
           {documento.secoes.map((s) => (
             <li key={s.id} className="break-inside-avoid">
               <a
@@ -162,12 +162,12 @@ export function LegalDocument({ title, intro, documento }: { title: string; intr
           </div>
 
           <header className="text-center">
-            <h2 className="text-navy mx-auto max-w-[34rem] text-[1.375rem] leading-[1.25] font-extrabold tracking-[0.01em] text-balance uppercase sm:text-[1.6875rem]">
+            <h2 className="text-navy mx-auto max-w-[34rem] text-[1.3125rem] leading-[1.25] font-extrabold tracking-[0.01em] text-balance uppercase sm:text-[1.5625rem]">
               {documento.titulo}
             </h2>
-            <p className="text-navy mt-5 text-sm font-semibold">{documento.instituicao}</p>
-            <p className="text-muted-foreground mt-1.5 text-[0.8125rem] sm:text-sm">{documento.cnpj}</p>
-            <p className="text-muted-foreground mt-4 text-[0.8125rem] sm:text-sm">{documento.atualizacao}</p>
+            <p className="text-navy mt-5 text-[0.8125rem] font-semibold sm:text-[0.84375rem]">{documento.instituicao}</p>
+            <p className="text-muted-foreground mt-1.5 text-[0.8125rem]">{documento.cnpj}</p>
+            <p className="text-muted-foreground mt-4 text-[0.8125rem]">{documento.atualizacao}</p>
             <Indice documento={documento} />
           </header>
 
@@ -175,7 +175,7 @@ export function LegalDocument({ title, intro, documento }: { title: string; intr
 
           {documento.secoes.map((secao) => (
             <section key={secao.id} aria-labelledby={secao.id} className="mt-8 first-of-type:mt-0">
-              <h3 id={secao.id} tabIndex={-1} className="text-navy scroll-mt-28 text-lg leading-snug font-bold outline-hidden">
+              <h3 id={secao.id} tabIndex={-1} className="text-navy scroll-mt-28 text-[1.0625rem] leading-snug font-bold sm:text-[1.09375rem] outline-hidden">
                 {secao.numero}. {secao.titulo}
               </h3>
               <div aria-hidden="true" className="bg-gold mt-2.5 mb-3.5 h-0.5 w-10" />
@@ -186,7 +186,7 @@ export function LegalDocument({ title, intro, documento }: { title: string; intr
           ))}
 
           {documento.encerramento.length ? (
-            <footer className="border-border text-muted-foreground mt-10 border-t pt-6 text-center text-[0.8125rem] sm:text-sm leading-relaxed">
+            <footer className="border-border text-muted-foreground mt-10 border-t pt-6 text-center text-[0.8125rem] leading-relaxed">
               {documento.encerramento.map((linha, i) => (
                 <p key={linha} className={i === 0 ? "text-navy font-semibold" : undefined}>
                   {linha}
