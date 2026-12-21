@@ -77,6 +77,37 @@ export const slidesIniciais: SlideInicial[] = [
   },
 ];
 
+// ------------------------------------------------------------------
+// Card de inscrições (logo após o hero). Dados fornecidos pela instituição.
+// Para ocultar o card quando o período terminar, mude "ativo" para false.
+// Não acrescentar prazo final, vagas ou contagem regressiva sem informação oficial.
+// ------------------------------------------------------------------
+export type IconeModalidade = "sopro" | "flauta" | "percussao";
+
+const inscricoesAno = "2027";
+const inscricoesSemestre = "primeiro semestre";
+const inscricoesInicio = "fevereiro";
+
+export const inscricoes = {
+  /** Visibilidade do card na página inicial. */
+  ativo: true,
+  ano: inscricoesAno,
+  semestre: inscricoesSemestre,
+  previsaoInicio: inscricoesInicio,
+  titulo: `Inscrições abertas para ${inscricoesAno}`,
+  descricao: `Estão abertas as inscrições para as turmas gratuitas de formação musical do ${inscricoesSemestre} de ${inscricoesAno}, com previsão de início das aulas em ${inscricoesInicio}.`,
+  modalidades: [
+    { icone: "sopro", nome: "Instrumentos de Sopro — Novos Músicos", faixaEtaria: "A partir de 8 anos" },
+    { icone: "flauta", nome: "Flauta Doce", faixaEtaria: "De 6 a 12 anos" },
+    { icone: "percussao", nome: "Percussão", faixaEtaria: "A partir de 12 anos" },
+  ] satisfies { icone: IconeModalidade; nome: string; faixaEtaria: string }[],
+  rotuloLocal: "Local das aulas",
+  endereco: "Av. Bernardes Filho, nº 42, Lourdes — Viçosa/MG",
+  botao: "Fazer inscrição",
+  /** Formulário oficial de inscrição (abre em nova aba). */
+  link: "https://forms.gle/q9EEbYJVkQ5qUZG88",
+};
+
 export const secaoSobre = {
   selo: "Sobre nós",
   titulo: "Tradição musical, cultura e compromisso com a comunidade",

@@ -15,8 +15,7 @@ export function Logo({ className, tamanho = "header" }: { className?: string; ta
         alt={marca.logo.alt}
         width={marca.logo.width}
         height={marca.logo.height}
-        decoding="async"
-        className={cn("w-auto object-contain", tamanho === "footer" ? "h-28" : "h-10 sm:h-11 lg:h-[3.25rem]")}
+        className={cn("block w-auto max-w-none object-contain", tamanho === "footer" ? "h-28" : "h-11 lg:h-14")}
       />
     </Link>
   );

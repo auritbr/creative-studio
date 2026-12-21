@@ -9,6 +9,7 @@ import { seo } from "@/lib/seo";
 import { Eyebrow, StaffLines } from "@/components/music/Shapes";
 import { Container, Reveal, glass } from "@/components/site/ui";
 import { HeroCarousel } from "@/components/site/HeroCarousel";
+import { Inscricoes } from "@/components/site/Inscricoes";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { NewsCard } from "@/components/site/NewsCard";
 import { Partners } from "@/components/site/Partners";
@@ -182,6 +183,7 @@ function Index() {
   return (
     <>
       <HeroCarousel />
+      <Inscricoes />
       <Apresentacao />
       <ProjetosSecao />
       <Noticias />

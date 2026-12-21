@@ -1,5 +1,6 @@
-import logoAsset from "@/assets/logo-lira-santa-rita.png.asset.json";
-import qrPixAsset from "@/assets/qr-code-pix.png.asset.json";
+// Arquivos oficiais guardados no próprio projeto (mesmo caminho das demais fotografias do site).
+import logoOficial from "@/assets/logo-lira-santa-rita.png";
+import qrPixOficial from "@/assets/qr-code-pix.png";
 // Imagens ilustrativas. Substitua pelos registros oficiais da Lira quando disponíveis:
 // basta trocar os arquivos em src/assets e ajustar os textos alternativos abaixo.
 import concerto from "@/assets/hero-concerto.webp";
@@ -44,9 +45,9 @@ export type Foto = { src: string; alt: string };
 // Arquivos oficiais da marca, centralizados: logotipo (header e footer) e QR Code Pix (página de doação).
 // O favicon e os ícones de dispositivos, gerados a partir do mesmo escudo, ficam em /public.
 export const marca = {
-  logo: { src: logoAsset.url, alt: "Lira Santa Rita de Viçosa", width: 296, height: 371 },
+  logo: { src: logoOficial, alt: "Lira Santa Rita de Viçosa", width: 296, height: 371 },
   /** Imagem oficial enviada pela instituição, sem qualquer alteração. */
-  qrPix: { src: qrPixAsset.url, alt: "QR Code Pix para doação à Associação Musical Lira Santa Rita de Viçosa" },
+  qrPix: { src: qrPixOficial, alt: "QR Code Pix para doação à Associação Musical Lira Santa Rita de Viçosa" },
 };
 
 export const fotos = {
