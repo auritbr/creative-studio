@@ -8,6 +8,10 @@ export const site = {
   nome: "Lira Santa Rita de Viçosa",
   selo: "Ponto de Cultura",
   nomeCompleto: "Ponto de Cultura Lira Santa Rita de Viçosa",
+  identificacaoHeader: {
+    titulo: "Associação Musical Lira Santa Rita",
+    subtitulo: "Ponto de Cultura Lira Instituto Musical e Cultural",
+  },
   slogan: "Música, cultura e formação que conectam gerações.",
   descricao:
     "Ponto de Cultura dedicado à música, à formação musical, à valorização da cultura e ao compromisso com a comunidade.",

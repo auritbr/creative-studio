@@ -4,25 +4,45 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { marca } from "@/content/images";
 import { projetos } from "@/content/projects";
+import { site } from "@/content/site";
 import { glass } from "./ui";
 
-/** Logotipo oficial (escudo), sem textos ao lado: leva à página inicial. */
+/** Logotipo oficial (escudo) com identificação institucional no cabeçalho e apenas escudo no rodapé; leva à página inicial. */
 export function Logo({ className, tamanho = "header" }: { className?: string; tamanho?: "header" | "footer" }) {
+  const noHeader = tamanho === "header";
   return (
-    <Link to="/" className={cn("inline-flex shrink-0 items-center", className)}>
+    <Link
+      to="/"
+      className={cn(
+        "group inline-flex items-center",
+        noHeader ? "min-w-0 gap-3 xl:gap-3.5" : "shrink-0",
+        className,
+      )}
+    >
       <img
         src={marca.logo.src}
-        alt={marca.logo.alt}
+        alt={noHeader ? "" : marca.logo.alt}
+        aria-hidden={noHeader ? true : undefined}
         width={marca.logo.width}
         height={marca.logo.height}
-        className={cn("block w-auto max-w-none object-contain", tamanho === "footer" ? "h-28" : "h-11 lg:h-14")}
+        className={cn("block shrink-0 w-auto max-w-none object-contain", tamanho === "footer" ? "h-28" : "h-11 lg:h-14")}
       />
+      {noHeader ? (
+        <span className="flex min-w-0 flex-col items-start justify-center gap-[3.5px] text-left">
+          <span className="font-display text-paper group-hover:text-gold text-[0.8125rem] leading-[1.15] font-bold tracking-[-0.01em] transition-colors sm:text-[0.9375rem] lg:text-[0.875rem] xl:text-[1rem] xl:whitespace-nowrap">
+            {site.identificacaoHeader.titulo}
+          </span>
+          <span className="font-sans text-paper/85 text-[0.65rem] leading-[1.2] font-medium sm:text-[0.71875rem] lg:text-[0.6875rem] xl:text-[0.75rem] xl:whitespace-nowrap">
+            {site.identificacaoHeader.subtitulo}
+          </span>
+        </span>
+      ) : null}
     </Link>
   );
 }
 
 const itemClass =
-  "font-display inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-[0.9rem] xl:px-3.5 font-semibold text-paper/90 transition-colors hover:text-gold data-[status=active]:text-gold";
+  "font-display inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 text-[0.85rem] xl:px-3.5 xl:text-[0.9rem] font-semibold text-paper/90 transition-colors hover:text-gold data-[status=active]:text-gold";
 const subClass =
   "block rounded-xl px-4 py-2.5 text-sm font-medium text-paper/90 transition-colors hover:bg-paper/10 hover:text-gold data-[status=active]:text-gold";
 
@@ -160,10 +180,10 @@ export function Header() {
           scrolled || mobile ? "glass-panel-dark border-x-0 border-t-0" : "border-b border-transparent bg-transparent",
         )}
       >
-        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:h-20 lg:px-10">
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 lg:h-20 lg:px-10 xl:gap-4">
           <Logo />
 
-          <nav aria-label="Navegação principal" className="hidden lg:block">
+          <nav aria-label="Navegação principal" className="hidden shrink-0 lg:block">
             <ul className="flex items-center gap-0.5 xl:gap-1">
               <li>
                 <Link to="/" activeOptions={{ exact: true }} className={itemClass}>
@@ -190,7 +210,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Link to="/doacao" className={glass("gold", "sm", "hidden whitespace-nowrap sm:inline-flex")}>
               Doar agora
             </Link>
