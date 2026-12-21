@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Archive } from "lucide-react";
 import { fotos } from "@/content/images";
+import { compromissoInstitucional, ctaTransparencia, heroTransparencia, secaoAcervo } from "@/content/transparencia";
 import { seo } from "@/lib/seo";
 import { Eyebrow, Rings, StaffLines } from "@/components/music/Shapes";
 import { Container, Reveal, glass } from "@/components/site/ui";
@@ -8,11 +9,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { Acervo } from "@/components/site/Documents";
 import { CtaSection } from "@/components/site/CtaSection";
 
-const descricao =
-  "Documentos, registros e materiais que apresentam a trajetória, as ações e a atuação institucional da Lira Santa Rita de Viçosa.";
-
 export const Route = createFileRoute("/quem-somos/transparencia")({
-  head: () => ({ meta: seo("Transparência", descricao) }),
+  head: () => ({ meta: seo(heroTransparencia.titulo, heroTransparencia.paragrafos[0] ?? "") }),
   component: Transparencia,
 });
 
@@ -20,19 +18,14 @@ function Transparencia() {
   return (
     <>
       <PageHero
-        eyebrow="Quem Somos"
-        title="Transparência"
+        eyebrow={heroTransparencia.identificacao}
+        title={heroTransparencia.titulo}
         image={fotos.acervo}
-        description={
-          <>
-            <p>{descricao}</p>
-            <p className="text-paper/75 text-base">
-              Como organização cultural sem fins lucrativos e Ponto de Cultura, a Lira Santa Rita de Viçosa mantém o
-              compromisso de tornar acessíveis informações que contribuam para a transparência de sua atuação e para o
-              fortalecimento da relação com a comunidade, parceiros, apoiadores e demais interessados.
-            </p>
-          </>
-        }
+        description={heroTransparencia.paragrafos.map((t, i) => (
+          <p key={t} className={i > 0 ? "text-paper/75 text-base" : undefined}>
+            {t}
+          </p>
+        ))}
       />
 
       <section className="bg-paper relative isolate overflow-hidden py-20 lg:py-24" aria-labelledby="compromisso">
@@ -41,25 +34,14 @@ function Transparencia() {
         <div className="bg-steel/15 absolute -bottom-20 -left-20 -z-10 size-56 rounded-full" />
         <Container>
           <Reveal className="mx-auto max-w-[58rem] text-center">
-            <Eyebrow className="text-gold-deep mb-6 justify-center">Compromisso institucional</Eyebrow>
+            <Eyebrow className="text-gold-deep mb-6 justify-center">{compromissoInstitucional.identificacao}</Eyebrow>
             <h2 id="compromisso" className="text-navy text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-              Responsabilidade, organização e transparência
+              {compromissoInstitucional.titulo}
             </h2>
             <div className="text-muted-foreground mt-8 space-y-6 text-base">
-              <p>
-                A Lira Santa Rita de Viçosa acredita que o trabalho desenvolvido junto à comunidade também se fortalece
-                por meio de uma gestão responsável, organizada e transparente.
-              </p>
-              <p>
-                Nesta página, reunimos documentos institucionais, certificados, reconhecimentos, portfólios, prestações
-                de contas e outros registros que ajudam a apresentar a atuação da instituição e a documentar sua
-                trajetória.
-              </p>
-              <p>
-                A disponibilização desses materiais amplia o acesso às informações da Lira Santa Rita de Viçosa e
-                permite acompanhar diferentes aspectos das ações, projetos e atividades desenvolvidos ao longo de sua
-                história.
-              </p>
+              {compromissoInstitucional.paragrafos.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
             </div>
           </Reveal>
         </Container>
@@ -70,14 +52,13 @@ function Transparencia() {
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="text-gold-deep font-display mb-5 flex items-center justify-center gap-2 text-xs font-bold tracking-[0.22em] uppercase">
               <Archive className="size-4" aria-hidden="true" />
-              Acervo
+              {secaoAcervo.identificacao}
             </p>
             <h2 id="acervo" className="text-navy text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-              Acervo institucional
+              {secaoAcervo.titulo}
             </h2>
             <p className="text-muted-foreground mt-6 text-base">
-              Acesse documentos, certificados, reconhecimentos, portfólios e registros da Lira Santa Rita de Viçosa,
-              organizados por categoria para facilitar a consulta pública.
+              {secaoAcervo.descricao}
             </p>
           </Reveal>
           <div className="mt-12">
@@ -87,16 +68,16 @@ function Transparencia() {
       </section>
 
       <CtaSection
-        title="Transparência que fortalece vínculos."
-        description="Acreditamos que o acesso à informação contribui para fortalecer a confiança, a participação e a relação da instituição com a comunidade."
+        title={ctaTransparencia.titulo}
+        description={ctaTransparencia.descricao}
         tom="teal"
         acento="lavender"
         layout="campana"
       >
-        <Link to="/quem-somos" className={glass("light", "md")}>
+        <Link to="/quem-somos" className={glass("gold", "md")}>
           Conheça nossa história
         </Link>
-        <Link to="/contato" className={glass("gold", "md")}>
+        <Link to="/contato" className={glass("light", "md")}>
           Fale conosco
         </Link>
       </CtaSection>

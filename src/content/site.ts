@@ -75,56 +75,6 @@ export const areasDeAtuacao = [
   },
 ] as const;
 
-// Linha do tempo: preencha com os marcos oficiais. Nenhuma data foi inventada.
-export type Marco = { ano: string; titulo: string; texto: string };
-export const linhaDoTempo: Marco[] = [
-  { ano: "Ano", titulo: "Fundação", texto: "Espaço reservado para o registro da fundação da Lira." },
-  { ano: "Ano", titulo: "Marco histórico", texto: "Espaço reservado para um acontecimento da trajetória." },
-  { ano: "Ano", titulo: "Marco histórico", texto: "Espaço reservado para um acontecimento da trajetória." },
-  { ano: "Ano", titulo: "Ponto de Cultura", texto: "Espaço reservado para o registro do reconhecimento como Ponto de Cultura." },
-  { ano: "Hoje", titulo: "A música continua", texto: "Espaço reservado para a atuação recente da instituição." },
-];
-
-// Seção "Nosso compromisso" da página Quem Somos. Textos editáveis, sujeitos à validação da instituição.
-export const compromisso = {
-  identificacao: "Nosso compromisso",
-  titulo: "Música, cultura e comunidade",
-  paragrafos: [
-    "A música é uma forma de expressão, aprendizado, convivência e valorização da cultura. Por meio de sua atuação, a Lira Santa Rita de Viçosa busca fortalecer os vínculos com a comunidade, ampliar o acesso às experiências musicais e contribuir para a continuidade da tradição cultural.",
-    "Mais do que a prática musical, o trabalho da instituição representa um espaço de encontro, troca de conhecimentos e participação coletiva, reconhecendo a cultura como parte fundamental da vida em comunidade.",
-  ],
-  destaques: [
-    {
-      id: "acesso",
-      titulo: "Acesso à cultura",
-      texto: "Valorização da música e ampliação das possibilidades de participação em experiências culturais.",
-    },
-    {
-      id: "convivencia",
-      titulo: "Convivência e participação",
-      texto: "Fortalecimento dos vínculos comunitários por meio da música, da colaboração e da troca de experiências.",
-    },
-    {
-      id: "tradicao",
-      titulo: "Preservação da tradição musical",
-      texto: "Valorização da memória, dos conhecimentos musicais e da continuidade das práticas culturais entre diferentes gerações.",
-    },
-  ],
-} as const;
-
-// Missão, visão e valores: textos demonstrativos, a validar pela instituição antes da publicação.
-export const missaoVisaoValores = {
-  missao:
-    "Promover o acesso à música e à cultura por meio da formação musical, de apresentações artísticas e de ações culturais, contribuindo para o desenvolvimento humano, a convivência comunitária e a valorização das tradições musicais.",
-  visao:
-    "Ser reconhecida como referência na formação musical, na preservação da tradição e na promoção da cultura, fortalecendo continuamente sua atuação artística, educativa e comunitária.",
-  valores:
-    "Compromisso com a cultura, respeito à diversidade, ética, responsabilidade, dedicação à formação musical, valorização da tradição, trabalho coletivo e compromisso com a comunidade.",
-};
-
-// Reconhecimentos institucionais: adicione itens quando houver registros oficiais.
-export const reconhecimentos: { titulo: string; ano?: string; descricao?: string }[] = [];
-
 // Parceiros e realizadores: adicione { nome, logo, url } com os logotipos oficiais em cada grupo.
 // Nenhuma parceria foi presumida: os grupos começam vazios.
 export type Parceiro = { nome: string; logo: string; url?: string };

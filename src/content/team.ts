@@ -61,14 +61,25 @@ export const categoriasEquipe = [
   },
 ] as const satisfies readonly { id: string; rotulo: string; titulo: string; descricao: string }[];
 
-// Apresentação exibida logo após o hero da página Equipe.
+// Hero, apresentação (logo após o hero) e CTA final da página Equipe: textos oficiais.
+export const heroEquipe = {
+  identificacao: "Quem Somos",
+  titulo: "Equipe",
+  descricao:
+    "Conheça as pessoas que dedicam seus conhecimentos, experiências e talentos ao desenvolvimento das atividades musicais, culturais e institucionais da Lira Santa Rita de Viçosa.",
+};
 export const apresentacaoEquipe = {
   selo: "Equipe",
   titulo: "Quem faz a Lira Santa Rita acontecer",
   paragrafos: [
-    "Por trás de cada projeto, oficina, apresentação musical e ação comunitária existe uma equipe que reúne diferentes saberes e atua de forma colaborativa na construção das atividades da Lira Santa Rita de Viçosa.",
-    "Gestão cultural, educação musical, regência, produção artística, música, comunicação e organização institucional se encontram em um trabalho coletivo voltado à formação, à valorização da cultura e à comunidade.",
+    "Cada projeto, oficina, apresentação musical e ação comunitária é resultado do trabalho de pessoas que compartilham o compromisso com a música, a cultura e a formação humana.",
+    "Com diferentes experiências e áreas de atuação, nossa equipe reúne profissionais da gestão cultural, educação musical, regência, produção artística, comunicação e organização institucional, contribuindo coletivamente para o desenvolvimento e a continuidade das atividades da Lira Santa Rita de Viçosa.",
   ],
+};
+export const ctaEquipe = {
+  titulo: "Conheça o trabalho que construímos juntos",
+  descricao:
+    "Conheça nossa trajetória e os projetos que transformam o trabalho coletivo da nossa equipe em ações de formação musical, promoção da cultura e fortalecimento da comunidade.",
 };
 export type CategoriaEquipe = (typeof categoriasEquipe)[number]["id"];
 

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { fotos } from "@/content/images";
-import { apresentacaoEquipe, categoriasEquipe, equipe } from "@/content/team";
+import { apresentacaoEquipe, categoriasEquipe, ctaEquipe, equipe, heroEquipe } from "@/content/team";
 import { seo } from "@/lib/seo";
 import { BatonSweep, Eyebrow, LyreOutline, StaffLines } from "@/components/music/Shapes";
 import { Container, Reveal, glass } from "@/components/site/ui";
@@ -9,18 +9,20 @@ import { PageHero } from "@/components/site/PageHero";
 import { TeamCard, gradeEquipe } from "@/components/site/TeamCard";
 import { CtaSection } from "@/components/site/CtaSection";
 
-const descricao =
-  "Conheça as pessoas que fazem parte da Lira Santa Rita de Viçosa e contribuem para o desenvolvimento de suas atividades musicais, culturais e institucionais.";
-
 export const Route = createFileRoute("/quem-somos/equipe")({
-  head: () => ({ meta: seo("Nossa Equipe", descricao) }),
+  head: () => ({ meta: seo(heroEquipe.titulo, heroEquipe.descricao) }),
   component: Equipe,
 });
 
 function Equipe() {
   return (
     <>
-      <PageHero eyebrow="Quem Somos" title="Nossa Equipe" description={<p>{descricao}</p>} image={fotos.saxofones} />
+      <PageHero
+        eyebrow={heroEquipe.identificacao}
+        title={heroEquipe.titulo}
+        description={<p>{heroEquipe.descricao}</p>}
+        image={fotos.saxofones}
+      />
 
       {/* Apresentação institucional */}
       <section className="bg-offwhite relative isolate overflow-hidden py-20 lg:py-24" aria-labelledby="equipe-apresentacao">
@@ -73,8 +75,8 @@ function Equipe() {
       </section>
 
       <CtaSection
-        title="Uma história construída por meio da música."
-        description="Conheça a trajetória da Lira Santa Rita de Viçosa e os projetos que essas pessoas ajudam a realizar."
+        title={ctaEquipe.titulo}
+        description={ctaEquipe.descricao}
         tom="graphite"
         acento="steel"
         layout="orquestra"
