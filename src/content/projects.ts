@@ -25,8 +25,8 @@ export type IconeInfo =
 
 export type IconeAtividade = "formacao" | "acervo" | "qualificacao" | "intercambio" | "flauta" | "fanfarra" | "oficina" | "vivencia" | "pedagogica" | "institucional";
 
-export type Destino = "/projetos" | "/noticias" | "/contato" | "/quem-somos" | "/quem-somos/transparencia";
-/** Botão de CTA: página do site ou a seção "Apoio institucional" da Ação Lira Santa Rita. */
+export type Destino = "/projetos" | "/noticias" | "/contato" | "/doacao" | "/quem-somos" | "/quem-somos/transparencia";
+/** Botão de CTA: página do site ou a seção "Apoio institucional" da Ação Lira Santa Rita (incentivo à cultura, não doação direta). */
 export type BotaoCta = { rotulo: string; to: Destino } | { rotulo: string; apoio: true };
 
 export type InfoProjeto = {
@@ -543,7 +543,7 @@ export const paginaProjetos = {
       "Seja participando de nossas atividades, estabelecendo parcerias ou apoiando nossos projetos, você pode contribuir para a continuidade da formação musical gratuita e da cultura em Viçosa.",
     botoes: [
       { rotulo: "Fale conosco", to: "/contato" },
-      { rotulo: "Apoie a Lira Santa Rita", apoio: true },
+      { rotulo: "Apoie a Lira Santa Rita", to: "/doacao" },
     ] satisfies [BotaoCta, BotaoCta],
   },
 };

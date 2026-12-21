@@ -2,21 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { site } from "@/content/site";
-import { projetoDeApoio, projetos } from "@/content/projects";
-import { LyreMark } from "@/components/music/Shapes";
+import { marca } from "@/content/images";
+import { projetos } from "@/content/projects";
 import { glass } from "./ui";
 
-export function Logo({ className }: { className?: string }) {
+/** Logotipo oficial (escudo), sem textos ao lado: leva à página inicial. */
+export function Logo({ className, tamanho = "header" }: { className?: string; tamanho?: "header" | "footer" }) {
   return (
-    <Link to="/" className={cn("flex items-center gap-3", className)} aria-label={`${site.nome} — página inicial`}>
-      <span className="text-gold flex size-11 shrink-0 items-center justify-center rounded-full border border-current/50">
-        <LyreMark className="h-7 w-auto" />
-      </span>
-      <span className="font-display leading-tight">
-        <span className="block text-[0.62rem] font-bold tracking-[0.24em] uppercase opacity-75">{site.selo}</span>
-        <span className="block text-[0.98rem] font-extrabold tracking-tight">{site.nome}</span>
-      </span>
+    <Link to="/" className={cn("inline-flex shrink-0 items-center", className)}>
+      <img
+        src={marca.logo.src}
+        alt={marca.logo.alt}
+        width={marca.logo.width}
+        height={marca.logo.height}
+        decoding="async"
+        className={cn("w-auto object-contain", tamanho === "footer" ? "h-28" : "h-10 sm:h-11 lg:h-[3.25rem]")}
+      />
     </Link>
   );
 }
@@ -161,7 +162,7 @@ export function Header() {
         )}
       >
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:h-20 lg:px-10">
-          <Logo className="min-w-0" />
+          <Logo />
 
           <nav aria-label="Navegação principal" className="hidden lg:block">
             <ul className="flex items-center gap-0.5 xl:gap-1">
@@ -191,9 +192,8 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            {/* Provisório: leva à seção de apoio institucional da Ação Lira Santa Rita. */}
-            <Link to="/projetos/$slug" params={{ slug: projetoDeApoio.slug }} hash={projetoDeApoio.secao} className={glass("gold", "sm", "hidden px-6 sm:inline-flex")}>
-              Doe
+            <Link to="/doacao" className={glass("gold", "sm", "hidden whitespace-nowrap sm:inline-flex")}>
+              Doar agora
             </Link>
             <button
               type="button"
@@ -284,14 +284,8 @@ export function Header() {
                 </Link>
               </li>
             </ul>
-            <Link
-              to="/projetos/$slug"
-              params={{ slug: projetoDeApoio.slug }}
-              hash={projetoDeApoio.secao}
-              onClick={() => setMobile(false)}
-              className={glass("gold", "md", "mt-5 w-full")}
-            >
-              Doe
+            <Link to="/doacao" onClick={() => setMobile(false)} className={glass("gold", "md", "mt-5 w-full")}>
+              Doar agora
             </Link>
           </nav>
         ) : null}

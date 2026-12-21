@@ -92,7 +92,7 @@ export function Footer() {
       <Container className="relative pt-8 pb-5">
         <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-x-12">
           <div className="col-span-full lg:col-span-1">
-            <Logo />
+            <Logo tamanho="footer" />
           </div>
 
           <nav aria-label="Institucional">
@@ -112,6 +112,7 @@ export function Footer() {
               <li><Link to="/noticias" className={link}>Notícias</Link></li>
               <li><Link to="/galeria" className={link}>Galeria de Fotos</Link></li>
               <li><Link to="/contato" className={link}>Contato</Link></li>
+              <li><Link to="/doacao" className={link}>Doações</Link></li>
             </ul>
           </nav>
 

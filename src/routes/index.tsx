@@ -3,7 +3,7 @@ import { ArrowRight, FileCheck2, FileText, Music, Newspaper, ShieldCheck, type L
 import { site } from "@/content/site";
 import { ctaInicial, secaoNoticias, secaoProjetos, secaoSobre, secaoTransparencia } from "@/content/home";
 import { fotos } from "@/content/images";
-import { projetoDeApoio, projetos } from "@/content/projects";
+import { projetos } from "@/content/projects";
 import { noticias } from "@/content/news";
 import { seo } from "@/lib/seo";
 import { Eyebrow, StaffLines } from "@/components/music/Shapes";
@@ -191,7 +191,7 @@ function Index() {
         <Link to="/projetos" className={glass("gold", "md")}>
           {ctaInicial.botoes.projetos}
         </Link>
-        <Link to="/projetos/$slug" params={{ slug: projetoDeApoio.slug }} hash={projetoDeApoio.secao} className={glass("light", "md")}>
+        <Link to="/doacao" className={glass("light", "md")}>
           {ctaInicial.botoes.apoio}
         </Link>
         <Link to="/contato" className={glass("light", "md")}>
