@@ -17,22 +17,27 @@ export const heroQuemSomos = {
 export const apresentacao: {
   identificacao: string;
   titulo: string;
-  paragrafos: { destaque?: string; texto: string }[];
+  paragrafos: { destaque?: string; negrito?: string; texto: string }[];
 } = {
   identificacao: "Quem somos",
-  titulo: "Uma instituição dedicada à música e à cultura",
+  titulo: "Quem somos",
   paragrafos: [
     {
       texto:
-        "Somos uma associação musical sem fins lucrativos, criada para a manutenção da Corporação Musical Lira Santa Rita e de um corpo coral. Também somos uma escola livre de música, com ensino gratuito: é assim que a Associação Musical Lira Santa Rita de Viçosa se apresenta — uma instituição feita para manter viva a música de banda e de coro na cidade e, ao mesmo tempo, abrir suas portas para quem quer aprender música, sem pagar nada por isso.",
+        "Somos uma associação musical sem fins lucrativos, com atuação voltada à defesa de direitos sociais por meio da cultura e da arte. Nossa finalidade principal é a manutenção da Corporação Musical Lira Santa Rita e de um corpo coral. Também somos uma escola livre de música, com ensino gratuito: é assim que a Associação Musical Lira Santa Rita de Viçosa se apresenta — uma instituição feita para manter viva a música de banda e de coro na cidade e, ao mesmo tempo, abrir suas portas para quem quer aprender música.",
     },
     {
       texto:
-        "A entidade jurídica atual foi fundada em 23 de maio de 1992 — mas a corporação que ela mantém é muito mais antiga: suas origens remontam ao início do século XX, celebramos os 90 anos em 2012 e o centenário em 2022, e a instalação formal da Sociedade Musical Lira Santa Rita data de 22 de novembro de 1953. É essa trajetória centenária que a associação guarda, sustenta e projeta para as próximas gerações de viçosenses.",
+        "A entidade jurídica atual foi fundada em 22 de novembro de 1953 — mas a sua atuação é muito mais antiga, com uma trajetória que se estende por mais de um século e se integra de forma indissociável à história cultural do Município de Viçosa.",
     },
     {
       texto:
-        "O nome homenageia Santa Rita de Cássia, padroeira de Viçosa. Ao longo da história, a instituição também aparece como Sociedade Musical Lira Santa Rita, Corporação Musical Lira Santa Rita e, na certificação como Ponto de Cultura, Lira Instituto Musical e Cultural de Viçosa — denominações da mesma instituição em diferentes momentos.",
+        "A data exata do início de suas atividades é tema de debates entre historiadores locais e integrantes da própria corporação musical, sendo situada, de modo geral, entre os anos de 1917 e 1922. No entanto, a presença e a prática da música de banda em Viçosa podem ser ainda mais antigas, remontando ao final do século XIX. Nesse contexto histórico, destaca-se a figura do memorável maestro José Jacintho Dias de Sant’Anna, conhecido como Juca Jacintho, reconhecido como fundador e primeiro maestro da Lira Santa Rita.",
+    },
+    {
+      negrito: "22 de maio de 1922",
+      texto:
+        "A primeira menção ao nome Lira Santa ocorre em 1922 e teve por intuito homenagear Santa Rita de Cássia, padroeira de Viçosa, motivo pelo qual se adota como data de início das atividades o dia 22 de maio de 1922, que é justamente o dia da padroeira de Viçosa. Ao longo da história, a instituição também aparece como Sociedade Musical Lira Santa Rita, Corporação Musical Lira Santa Rita e, na certificação como Ponto de Cultura, Lira Instituto Musical e Cultural de Viçosa — denominações da mesma instituição em diferentes momentos.",
     },
     {
       texto:
@@ -56,8 +61,20 @@ export const apresentacao: {
 };
 
 // Nossa história: linha do tempo com os marcos oficiais.
-export type Marco = { periodo: string; titulo: string; texto: string };
-export const historia: { identificacao: string; titulo: string; descricao: string; marcos: Marco[] } = {
+export type Marco = {
+  periodo: string;
+  titulo: string;
+  texto: string;
+  complemento?: { texto: string; negrito: string };
+  /** Registro preservado internamente, mas oculto até validação institucional. */
+  reservado?: boolean;
+};
+export const historia: {
+  identificacao: string;
+  titulo: string;
+  descricao: string;
+  marcos: Marco[];
+} = {
   identificacao: "Nossa história",
   titulo: "Mais de um século de história e música",
   descricao:
@@ -67,7 +84,11 @@ export const historia: { identificacao: string; titulo: string; descricao: strin
       periodo: "Início do século XX",
       titulo: "As origens",
       texto:
-        "As origens da banda remontam às formações musicais ligadas ao maestro José Jacintho Dias de Sant’Anna, conhecido como Juca Jacintho. Sua fundação é associada aos anos de 1917 e 1922, sendo este último adotado como referência para as comemorações dos 90 anos, em 2012, e do centenário, em 2022.",
+        "As origens da banda remontam às formações musicais ligadas ao maestro José Jacintho Dias de Sant’Anna, o Juca Jacintho. A data de fundação é debatida entre 1917, ano da Banda do Zequinha, e 1922, quando a formação passa a ser conhecida como Lira Santa Rita — referência adotada nas comemorações dos 90 anos (2012) e do centenário (2022).",
+      complemento: {
+        texto: "Data adotada como início das atividades: 22 de maio de 1922.",
+        negrito: "22 de maio de 1922",
+      },
     },
     {
       periodo: "1926",
@@ -77,15 +98,15 @@ export const historia: { identificacao: string; titulo: string; descricao: strin
     },
     {
       periodo: "1953",
-      titulo: "Instalação formal da Sociedade Musical",
+      titulo: "Instalação formal",
       texto:
-        "Em 22 de novembro, é formalmente instalada a Sociedade Musical Lira Santa Rita, com estatuto e diretoria registrados em ata.",
+        "Em 22 de novembro de 1953, é instalada formalmente a Sociedade Musical Lira Santa Rita, com estatuto e diretoria registrados em ata — o marco jurídico da instituição que atravessaria o restante do século. A primeira reunião acontece na Liga Operária Viçosense, tendo como primeiro presidente João Firmino da Silva e como vice-presidente José Sant’Anna.",
     },
     {
       periodo: "1966",
-      titulo: "A conquista da sede própria",
+      titulo: "A sede própria",
       texto:
-        "Após a doação do terreno, a Lira estabelece sua sede na Avenida Bernardes Filho, no bairro Lourdes, onde permanece até hoje.",
+        "Após a compra do lote em 30/08/1966, a Lira inaugura sua sede na Avenida Bernardes Filho, no bairro Lourdes, onde funciona até hoje.",
     },
     {
       periodo: "1978",
@@ -95,6 +116,7 @@ export const historia: { identificacao: string; titulo: string; descricao: strin
     },
     {
       periodo: "1992",
+      reservado: true,
       titulo: "Fundação da associação atual",
       texto:
         "Em 23 de maio, é fundada a Associação Musical Lira Santa Rita de Viçosa, entidade jurídica responsável pela manutenção da corporação musical, do corpo coral e pelo desenvolvimento dos projetos institucionais.",
@@ -132,6 +154,9 @@ export const historia: { identificacao: string; titulo: string; descricao: strin
   ],
 };
 
+/** Somente os marcos validados para a apresentação pública, sem apagar os registros reservados. */
+export const marcosPublicos = historia.marcos.filter((marco) => !marco.reservado);
+
 export const missaoVisaoValores = {
   identificacao: "Missão, visão e valores",
   titulo: "Os princípios que orientam nossa atuação",
@@ -158,7 +183,12 @@ export type Reconhecimento = {
   ano: string;
   icone: "lei" | "mencao" | "patrimonio" | "cadastro" | "certificado";
 };
-export const reconhecimentos: { identificacao: string; titulo: string; descricao: string; itens: Reconhecimento[] } = {
+export const reconhecimentos: {
+  identificacao: string;
+  titulo: string;
+  descricao: string;
+  itens: Reconhecimento[];
+} = {
   identificacao: "Reconhecimentos",
   titulo: "Uma trajetória reconhecida e valorizada",
   descricao:
@@ -223,11 +253,13 @@ export const galeriaQuemSomos: {
     { titulo: "História", texto: "Fotos antigas da banda, da sede e das festas da cidade." },
     {
       titulo: "Apresentações",
-      texto: "Semana Santa, festas das paróquias, Semana do Fazendeiro, encontros de bandas e concertos.",
+      texto:
+        "Semana Santa, festas das paróquias, Semana do Fazendeiro, encontros de bandas e concertos.",
     },
     {
       titulo: "Formação",
-      texto: "Aulas gratuitas, turmas de flauta doce, sopro e percussão e formaturas de novos músicos.",
+      texto:
+        "Aulas gratuitas, turmas de flauta doce, sopro e percussão e formaturas de novos músicos.",
     },
     {
       titulo: "Lira Viva: Sinfonia de Tradição, Formação e Inovação em Viçosa",

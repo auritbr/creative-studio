@@ -1,14 +1,14 @@
 import { retratos, type Foto } from "./images";
 
 // Categorias da equipe. Só aparecem na página as categorias que possuem integrantes cadastrados:
-// "conselho" e "musicos" ficam prontas para uso, mas não criam grupos enquanto estiverem vazias.
+// Categorias sem integrantes não criam grupos na página.
 export const categoriasEquipe = [
   {
     id: "direcao",
     rotulo: "Diretoria",
     titulo: "Diretoria institucional",
     descricao:
-      "Responsáveis pela condução institucional, pelo planejamento estratégico e pelo acompanhamento das ações desenvolvidas pela Lira Santa Rita de Viçosa.",
+      "Responsáveis pela direção institucional, administração, planejamento e acompanhamento das atividades desenvolvidas pela Lira Santa Rita de Viçosa.",
   },
   {
     id: "conselho",
@@ -90,13 +90,18 @@ export type Integrante = {
   instrumento?: string;
   bio?: string;
   foto?: Foto; // fotografia oficial do integrante
-  ilustracao: Foto; // retrato demonstrativo usado enquanto não houver fotografia oficial
+  ilustracao?: Foto; // apenas para integrantes demonstrativos, nunca associada a nomes reais
   /** Enquadramento da fotografia no card (CSS object-position), ex.: "50% 20%" para subir o rosto. */
   posicao?: string;
   exemplo?: boolean;
 };
 
-const vaga = (categoria: CategoriaEquipe, funcao: string, retrato: number, extra: Partial<Integrante> = {}): Integrante => ({
+const vaga = (
+  categoria: CategoriaEquipe,
+  funcao: string,
+  retrato: number,
+  extra: Partial<Integrante> = {},
+): Integrante => ({
   nome: "Nome do integrante",
   funcao,
   categoria,
@@ -105,12 +110,16 @@ const vaga = (categoria: CategoriaEquipe, funcao: string, retrato: number, extra
   ...extra,
 });
 
-// Nenhum nome real foi inventado. As fotografias são retratos fictícios, apenas para demonstração:
-// antes da publicação, preencha "nome", "funcao" e "foto" com os dados oficiais de cada integrante.
+// Mandato iniciado em 04/09/2025. Nomes reais usam somente a foto oficial correspondente;
+// sem arquivo oficial, o card mantém uma apresentação gráfica neutra.
 export const equipe: Integrante[] = [
-  vaga("direcao", "Presidência", 0),
-  vaga("direcao", "Vice-presidência", 1),
-  vaga("regencia", "Regente", 2),
+  { nome: "Juliana Gomes", funcao: "Presidente", categoria: "direcao" },
+  { nome: "Guilherme Rodrigues da Silva", funcao: "Tesoureiro", categoria: "direcao" },
+  { nome: "Ramon dos Santos Clades", funcao: "Secretário", categoria: "direcao" },
+  { nome: "Antônio João de Oliveira", funcao: "Conselheiro Fiscal", categoria: "conselho" },
+  { nome: "Arlindo de Oliveira Moreira", funcao: "Conselheiro Fiscal", categoria: "conselho" },
+  { nome: "Janaína Silva de Lima", funcao: "Conselheira Fiscal", categoria: "conselho" },
+  { nome: "Patrícia Matias de Oliveira", funcao: "Maestrina", categoria: "regencia" },
   vaga("coordenacao", "Coordenação", 3),
   vaga("professores", "Professor(a)", 4),
   vaga("professores", "Educador(a) musical", 5),
