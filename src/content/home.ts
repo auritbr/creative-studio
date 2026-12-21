@@ -1,12 +1,14 @@
 import { fotos, type Foto } from "./images";
-import { projetos } from "./projects";
 
 // Conteúdo editável da página inicial.
 
 export type Destino = "/quem-somos" | "/projetos" | "/contato" | "/noticias" | "/galeria";
 
-/** Botão do slide: página do site ou página de um projeto (pelo "slug"). */
-export type BotaoSlide = { rotulo: string; to: Destino } | { rotulo: string; projeto: string };
+/** Botão do slide: página do site, projeto ou formulário oficial em nova aba. */
+export type BotaoSlide =
+  | { rotulo: string; to: Destino }
+  | { rotulo: string; projeto: string }
+  | { rotulo: string; href: string };
 
 export type SlideInicial = {
   id: string;
@@ -28,55 +30,6 @@ export type SlideInicial = {
 /** Intervalo da troca automática dos slides, em milissegundos. */
 export const intervaloSlides = 7500;
 
-// O primeiro slide apresenta o projeto Lira Viva: título e descrição vêm dos dados oficiais do projeto.
-const liraViva = projetos.find((p) => p.slug === "lira-viva");
-
-export const slidesIniciais: SlideInicial[] = [
-  {
-    id: "institucional",
-    selo: "Lira Santa Rita de Viçosa",
-    titulo: "Lira Viva: Sinfonia de Tradição, Formação e Inovação em Viçosa",
-    descricao: liraViva?.heroDescricao ?? "",
-    tituloLongo: true,
-    botoes: [
-      { rotulo: "Conheça o projeto", projeto: "lira-viva" },
-      { rotulo: "Conheça nossos projetos", to: "/projetos" },
-    ],
-    foto: fotos.concerto,
-    tom: "navy",
-    arte: "lira",
-  },
-  {
-    id: "formacao",
-    selo: "Formação musical",
-    titulo: "Aulas gratuitas de música",
-    descricao:
-      "Por meio de experiências musicais, atividades formativas e práticas coletivas, a Lira Santa Rita de Viçosa valoriza o aprendizado e a participação na cultura.",
-    botoes: [
-      { rotulo: "Conheça nossos projetos", to: "/projetos" },
-      { rotulo: "Fale conosco", to: "/contato" },
-    ],
-    foto: fotos.regenciaEnsaio,
-    posicao: "70% 40%",
-    tom: "teal",
-    arte: "regencia",
-  },
-  {
-    id: "comunidade",
-    selo: "Cultura e comunidade",
-    titulo: "Um século de música de banda em Viçosa",
-    descricao:
-      "Tradição, formação musical gratuita e patrimônio cultural: a Lira Santa Rita atravessa gerações de viçosenses levando música às ruas, às festas e às celebrações da cidade — e formando, de graça, os músicos que mantêm essa tradição viva.",
-    botoes: [
-      { rotulo: "Acompanhe nossas notícias", to: "/noticias" },
-      { rotulo: "Veja nossa galeria", to: "/galeria" },
-    ],
-    foto: fotos.praca,
-    tom: "bordeaux",
-    arte: "ondas",
-  },
-];
-
 // ------------------------------------------------------------------
 // Card de inscrições (logo após o hero). Dados fornecidos pela instituição.
 // Para ocultar o card quando o período terminar, mude "ativo" para false.
@@ -97,7 +50,11 @@ export const inscricoes = {
   titulo: `Inscrições abertas para ${inscricoesAno}`,
   descricao: `Estão abertas as inscrições para as turmas gratuitas de formação musical do ${inscricoesSemestre} de ${inscricoesAno}, com previsão de início das aulas em ${inscricoesInicio}.`,
   modalidades: [
-    { icone: "sopro", nome: "Instrumentos de Sopro — Novos Músicos", faixaEtaria: "A partir de 8 anos" },
+    {
+      icone: "sopro",
+      nome: "Instrumentos de Sopro — Novos Músicos",
+      faixaEtaria: "A partir de 8 anos",
+    },
     { icone: "flauta", nome: "Flauta Doce", faixaEtaria: "De 6 a 12 anos" },
     { icone: "percussao", nome: "Percussão", faixaEtaria: "A partir de 12 anos" },
   ] satisfies { icone: IconeModalidade; nome: string; faixaEtaria: string }[],
@@ -107,6 +64,53 @@ export const inscricoes = {
   /** Formulário oficial de inscrição (abre em nova aba). */
   link: "https://forms.gle/q9EEbYJVkQ5qUZG88",
 };
+
+export const slidesIniciais: SlideInicial[] = [
+  {
+    id: "institucional",
+    selo: "Tradição e patrimônio cultural",
+    titulo: "Uma tradição que ecoa pelas ruas de Viçosa.",
+    descricao:
+      "Reconhecida como Patrimônio Histórico Cultural Imaterial de Viçosa, a Lira Santa Rita mantém a música presente nas celebrações, nas festividades e na memória da comunidade.",
+    tituloLongo: true,
+    botoes: [
+      { rotulo: "Acompanhe nossas notícias", to: "/noticias" },
+      { rotulo: "Veja nossa galeria", to: "/galeria" },
+    ],
+    foto: fotos.praca,
+    tom: "navy",
+    arte: "lira",
+  },
+  {
+    id: "formacao",
+    selo: "Nossa história",
+    titulo: "Mais de um século de história, uma vida dedicada à música.",
+    descricao:
+      "A Lira Santa Rita de Viçosa preserva a tradição das bandas de música, valoriza a cultura e forma gerações de músicos desde o início do século XX.",
+    botoes: [
+      { rotulo: "Conheça nossa história", to: "/quem-somos" },
+      { rotulo: "Conheça nossos projetos", to: "/projetos" },
+    ],
+    foto: fotos.concerto,
+    tom: "teal",
+    arte: "regencia",
+  },
+  {
+    id: "comunidade",
+    selo: "Formação musical gratuita",
+    titulo: "Formando novas gerações por meio da música.",
+    descricao:
+      "A Lira Santa Rita oferece ensino musical gratuito para crianças, jovens e adultos, com aulas de instrumentos de sopro, flauta doce e percussão, valorizando os talentos locais e a continuidade da tradição musical de Viçosa.",
+    botoes: [
+      { rotulo: "Fazer inscrição", href: inscricoes.link },
+      { rotulo: "Fale conosco", to: "/contato" },
+    ],
+    foto: fotos.regenciaEnsaio,
+    posicao: "70% 40%",
+    tom: "bordeaux",
+    arte: "ondas",
+  },
+];
 
 export const secaoSobre = {
   selo: "Sobre nós",

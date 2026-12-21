@@ -10,10 +10,10 @@ export const gradeEquipe =
 // Tons institucionais alternados no gradiente inferior.
 const tons = [
   "var(--navy)",
-  "var(--bordeaux)",
+  "color-mix(in oklab, var(--navy) 75%, var(--steel))",
   "var(--teal)",
-  "var(--gold-deep)",
-  "var(--graphite)",
+  "color-mix(in oklab, var(--navy) 65%, var(--gold-deep))",
+  "color-mix(in oklab, var(--graphite) 75%, var(--navy))",
 ];
 
 function gradiente(tom: string): CSSProperties {
@@ -46,7 +46,12 @@ export function TeamCard({ integrante, index = 0 }: { integrante: Integrante; in
   const tom = tons[index % tons.length] ?? "var(--navy)";
   const funcao = [integrante.funcao, integrante.instrumento].filter(Boolean).join(" · ");
   return (
-    <article className="group bg-navy text-paper shadow-soft relative isolate aspect-[4/5] overflow-hidden rounded-[1.25rem]">
+    <article
+      className="group bg-navy text-paper shadow-soft relative isolate aspect-[4/5] overflow-hidden rounded-[1.25rem]"
+      style={{
+        boxShadow: "0 18px 50px -28px color-mix(in oklab, var(--graphite) 35%, transparent)",
+      }}
+    >
       {foto ? (
         <img
           src={foto.src}

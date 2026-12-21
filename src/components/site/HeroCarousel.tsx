@@ -1,12 +1,34 @@
-import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type TouchEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type TouchEvent,
+} from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { intervaloSlides, slidesIniciais, type BotaoSlide, type SlideInicial } from "@/content/home";
-import { BatonSweep, Frequencies, LyreOutline, SoundWave, StaffLines } from "@/components/music/Shapes";
+import {
+  intervaloSlides,
+  slidesIniciais,
+  type BotaoSlide,
+  type SlideInicial,
+} from "@/content/home";
+import {
+  BatonSweep,
+  Frequencies,
+  LyreOutline,
+  SoundWave,
+  StaffLines,
+} from "@/components/music/Shapes";
 import { cn } from "@/lib/utils";
 import { Container, glass } from "./ui";
 
-const tomVar = { navy: "var(--navy-deep)", bordeaux: "var(--bordeaux)", teal: "var(--teal)" } as const;
+const tomVar = {
+  navy: "var(--navy-deep)",
+  bordeaux: "var(--bordeaux)",
+  teal: "var(--teal)",
+} as const;
 
 function sobreposicao(tom: SlideInicial["tom"]) {
   const base = (p: number) => `color-mix(in oklab, var(--navy-deep) ${p}%, transparent)`;
@@ -26,25 +48,50 @@ function Arte({ arte }: { arte: SlideInicial["arte"] }) {
   if (arte === "regencia")
     return (
       <>
-        <StaffLines variant="arc" className="text-paper/20 absolute inset-x-0 top-[9%] h-48 w-full" />
+        <StaffLines
+          variant="arc"
+          className="text-paper/20 absolute inset-x-0 top-[9%] h-48 w-full"
+        />
         <BatonSweep className="text-gold/45 absolute right-[3%] bottom-[13%] hidden h-[38%] md:block" />
       </>
     );
   return (
     <>
-      <StaffLines flow variant="rise" className="text-gold/35 absolute inset-x-0 bottom-[3%] h-64 w-full" />
-      <Frequencies count={22} className="text-paper/35 absolute top-[17%] right-[5%] hidden h-24 md:block" />
+      <StaffLines
+        flow
+        variant="rise"
+        className="text-gold/35 absolute inset-x-0 bottom-[3%] h-64 w-full"
+      />
+      <Frequencies
+        count={22}
+        className="text-paper/35 absolute top-[17%] right-[5%] hidden h-24 md:block"
+      />
     </>
   );
 }
 
-function BotaoSlideLink({ botao, className, seta }: { botao: BotaoSlide; className: string; seta?: boolean }) {
+function BotaoSlideLink({
+  botao,
+  className,
+  seta,
+}: {
+  botao: BotaoSlide;
+  className: string;
+  seta?: boolean;
+}) {
   const conteudo = (
     <>
       {botao.rotulo}
       {seta ? <ArrowRight className="size-4" aria-hidden="true" /> : null}
     </>
   );
+  if ("href" in botao) {
+    return (
+      <a href={botao.href} target="_blank" rel="noopener noreferrer" className={className}>
+        {conteudo}
+      </a>
+    );
+  }
   return "projeto" in botao ? (
     <Link to="/projetos/$slug" params={{ slug: botao.projeto }} className={className}>
       {conteudo}
@@ -68,7 +115,8 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
   // Decidido após a montagem: o servidor não conhece a preferência de movimento do visitante.
   useEffect(() => {
     const reduzido =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-motion");
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.classList.contains("a11y-motion");
     setPlaying(!reduzido);
   }, []);
 
@@ -129,7 +177,10 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
       onTouchEnd={onTouchEnd}
     >
       {/* Todos os slides ocupam a mesma célula: a altura é a do slide mais alto e não muda na troca. */}
-      <div aria-live={playing ? "off" : "polite"} className="grid min-h-[clamp(34rem,82svh,46.25rem)]">
+      <div
+        aria-live={playing ? "off" : "polite"}
+        className="grid min-h-[clamp(34rem,82svh,46.25rem)]"
+      >
         {slides.map((s, i) => {
           const ativo = i === index;
           const Titulo = i === 0 ? "h1" : "h2";
@@ -142,7 +193,10 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
               aria-hidden={!ativo}
               inert={!ativo}
               data-ativo={ativo}
-              className={cn("relative col-start-1 row-start-1 flex transition-opacity duration-1000 ease-out", ativo ? "z-[1] opacity-100" : "opacity-0")}
+              className={cn(
+                "relative col-start-1 row-start-1 flex transition-opacity duration-1000 ease-out",
+                ativo ? "z-[1] opacity-100" : "opacity-0",
+              )}
             >
               <img
                 src={s.foto.src}
@@ -186,7 +240,9 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
                     <span className="bg-gold/70 h-[3px] w-4 rounded-full" />
                     <span className="bg-gold/45 size-[3px] rounded-full" />
                   </span>
-                  <p className="text-paper/90 mt-4 max-w-[37.5rem] text-base leading-[1.6] sm:text-lg [@media(max-height:760px)]:text-base">{s.descricao}</p>
+                  <p className="text-paper/90 mt-4 max-w-[37.5rem] text-base leading-[1.6] sm:text-lg [@media(max-height:760px)]:text-base">
+                    {s.descricao}
+                  </p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <BotaoSlideLink botao={s.botoes[0]} className={glass("gold", "lg")} seta />
                     <BotaoSlideLink botao={s.botoes[1]} className={glass("light", "lg")} />
@@ -199,16 +255,31 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
       </div>
 
       {/* Setas laterais */}
-      <button type="button" onClick={() => ir(-1)} aria-label="Slide anterior" className={cn(glass("light", "icon", "!size-10"), seta, "left-5")}>
+      <button
+        type="button"
+        onClick={() => ir(-1)}
+        aria-label="Slide anterior"
+        className={cn(glass("light", "icon", "!size-10"), seta, "left-5")}
+      >
         <ChevronLeft className="size-4" aria-hidden="true" />
       </button>
-      <button type="button" onClick={() => ir(1)} aria-label="Próximo slide" className={cn(glass("light", "icon", "!size-10"), seta, "right-5")}>
+      <button
+        type="button"
+        onClick={() => ir(1)}
+        aria-label="Próximo slide"
+        className={cn(glass("light", "icon", "!size-10"), seta, "right-5")}
+      >
         <ChevronRight className="size-4" aria-hidden="true" />
       </button>
 
       {/* Indicadores e controle de reprodução */}
       <div className="absolute bottom-[4rem] left-1/2 z-20 flex -translate-x-1/2 items-center justify-center gap-1 sm:bottom-[5rem] lg:bottom-[6rem]">
-        <button type="button" onClick={() => ir(-1)} aria-label="Slide anterior" className={cn(setaMovel, "mr-2")}>
+        <button
+          type="button"
+          onClick={() => ir(-1)}
+          aria-label="Slide anterior"
+          className={cn(setaMovel, "mr-2")}
+        >
           <ChevronLeft className="size-4" aria-hidden="true" />
         </button>
         {slides.map((s, i) => (
@@ -231,12 +302,23 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
         <button
           type="button"
           onClick={() => setPlaying((p) => !p)}
-          aria-label={playing ? "Pausar a troca automática de slides" : "Retomar a troca automática de slides"}
+          aria-label={
+            playing ? "Pausar a troca automática de slides" : "Retomar a troca automática de slides"
+          }
           className="border-paper/30 text-paper/85 hover:border-paper/60 hover:text-paper ml-2 flex size-8 items-center justify-center rounded-full border transition-colors"
         >
-          {playing ? <Pause className="size-3" aria-hidden="true" /> : <Play className="size-3" aria-hidden="true" />}
+          {playing ? (
+            <Pause className="size-3" aria-hidden="true" />
+          ) : (
+            <Play className="size-3" aria-hidden="true" />
+          )}
         </button>
-        <button type="button" onClick={() => ir(1)} aria-label="Próximo slide" className={cn(setaMovel, "ml-2")}>
+        <button
+          type="button"
+          onClick={() => ir(1)}
+          aria-label="Próximo slide"
+          className={cn(setaMovel, "ml-2")}
+        >
           <ChevronRight className="size-4" aria-hidden="true" />
         </button>
       </div>
