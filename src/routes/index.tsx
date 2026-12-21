@@ -100,7 +100,8 @@ function ProjetosSecao() {
       <Container className="relative">
         <Cabecalho id="projetos-titulo" icon={Music} {...secaoProjetos} />
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projetos.map((p, i) => (
+          {/* A página inicial mantém três cards; os cinco projetos estão em /projetos. */}
+          {projetos.slice(0, 3).map((p, i) => (
             <Reveal key={p.slug} delay={i * 100} className={i === 1 ? "lg:mt-10" : ""}>
               <ProjectCard projeto={p} />
             </Reveal>

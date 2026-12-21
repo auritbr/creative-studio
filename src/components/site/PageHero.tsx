@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Foto } from "@/content/images";
 import { Eyebrow, SoundWave, StaffLines } from "@/components/music/Shapes";
+import { cn } from "@/lib/utils";
 import { Container } from "./ui";
 
 /** Hero das páginas internas: fotografia em largura total, sobreposição escura e título à esquerda. */
@@ -12,6 +13,8 @@ export function PageHero({
   children,
   decor,
   waveClass = "text-paper",
+  titleClassName = "text-5xl sm:text-6xl lg:text-7xl",
+  wide = false,
 }: {
   eyebrow?: string;
   title: string;
@@ -20,6 +23,10 @@ export function PageHero({
   children?: ReactNode;
   decor?: ReactNode;
   waveClass?: string;
+  /** Escala do título; páginas com nomes extensos informam uma escala menor. */
+  titleClassName?: string;
+  /** Bloco de texto mais largo, para títulos extensos. */
+  wide?: boolean;
 }) {
   return (
     <section className="bg-navy-deep text-paper relative isolate flex min-h-[72vh] items-end overflow-hidden lg:min-h-[75vh]">
@@ -42,9 +49,9 @@ export function PageHero({
       <StaffLines flow className="text-gold/35 absolute inset-x-0 bottom-6 -z-10 h-56 w-full" />
       {decor}
       <Container className="relative pt-40 pb-28 lg:pb-32">
-        <div className="animate-page-in max-w-3xl">
+        <div className={cn("animate-page-in", wide ? "max-w-4xl" : "max-w-3xl")}>
           {eyebrow ? <Eyebrow className="text-gold mb-6">{eyebrow}</Eyebrow> : null}
-          <h1 className="text-5xl font-extrabold sm:text-6xl lg:text-7xl">{title}</h1>
+          <h1 className={cn("font-extrabold text-balance", titleClassName)}>{title}</h1>
           {description ? (
             <div className="text-paper/85 mt-7 max-w-2xl space-y-4 text-base sm:text-lg">{description}</div>
           ) : null}

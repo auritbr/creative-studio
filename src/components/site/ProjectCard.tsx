@@ -1,11 +1,42 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { Projeto } from "@/content/projects";
-import { SoundBars, StaffLines } from "@/components/music/Shapes";
+import { projetoDeApoio, type BotaoCta, type Projeto, type TomSituacao } from "@/content/projects";
+import { Rings, SoundBars, StaffLines } from "@/components/music/Shapes";
 import { glass } from "./ui";
 
-/** Composição visual própria de cada projeto: violino, campânula ou lira. */
+const tonsSituacao: Record<TomSituacao, { caixa: string; ponto: string }> = {
+  aprovado: { caixa: "border-teal/35 bg-teal/10 text-teal", ponto: "bg-teal" },
+  aguardando: { caixa: "border-gold/70 bg-gold/20 text-navy", ponto: "bg-gold-deep" },
+  confirmar: { caixa: "border-navy/15 bg-navy/5 text-muted-foreground", ponto: "border-muted-foreground border bg-transparent" },
+  captacao: { caixa: "border-navy/30 bg-navy/10 text-navy", ponto: "bg-navy" },
+};
+
+/** Indicador discreto da situação do projeto: a cor apenas acompanha o texto. */
+export function SituacaoBadge({ situacao, className }: { situacao: Projeto["situacao"]; className?: string }) {
+  const t = tonsSituacao[situacao.tom];
+  return (
+    <span className={cn("inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[0.8125rem] leading-tight font-semibold", t.caixa, className)}>
+      <span className={cn("size-2 shrink-0 rounded-full", t.ponto)} aria-hidden="true" />
+      {situacao.rotulo}
+    </span>
+  );
+}
+
+/** Botão de CTA definido nos dados dos projetos: página do site ou seção de apoio institucional. */
+export function BotaoProjeto({ botao, className }: { botao: BotaoCta; className: string }) {
+  return "apoio" in botao ? (
+    <Link to="/projetos/$slug" params={{ slug: projetoDeApoio.slug }} hash={projetoDeApoio.secao} className={className}>
+      {botao.rotulo}
+    </Link>
+  ) : (
+    <Link to={botao.to} className={className}>
+      {botao.rotulo}
+    </Link>
+  );
+}
+
+/** Composição visual própria de cada projeto: violino, campânula, lira, tambor ou harpa. */
 export function ProjectArt({ projeto, className }: { projeto: Projeto; className?: string }) {
   const foto = (
     <img src={projeto.capa.src} alt={projeto.capa.alt} loading="lazy" decoding="async" className="size-full object-cover" />
@@ -56,21 +87,49 @@ export function ProjectArt({ projeto, className }: { projeto: Projeto; className
           </div>
         </>
       ) : null}
+      {projeto.variante === 4 ? (
+        <>
+          {/* Tambor: disco azul, aros concêntricos da pele do instrumento e linhas de pentagrama. */}
+          <div className="bg-steel/45 absolute top-[5%] left-0 -z-10 size-[56%] rounded-full" />
+          <Rings className="text-navy/35 absolute right-0 bottom-[1%] -z-10 size-[38%]" count={3} />
+          <StaffLines variant="arc" className="text-navy/20 absolute inset-x-[-6%] bottom-[16%] -z-10 h-[34%] w-[112%]" />
+          <div className="absolute inset-y-[7%] left-[14%] w-[72%]" style={{ clipPath: "url(#clip-tambor)" }}>
+            {foto}
+          </div>
+        </>
+      ) : null}
+      {projeto.variante === 5 ? (
+        <>
+          {/* Harpa: mancha bordô, aro dourado e cordas em comprimentos decrescentes. */}
+          <div className="bg-bordeaux/85 absolute right-0 bottom-[3%] -z-10 size-[54%] rounded-[55%_45%_40%_60%/45%_55%_45%_55%]" />
+          <span className="border-gold absolute top-[3%] right-[8%] -z-10 block size-[24%] rounded-full border" aria-hidden="true" />
+          <div className="absolute bottom-0 left-[2%] -z-10 flex h-[40%] items-end gap-[0.55rem]" aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5].map((k) => (
+              <span key={k} className="bg-bordeaux/45 block w-px" style={{ height: `${100 - k * 13}%` }} />
+            ))}
+          </div>
+          <div className="absolute inset-y-[2%] left-[12%] w-[74%]" style={{ clipPath: "url(#clip-harpa)" }}>
+            {foto}
+          </div>
+        </>
+      ) : null}
     </div>
   );
 }
 
-const fundos = { 1: "bg-paper", 2: "bg-offwhite", 3: "bg-paper" } as const;
+const fundos = { 1: "bg-paper", 2: "bg-offwhite", 3: "bg-paper", 4: "bg-offwhite", 5: "bg-paper" } as const;
 
 // Área de imagem do card da página inicial: fotografia retangular com um único canto curvo,
 // um arco fino atrás desse canto e um pequeno detalhe colorido na transição para o texto.
-const fotoCanto = { 1: "rounded-br-[4.5rem]", 2: "rounded-tl-[4.5rem]", 3: "rounded-tr-[4.5rem]" } as const;
+const fotoCanto = { 1: "rounded-br-[4.5rem]", 2: "rounded-tl-[4.5rem]", 3: "rounded-tr-[4.5rem]", 4: "rounded-bl-[4.5rem]", 5: "rounded-br-[4.5rem]" } as const;
 const fotoArco = {
   1: "border-navy/30 -right-3 -bottom-3",
   2: "border-bordeaux/40 -top-3 -left-3",
   3: "border-teal/50 -top-3 -right-3",
+  4: "border-navy/30 -bottom-3 -left-3",
+  5: "border-bordeaux/40 -right-3 -bottom-3",
 } as const;
-const fotoBarra = { 1: "bg-lavender", 2: "bg-gold", 3: "bg-teal" } as const;
+const fotoBarra = { 1: "bg-lavender", 2: "bg-gold", 3: "bg-teal", 4: "bg-steel", 5: "bg-bordeaux" } as const;
 
 function ProjectPhoto({ projeto }: { projeto: Projeto }) {
   const v = projeto.variante;
@@ -106,13 +165,13 @@ export function ProjectCard({ projeto }: { projeto: Projeto }) {
         projeto.variante === 1 && "rounded-[2.5rem_2.5rem_2.5rem_0.75rem]",
         projeto.variante === 2 && "rounded-[2.5rem]",
         projeto.variante === 3 && "rounded-[0.75rem_2.5rem_2.5rem_2.5rem]",
+        projeto.variante === 4 && "rounded-[2.5rem_2.5rem_0.75rem_2.5rem]",
+        projeto.variante === 5 && "rounded-[2.5rem]",
       )}
     >
       <ProjectPhoto projeto={projeto} />
-      <p className="text-gold-deep font-display mt-5 text-xs font-bold tracking-[0.2em] uppercase">
-        Projeto {String(projeto.variante).padStart(2, "0")}
-      </p>
-      <h3 className="text-navy mt-2 text-2xl font-extrabold">{projeto.nome}</h3>
+      <SituacaoBadge situacao={projeto.situacao} className="mt-5 self-start" />
+      <h3 className="text-navy mt-3 text-xl leading-snug font-extrabold">{projeto.nome}</h3>
       <p className="text-muted-foreground mt-3 flex-1 text-sm">{projeto.resumo}</p>
       <Link to="/projetos/$slug" params={{ slug: projeto.slug }} className={glass("frost", "sm", "mt-6 self-start")}>
         Conheça o projeto

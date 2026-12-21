@@ -16,7 +16,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { RedesSociais } from "@/components/site/Footer";
 
 const descricao =
-  "Fale com a Lira Santa Rita de Viçosa para saber mais sobre oficinas, projetos, apresentações, ações culturais e sociais, parcerias e formas de participação nas atividades da instituição.";
+  "Entre em contato com a Lira Santa Rita de Viçosa para obter informações sobre nossas atividades, oficinas, projetos, apresentações, parcerias e formas de participação.";
 
 export const Route = createFileRoute("/contato")({
   head: () => ({ meta: seo("Contato", descricao) }),

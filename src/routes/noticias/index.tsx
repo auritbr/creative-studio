@@ -10,7 +10,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { NewsCard } from "@/components/site/NewsCard";
 
 const descricao =
-  "Notícias, registros e informações sobre projetos, oficinas, apresentações, eventos, ações comunitárias e outros acontecimentos que fazem parte da atuação da Lira Santa Rita de Viçosa.";
+  "Acompanhe as notícias e novidades da Lira Santa Rita de Viçosa, incluindo projetos, oficinas, apresentações musicais, eventos e ações desenvolvidas junto à comunidade.";
 
 export const Route = createFileRoute("/noticias/")({
   validateSearch: (s: Record<string, unknown>): { categoria?: string; q?: string; pagina?: number } => {

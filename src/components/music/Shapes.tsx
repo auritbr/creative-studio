@@ -18,6 +18,14 @@ export function ShapeDefs() {
         <clipPath id="clip-sopro" clipPathUnits="objectBoundingBox">
           <path d="M0.24,0.07 C0.24,0.02 0.36,0 0.5,0 C0.64,0 0.76,0.02 0.76,0.07 C0.76,0.4 0.8,0.62 1,0.79 C1,0.92 0.8,1 0.5,1 C0.2,1 0,0.92 0,0.79 C0.2,0.62 0.24,0.4 0.24,0.07 Z" />
         </clipPath>
+        {/* Tambor: aro superior, corpo levemente abaulado e aro inferior. */}
+        <clipPath id="clip-tambor" clipPathUnits="objectBoundingBox">
+          <path d="M0,0.16 C0,0.05 0.22,0 0.5,0 C0.78,0 1,0.05 1,0.16 C0.96,0.4 0.96,0.6 1,0.84 C1,0.95 0.78,1 0.5,1 C0.22,1 0,0.95 0,0.84 C0.04,0.6 0.04,0.4 0,0.16 Z" />
+        </clipPath>
+        {/* Harpa: coluna reta, braço superior ondulado e caixa de ressonância inclinada. */}
+        <clipPath id="clip-harpa" clipPathUnits="objectBoundingBox">
+          <path d="M0.1,0.04 C0.1,0.01 0.2,0 0.26,0.03 C0.44,0.12 0.52,0.02 0.7,0.02 C0.9,0.02 1,0.12 1,0.26 C1,0.56 0.72,0.84 0.38,0.98 C0.24,1.02 0.1,1 0.1,0.93 Z" />
+        </clipPath>
         <clipPath id="clip-sax" clipPathUnits="objectBoundingBox">
           <path d="M0.36,0 C0.6,0 0.74,0.08 0.74,0.22 L0.74,0.5 C0.86,0.44 1,0.52 1,0.68 C1,0.88 0.8,1 0.5,1 C0.18,1 0,0.84 0,0.6 L0,0.25 C0,0.08 0.12,0 0.36,0 Z" />
         </clipPath>

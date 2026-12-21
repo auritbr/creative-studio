@@ -33,14 +33,14 @@ const corpo = [
 
 const modelos: { categoria: CategoriaNoticia; capa: Foto; projeto?: string }[] = [
   { categoria: "Concertos", capa: fotos.concerto },
-  { categoria: "Oficinas", capa: fotos.jovens, projeto: "projeto-1" },
-  { categoria: "Apresentações", capa: fotos.praca, projeto: "projeto-2" },
+  { categoria: "Oficinas", capa: fotos.jovens, projeto: "lira-viva" },
+  { categoria: "Apresentações", capa: fotos.praca, projeto: "notas-que-educam" },
   { categoria: "Institucional", capa: fotos.acervo },
-  { categoria: "Projetos", capa: fotos.ensaio, projeto: "projeto-3" },
-  { categoria: "Eventos", capa: fotos.desfile, projeto: "projeto-2" },
+  { categoria: "Projetos", capa: fotos.ensaio, projeto: "sons-da-tradicao" },
+  { categoria: "Eventos", capa: fotos.desfile, projeto: "notas-que-educam" },
   { categoria: "Ações culturais", capa: fotos.plateia },
   { categoria: "Parcerias", capa: fotos.instrumentos },
-  { categoria: "Oficinas", capa: fotos.aula, projeto: "projeto-1" },
+  { categoria: "Oficinas", capa: fotos.aula, projeto: "lira-viva" },
 ];
 
 // Notícias de exemplo (sem data e sem fatos inventados). Substitua pelos conteúdos oficiais.

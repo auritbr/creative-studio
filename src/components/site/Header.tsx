@@ -54,7 +54,7 @@ function ProjetosLinks({ className, onNavigate }: { className: string; onNavigat
       {projetos.map((p) => (
         <li key={p.slug}>
           <Link to="/projetos/$slug" params={{ slug: p.slug }} className={className} onClick={onNavigate}>
-            {p.nome}
+            {p.nomeCurto}
           </Link>
         </li>
       ))}
@@ -142,7 +142,8 @@ export function Header() {
       <div
         id={`menu-${id}`}
         className={cn(
-          "absolute top-full left-1/2 w-60 -translate-x-1/2 pt-3 transition-all duration-300",
+          "absolute top-full left-1/2 -translate-x-1/2 pt-3 transition-all duration-300",
+          id === "projetos" ? "w-72" : "w-60",
           open === id ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
         )}
       >

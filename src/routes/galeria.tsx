@@ -9,7 +9,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { PhotoGrid } from "@/components/site/Gallery";
 
 const descricao =
-  "Conheça, por meio das imagens, diferentes momentos da trajetória da Lira Santa Rita de Viçosa, com registros de oficinas, apresentações, projetos, eventos, ações culturais e atividades realizadas junto à comunidade.";
+  "Explore os registros fotográficos que preservam a memória da Lira Santa Rita de Viçosa e retratam suas apresentações, oficinas, projetos e atividades culturais ao longo do tempo.";
 
 export const Route = createFileRoute("/galeria")({
   validateSearch: (s: Record<string, unknown>): { ano?: string } => {
