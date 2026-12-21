@@ -3,7 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { site } from "@/content/site";
-import { projetos } from "@/content/projects";
+import { projetoDeApoio, projetos } from "@/content/projects";
 import { LyreMark } from "@/components/music/Shapes";
 import { glass } from "./ui";
 
@@ -22,7 +22,7 @@ export function Logo({ className }: { className?: string }) {
 }
 
 const itemClass =
-  "font-display inline-flex min-h-11 items-center gap-1 rounded-full px-3.5 text-[0.9rem] font-semibold text-paper/90 transition-colors hover:text-gold data-[status=active]:text-gold";
+  "font-display inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-[0.9rem] xl:px-3.5 font-semibold text-paper/90 transition-colors hover:text-gold data-[status=active]:text-gold";
 const subClass =
   "block rounded-xl px-4 py-2.5 text-sm font-medium text-paper/90 transition-colors hover:bg-paper/10 hover:text-gold data-[status=active]:text-gold";
 
@@ -164,7 +164,7 @@ export function Header() {
           <Logo className="min-w-0" />
 
           <nav aria-label="Navegação principal" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center gap-0.5 xl:gap-1">
               <li>
                 <Link to="/" activeOptions={{ exact: true }} className={itemClass}>
                   Inicial
@@ -182,12 +182,18 @@ export function Header() {
                   Galeria
                 </Link>
               </li>
+              <li>
+                <Link to="/contato" className={itemClass}>
+                  Contato
+                </Link>
+              </li>
             </ul>
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link to="/contato" className={glass("gold", "sm", "hidden sm:inline-flex")}>
-              Fale Conosco
+            {/* Provisório: leva à seção de apoio institucional da Ação Lira Santa Rita. */}
+            <Link to="/projetos/$slug" params={{ slug: projetoDeApoio.slug }} hash={projetoDeApoio.secao} className={glass("gold", "sm", "hidden px-6 sm:inline-flex")}>
+              Doe
             </Link>
             <button
               type="button"
@@ -272,9 +278,20 @@ export function Header() {
                   Galeria
                 </Link>
               </li>
+              <li>
+                <Link to="/contato" className={cn(itemClass, "w-full px-2 text-base")}>
+                  Contato
+                </Link>
+              </li>
             </ul>
-            <Link to="/contato" className={glass("gold", "md", "mt-5 w-full")}>
-              Fale Conosco
+            <Link
+              to="/projetos/$slug"
+              params={{ slug: projetoDeApoio.slug }}
+              hash={projetoDeApoio.secao}
+              onClick={() => setMobile(false)}
+              className={glass("gold", "md", "mt-5 w-full")}
+            >
+              Doe
             </Link>
           </nav>
         ) : null}

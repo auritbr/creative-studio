@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type TouchEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { intervaloSlides, slidesIniciais, type SlideInicial } from "@/content/home";
+import { intervaloSlides, slidesIniciais, type BotaoSlide, type SlideInicial } from "@/content/home";
 import { BatonSweep, Frequencies, LyreOutline, SoundWave, StaffLines } from "@/components/music/Shapes";
 import { cn } from "@/lib/utils";
 import { Container, glass } from "./ui";
@@ -35,6 +35,24 @@ function Arte({ arte }: { arte: SlideInicial["arte"] }) {
       <StaffLines flow variant="rise" className="text-gold/35 absolute inset-x-0 bottom-[3%] h-64 w-full" />
       <Frequencies count={22} className="text-paper/35 absolute top-[17%] right-[5%] hidden h-24 md:block" />
     </>
+  );
+}
+
+function BotaoSlideLink({ botao, className, seta }: { botao: BotaoSlide; className: string; seta?: boolean }) {
+  const conteudo = (
+    <>
+      {botao.rotulo}
+      {seta ? <ArrowRight className="size-4" aria-hidden="true" /> : null}
+    </>
+  );
+  return "projeto" in botao ? (
+    <Link to="/projetos/$slug" params={{ slug: botao.projeto }} className={className}>
+      {conteudo}
+    </Link>
+  ) : (
+    <Link to={botao.to} className={className}>
+      {conteudo}
+    </Link>
   );
 }
 
@@ -153,7 +171,16 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
                     <span className="bg-gold size-1.5 rounded-full" aria-hidden="true" />
                     {s.selo}
                   </p>
-                  <Titulo className="mt-3.5 text-[length:clamp(1.875rem,min(4.6vw,6.4svh),3.5rem)] leading-[1.12] font-extrabold text-balance">{s.titulo}</Titulo>
+                  <Titulo
+                    className={cn(
+                      "mt-3.5 font-extrabold text-balance",
+                      s.tituloLongo
+                        ? "text-[length:clamp(1.625rem,min(3.8vw,5.4svh),2.875rem)] leading-[1.15]"
+                        : "text-[length:clamp(1.875rem,min(4.6vw,6.4svh),3.5rem)] leading-[1.12]",
+                    )}
+                  >
+                    {s.titulo}
+                  </Titulo>
                   <span className="mt-4 flex items-center gap-1.5" aria-hidden="true">
                     <span className="bg-gold h-[3px] w-14 rounded-full" />
                     <span className="bg-gold/70 h-[3px] w-4 rounded-full" />
@@ -161,13 +188,8 @@ export function HeroCarousel({ slides = slidesIniciais }: { slides?: SlideInicia
                   </span>
                   <p className="text-paper/90 mt-4 max-w-[37.5rem] text-base leading-[1.6] sm:text-lg [@media(max-height:760px)]:text-base">{s.descricao}</p>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <Link to={s.botoes[0].to} className={glass("gold", "lg")}>
-                      {s.botoes[0].rotulo}
-                      <ArrowRight className="size-4" aria-hidden="true" />
-                    </Link>
-                    <Link to={s.botoes[1].to} className={glass("light", "lg")}>
-                      {s.botoes[1].rotulo}
-                    </Link>
+                    <BotaoSlideLink botao={s.botoes[0]} className={glass("gold", "lg")} seta />
+                    <BotaoSlideLink botao={s.botoes[1]} className={glass("light", "lg")} />
                   </div>
                 </div>
               </Container>

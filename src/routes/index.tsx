@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, FileCheck2, FileText, Music, Newspaper, ShieldCheck, type LucideIcon } from "lucide-react";
 import { site } from "@/content/site";
-import { secaoNoticias, secaoProjetos, secaoTransparencia } from "@/content/home";
+import { ctaInicial, secaoNoticias, secaoProjetos, secaoSobre, secaoTransparencia } from "@/content/home";
 import { fotos } from "@/content/images";
-import { projetos } from "@/content/projects";
+import { projetoDeApoio, projetos } from "@/content/projects";
 import { noticias } from "@/content/news";
 import { seo } from "@/lib/seo";
 import { Eyebrow, StaffLines } from "@/components/music/Shapes";
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
 });
 
 /** Cabeçalho centralizado das seções da página inicial (mesmo padrão de Parceiros). */
-function Cabecalho({ id, icon: Icon, selo, titulo, descricao }: { id: string; icon: LucideIcon; selo: string; titulo: string; descricao: string }) {
+function Cabecalho({ id, icon: Icon, selo, titulo, descricao }: { id: string; icon: LucideIcon; selo: string; titulo: string; descricao: string; botao?: string }) {
   return (
     <Reveal className="mx-auto max-w-[50rem] text-center">
       <p className="text-gold-deep font-display flex items-center justify-center gap-2 text-xs font-bold tracking-[0.22em] uppercase">
@@ -40,22 +40,24 @@ function Apresentacao() {
     <section className="bg-paper relative overflow-hidden py-20 lg:py-24" aria-labelledby="apresentacao-titulo">
       <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <Eyebrow className="text-gold-deep mb-6">Sobre nós</Eyebrow>
+          <Eyebrow className="text-gold-deep mb-6">{secaoSobre.selo}</Eyebrow>
           <h2 id="apresentacao-titulo" className="text-navy text-4xl font-extrabold sm:text-5xl">
-            Tradição musical, cultura e compromisso com a comunidade
+            {secaoSobre.titulo}
           </h2>
-          <div className="text-muted-foreground mt-7 space-y-5 text-base">
-            <p>
-              A Lira Santa Rita de Viçosa é um Ponto de Cultura que reúne pessoas em torno da música: quem ensina, quem
-              aprende, quem toca e quem escuta.
-            </p>
-            <p>
-              Por meio da formação musical, das apresentações e de projetos culturais, a instituição valoriza a tradição
-              das bandas de música e aproxima diferentes gerações.
-            </p>
-          </div>
-          <Link to="/quem-somos" className={glass("dark", "md", "mt-9")}>
-            Conheça a Lira
+          <p className="text-muted-foreground mt-7 text-base">{secaoSobre.texto}</p>
+          <dl className="border-navy/10 mt-7 border-t">
+            {secaoSobre.itens.map((item) => (
+              <div key={item.titulo} className="border-navy/10 grid gap-x-5 gap-y-1 border-b py-3.5 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
+                <dt className="text-navy font-display flex items-baseline gap-2 text-[0.9375rem] font-bold">
+                  <span className="bg-gold size-1.5 shrink-0 -translate-y-0.5 rounded-full" aria-hidden="true" />
+                  {item.titulo}
+                </dt>
+                <dd className="text-muted-foreground text-[0.9375rem] leading-relaxed">{item.descricao}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link to="/quem-somos" className={glass("dark", "md", "mt-8")}>
+            {secaoSobre.botao}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </Reveal>
@@ -109,7 +111,7 @@ function ProjetosSecao() {
         </div>
         <Reveal className="mt-12 flex justify-center">
           <Link to="/projetos" className={glass("dark", "md")}>
-            Ver todos os projetos
+            {secaoProjetos.botao}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </Reveal>
@@ -132,7 +134,7 @@ function Noticias() {
         </div>
         <Reveal className="mt-12 flex justify-center">
           <Link to="/noticias" className={glass("dark", "md")}>
-            Ver todas as notícias
+            {secaoNoticias.botao}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </Reveal>
@@ -159,7 +161,11 @@ function Transparencia() {
               <h2 id="transparencia-titulo" className="text-navy mt-2.5 text-2xl leading-tight font-extrabold sm:text-[1.625rem]">
                 {secaoTransparencia.titulo}
               </h2>
-              <p className="text-muted-foreground mt-2.5 max-w-2xl text-[0.9375rem] leading-relaxed">{secaoTransparencia.descricao}</p>
+              <div className="text-muted-foreground mt-2.5 max-w-2xl space-y-2 text-[0.9375rem] leading-relaxed">
+                {secaoTransparencia.paragrafos.map((t) => (
+                  <p key={t}>{t}</p>
+                ))}
+              </div>
             </div>
             <Link to="/quem-somos/transparencia" className={glass("dark", "md", "justify-self-start md:justify-self-end")}>
               <FileText className="size-4" aria-hidden="true" />
@@ -181,18 +187,15 @@ function Index() {
       <Noticias />
       <Partners />
       <Transparencia />
-      <CtaSection
-        title="A música aproxima pessoas e transforma histórias."
-        description="Conheça a Lira Santa Rita de Viçosa, acompanhe nossas atividades e descubra como fazer parte dessa trajetória."
-        tom="navy"
-        acento="gold"
-        layout="lira"
-      >
-        <Link to="/contato" className={glass("gold", "md")}>
-          Fale conosco
+      <CtaSection title={ctaInicial.titulo} description={ctaInicial.descricao} tom="navy" acento="gold" layout="lira">
+        <Link to="/projetos" className={glass("gold", "md")}>
+          {ctaInicial.botoes.projetos}
         </Link>
-        <Link to="/projetos" className={glass("light", "md")}>
-          Conheça nossos projetos
+        <Link to="/projetos/$slug" params={{ slug: projetoDeApoio.slug }} hash={projetoDeApoio.secao} className={glass("light", "md")}>
+          {ctaInicial.botoes.apoio}
+        </Link>
+        <Link to="/contato" className={glass("light", "md")}>
+          {ctaInicial.botoes.contato}
         </Link>
       </CtaSection>
     </>

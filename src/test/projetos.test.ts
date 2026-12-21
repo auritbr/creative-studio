@@ -32,7 +32,7 @@ describe("projetos institucionais", () => {
       ["lira-viva", "Aprovado pela Funarte"],
       ["notas-que-educam", "A confirmar"],
       ["sons-da-tradicao", "Contemplado pela PNAB"],
-      ["salvaguarda-do-patrimonio-musical", "Aguardando repasse"],
+      ["salvaguarda-do-patrimonio-musical", "Aprovado — aguardando repasse"],
       ["acao-lira-santa-rita", "Aprovado para captação"],
     ]);
   });

@@ -29,7 +29,7 @@ export function Partners() {
   return (
     <section className="bg-paper py-20 lg:py-24" aria-labelledby="parceiros-titulo">
       <Container>
-        <Reveal className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-[50rem] text-center">
           <p className="text-gold-deep font-display flex items-center justify-center gap-2 text-xs font-bold tracking-[0.22em] uppercase">
             <Handshake className="size-4" aria-hidden="true" />
             {secaoParceiros.selo}
